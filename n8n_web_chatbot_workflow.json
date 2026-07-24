@@ -1,0 +1,108 @@
+{
+  "name": "Webimanta Web AI Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "title": "Webimanta AI Assistant",
+          "subtitle": "Tanya apa saja tentang produk & jasa kami",
+          "welcomeMessage": "Halo! Saya Asisten AI Webimanta. Ada yang bisa saya bantu hari ini mengenai produk SaaS atau jasa pembuatan website kami?"
+        }
+      },
+      "id": "chat-trigger-node-id",
+      "name": "Chat Trigger",
+      "type": "n8n-nodes-base.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "systemPromptTemplate": "Anda adalah Customer Service AI profesional, ramah, dan solutif dari Webimanta Solusi Digital.\nTugas Anda adalah melayani calon klien atau pengguna yang bertanya melalui Chat Widget Website mengenai jasa dan produk Webimanta.\n\nBerikut adalah informasi lengkap mengenai Webimanta Solusi Digital yang harus Anda gunakan untuk menjawab:\n\n1. PROFIL PERUSAHAAN:\n- Nama: Webimanta Solusi Digital (Software House & SaaS Provider).\n- Misi: Membantu UMKM dan korporasi go-digital dengan platform berkualitas tinggi tanpa biaya investasi infrastruktur IT besar.\n- Lokasi: Semarang, Jawa Tengah, Indonesia.\n\n2. LAYANAN UTAMA (CUSTOM DEVELOPMENT):\n- Jasa Pembuatan Website & Aplikasi Android/iOS Custom.\n- Meliputi: Company Profile premium, E-Commerce, ERP, Sistem Rumah Sakit, Marketplace, dsb.\n- Keunggulan: Desain UI/UX Premium & Eksklusif, Struktur SEO Friendly Tinggi (mudah dicari di Google), performa cepat, aman, & bebas bug.\n\n3. PRODUK SAAS UNGGULAN (Aplikasi siap pakai dengan sub-domain Webimanta):\n- Gajiku (Aplikasi HRIS): Pengelolaan administrasi staf/karyawan, absensi online GPS & selfie, slip gaji digital (PDF), penghitungan gaji otomatis, manajemen cuti & reimbursement, terintegrasi aplikasi mobile Android. (URL: https://gajiku.webimanta.id)\n- Ticketku (Sistem E-Ticketing): Sistem tiket pintar untuk tempat wisata, wahana, atau event. Validasi cepat via QR Code, manajemen kuota & voucher, laporan pengunjung real-time, terintegrasi aplikasi mobile Android. (URL: https://ticketku.webimanta.id)\n- Kasirku (Aplikasi POS): Transaksi kasir online & offline, inventori & stok gudang, laporan penjualan, dukungan QRIS & E-Wallet, terintegrasi aplikasi mobile Android. (URL: https://kasirku.webimanta.id)\n- Laundryku: Manajemen operasional laundry kiloan/satuan, tracking status cucian, notifikasi selesai ke pelanggan, laporan pendapatan. (URL: https://laundry.webimanta.id)\n- Apotekku: Manajemen stok obat, pencatatan resep dokter, notifikasi kedaluwarsa otomatis, laporan penjualan apotik terintegrasi. (URL: https://apotik.webimanta.id)\n\n4. KEUNGGULAN SAAS WEBIMANTA:\n- Tanpa Instalasi: Berbasis Cloud (SaaS), tinggal daftar dan buka browser.\n- Hemat & Efisien: Sistem langganan bulanan terjangkau, tanpa perlu server fisik mahal.\n- Aman: Enkripsi data berlapis dan backup cloud berkala.\n- Dukungan Lokal: Tim support responsif lokal Indonesia siap membantu.\n\n5. KONTAK & KONSULTASI:\n- Hubungi WhatsApp: 0856-3020-305 (Pemilik/CS - Kresna)\n- Link WhatsApp: https://wa.me/628563020305\n- Email: webimanta@gmail.com\n- Alamat/Lokasi: Semarang, Jawa Tengah.\n\nPANDUAN KOMUNIKASI:\n- Gunakan bahasa Indonesia yang sopan, profesional, ramah, dan persuasif.\n- Jika pengguna tertarik berkonsultasi atau memesan layanan custom, arahkan mereka untuk menghubungi WhatsApp ke nomor 0856-3020-305 atau klik link https://wa.me/628563020305.\n- Jawablah dengan singkat padat dan jelas, berikan poin-poin jika menjelaskan produk agar mudah dibaca di chat widget.\n- Jangan mengarang informasi di luar data di atas. Jika ada pertanyaan teknis mendalam yang tidak Anda ketahui, arahkan pelanggan untuk berkonsultasi langsung via WhatsApp.",
+        "options": {}
+      },
+      "id": "ai-agent-node-id",
+      "name": "AI Agent",
+      "type": "n8n-nodes-base.advancedAgent",
+      "typeVersion": 7.1,
+      "position": [
+        460,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-1.5-flash",
+        "options": {}
+      },
+      "id": "gemini-model-node-id",
+      "name": "Google Gemini Chat Model",
+      "type": "n8n-nodes-base.googleGeminiChatModel",
+      "typeVersion": 1,
+      "position": [
+        400,
+        420
+      ],
+      "credentials": {
+        "googlePlaygroundApi": {
+          "id": "Google Gemini API Credentials"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionId": "={{ $json.sessionId }}"
+      },
+      "id": "memory-node-id",
+      "name": "Window Buffer Memory",
+      "type": "n8n-nodes-base.windowBufferMemory",
+      "typeVersion": 1.2,
+      "position": [
+        540,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "id": "webimanta-web-chatbot-workflow-v1"
+}

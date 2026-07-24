@@ -102,6 +102,13 @@
                 <a href="#jasa-web" class="nav-link">Jasa Web</a>
                 <a href="#keunggulan" class="nav-link">Keunggulan</a>
                 <a href="#kontak" class="nav-link">Kontak</a>
+                <a href="{{ route('chatbot') }}" class="nav-link" style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-10deg); margin-top: 1px;">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    Tanya AI
+                </a>
                 <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
                     target="_blank" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Konsultasi Sekarang</a>
             </nav>
@@ -131,6 +138,14 @@
                                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="{{ route('chatbot') }}" class="btn" style="background-color: #26a5e4; color: white; border-color: #26a5e4;">
+                            Tanya AI Chatbot
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-10deg); margin-left: 2px;">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
                         </a>
                         <a href="#produk" class="btn btn-outline-white">Jelajahi Produk</a>
@@ -251,12 +266,12 @@
                             Terintegrasi Mobile App Android
                         </li>
                     </ul>
-                    <a href="https://gajiku.webimanta.id" target="_blank" class="product-link">
-                        Masuk Gajiku
+                    <a href="{{ route('product.access', 'gajiku') }}" class="product-link">
+                        Akses Gajiku
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
                     </a>
                 </div>
@@ -322,12 +337,12 @@
                             Terintegrasi Mobile App Android
                         </li>
                     </ul>
-                    <a href="https://ticketku.webimanta.id" target="_blank" class="product-link">
-                        Masuk Ticketku
+                    <a href="{{ route('product.access', 'ticketku') }}" class="product-link">
+                        Akses Ticketku
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
                     </a>
                 </div>
@@ -391,12 +406,12 @@
                             Terintegrasi Mobile App Android
                         </li>
                     </ul>
-                    <a href="https://kasirku.webimanta.id" target="_blank" class="product-link">
-                        Masuk Kasirku
+                    <a href="{{ route('product.access', 'kasirku') }}" class="product-link">
+                        Akses Kasirku
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
                     </a>
                 </div>
@@ -421,8 +436,8 @@
                     <div class="gateway-domain">gajiku.webimanta.id</div>
                     <p class="gateway-desc">Kelola administrasi staf, penggajian bulanan, BPJS, dan rekap absensi
                         harian dalam satu dashboard terpadu.</p>
-                    <a href="https://gajiku.webimanta.id" target="_blank" class="btn btn-primary gateway-btn"
-                        style="background-color: #4f46e5;">Buka Dashboard</a>
+                    <a href="{{ route('product.access', 'gajiku') }}" class="btn btn-primary gateway-btn"
+                        style="background-color: #4f46e5;">🔑 Akses Dashboard</a>
                 </div>
 
                 <!-- Ticketku Gateway -->
@@ -432,8 +447,8 @@
                     <div class="gateway-domain">ticketku.webimanta.id</div>
                     <p class="gateway-desc">Kelola penjualan tiket wisata, event, manajemen kuota pengunjung, dan
                         validasi QR Code secara instan.</p>
-                    <a href="https://ticketku.webimanta.id" target="_blank" class="btn btn-primary gateway-btn"
-                        style="background-color: #0ea5e9;">Buka Dashboard</a>
+                    <a href="{{ route('product.access', 'ticketku') }}" class="btn btn-primary gateway-btn"
+                        style="background-color: #0ea5e9;">🔑 Akses Dashboard</a>
                 </div>
 
                 <!-- Kasirku Gateway -->
@@ -443,8 +458,8 @@
                     <div class="gateway-domain">kasirku.webimanta.id</div>
                     <p class="gateway-desc">Pencatatan kasir kas, hitung transaksi toko, kelola gudang inventori, dan
                         cetak struk penjualan langsung.</p>
-                    <a href="https://kasirku.webimanta.id" target="_blank" class="btn btn-primary gateway-btn"
-                        style="background-color: #f59e0b;">Buka Dashboard</a>
+                    <a href="{{ route('product.access', 'kasirku') }}" class="btn btn-primary gateway-btn"
+                        style="background-color: #f59e0b;">🔑 Akses Dashboard</a>
                 </div>
 
                 <!-- Laundryku Gateway -->
@@ -454,8 +469,8 @@
                     <div class="gateway-domain">laundry.webimanta.id</div>
                     <p class="gateway-desc">Kelola operasional laundry kiloan & satuan, tracking cucian pelanggan,
                         notifikasi selesai, serta laporan pendapatan harian.</p>
-                    <a href="https://laundry.webimanta.id" target="_blank" class="btn btn-primary gateway-btn"
-                        style="background-color: #06b6d4;">Buka Dashboard</a>
+                    <a href="{{ route('product.access', 'laundryku') }}" class="btn btn-primary gateway-btn"
+                        style="background-color: #06b6d4;">🔑 Akses Dashboard</a>
                 </div>
 
                 <!-- Apotekku Gateway -->
@@ -465,8 +480,8 @@
                     <div class="gateway-domain">apotik.webimanta.id</div>
                     <p class="gateway-desc">Manajemen stok obat, pencatatan resep dokter, alert kedaluwarsa otomatis,
                         serta laporan penjualan apotek terintegrasi.</p>
-                    <a href="https://apotik.webimanta.id" target="_blank" class="btn btn-primary gateway-btn"
-                        style="background-color: #10b981;">Buka Dashboard</a>
+                    <a href="{{ route('product.access', 'apotekku') }}" class="btn btn-primary gateway-btn"
+                        style="background-color: #10b981;">🔑 Akses Dashboard</a>
                 </div>
             </div>
         </div>
@@ -839,6 +854,16 @@
             </div>
         </div>
     </footer>
+
+    <!-- --- FLOATING TELEGRAM CHATBOT --- -->
+    <a href="{{ route('chatbot') }}" class="telegram-float" aria-label="Tanya AI Chatbot">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 2px; margin-right: 2px;">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span class="telegram-badge-pulse"></span>
+    </a>
 
     <!-- --- FLOATING WHATSAPP CTA --- -->
     <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
