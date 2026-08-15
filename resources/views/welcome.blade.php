@@ -102,8 +102,11 @@
                 <a href="#jasa-web" class="nav-link">Jasa Web</a>
                 <a href="#keunggulan" class="nav-link">Keunggulan</a>
                 <a href="#kontak" class="nav-link">Kontak</a>
-                <a href="{{ route('chatbot') }}" class="nav-link" style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-10deg); margin-top: 1px;">
+                <a href="{{ route('chatbot') }}" class="nav-link"
+                    style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                        style="transform: rotate(-10deg); margin-top: 1px;">
                         <line x1="22" y1="2" x2="11" y2="13"></line>
                         <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                     </svg>
@@ -127,23 +130,26 @@
             <div class="hero-grid">
                 <div class="hero-content">
                     <span class="badge-tag">SaaS Provider Indonesia</span>
-                    <h1 class="hero-title">Solusi Digital Terjangkau untuk <span>Pertumbuhan Bisnis</span> Anda</h1>
+                    <h1 class="hero-title">Solusi Digital untuk <span>Pertumbuhan Bisnis</span> Anda</h1>
                     <p class="hero-subtitle">Membantu UMKM dan korporasi go-digital dengan platform HRIS, Ticketing, dan
                         POS Kasir berkualitas tinggi tanpa biaya investasi infrastruktur IT yang besar.</p>
                     <div class="hero-ctas">
                         <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
                             target="_blank" class="btn btn-primary">
                             Konsultasi Sekarang
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
-                        <a href="{{ route('chatbot') }}" class="btn" style="background-color: #26a5e4; color: white; border-color: #26a5e4;">
+                        <a href="{{ route('chatbot') }}" class="btn"
+                            style="background-color: #26a5e4; color: white; border-color: #26a5e4;">
                             Tanya AI Chatbot
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-10deg); margin-left: 2px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                stroke-linejoin="round" style="transform: rotate(-10deg); margin-left: 2px;">
                                 <line x1="22" y1="2" x2="11" y2="13"></line>
                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
@@ -858,7 +864,8 @@
     <!-- --- FLOATING TELEGRAM CHATBOT --- -->
     <a href="{{ route('chatbot') }}" class="telegram-float" aria-label="Tanya AI Chatbot">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 2px; margin-right: 2px;">
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="margin-top: 2px; margin-right: 2px;">
             <line x1="22" y1="2" x2="11" y2="13"></line>
             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
         </svg>
