@@ -110,6 +110,10 @@ Route::get('/terms-conditions', function () {
     return view('terms');
 })->name('terms');
 
+Route::get('/tanya-ai', function () {
+    return view('tanya-ai');
+})->name('tanya-ai');
+
 Route::get('/chatbot', function () {
     return view('chatbot');
 })->name('chatbot');

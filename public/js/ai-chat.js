@@ -136,7 +136,7 @@
             reply(text);
         }
 
-        fab.addEventListener('click', function () {
+        fab.addEventListener('click', function () { location.href = (location.pathname.indexOf('/dist/') !== -1 || location.hostname.indexOf('github.io') !== -1) ? 'chat.html' : '/tanya-ai'; return;
             panel.hidden = !panel.hidden;
             if (!panel.hidden) {
                 input.focus();
