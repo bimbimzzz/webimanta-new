@@ -24,7 +24,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,san
 .search{margin:10px 16px 12px;position:relative}
 .search input{width:100%;border:none;background:var(--bg);border-radius:999px;padding:10px 14px 10px 38px;font-size:14px;outline:none;font-family:inherit}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.conv-list{flex:1;overflow-y:auto;padding:4px 8px 12px}
+.conv-list{flex:1;overflow-y:auto;padding:4px 8px 12px}.conv-list{scrollbar-width:none;-ms-overflow-style:none}.conv-list::-webkit-scrollbar{display:none;width:0;height:0}
 .conv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:none;padding:10px;border-radius:12px;cursor:pointer;font-family:inherit}
 .conv:hover{background:#f1f5f9}
 .conv.active{background:#eef2ff}
