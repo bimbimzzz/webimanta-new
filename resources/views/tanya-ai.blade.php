@@ -79,6 +79,15 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,san
   .row{max-width:88%}
   .topbar .brand{font-size:16px}
 }
+
+html,body{overflow-x:hidden}
+.sidebar{min-width:0;overflow:hidden}
+.conv{max-width:100%;overflow:hidden}
+.conv-main{overflow:hidden}
+.conv-name span,.conv-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv-preview{display:block;max-width:100%}
+.messages{scrollbar-width:none;-ms-overflow-style:none}
+.messages::-webkit-scrollbar{display:none;width:0;height:0}
 </style>
 </head>
 <body>
