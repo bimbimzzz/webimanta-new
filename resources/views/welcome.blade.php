@@ -965,6 +965,7 @@
             }
         });
     </script>
+    <script src="{{ asset('js/ai-chat.js') }}"></script>
 </body>
 
 </html>
