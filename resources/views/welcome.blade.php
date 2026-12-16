@@ -154,7 +154,7 @@
                                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                             </svg>
                         </a>
-                        <a href="#produk" class="btn btn-outline-white">Jelajahi Produk</a>
+                        <a href="{{ route('tanya-ai') }}" class="btn btn-outline-white">💬 Tanya AI</a>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -965,7 +965,6 @@
             }
         });
     </script>
-    <script src="{{ asset('js/ai-chat.js') }}"></script>
 </body>
 
 </html>
