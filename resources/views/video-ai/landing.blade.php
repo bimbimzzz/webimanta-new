@@ -280,7 +280,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     <div class="sec-head">
       <div class="eyebrow">Model Premium</div>
       <h2>HappyWan: dialog lebih rapi, sampai 45 detik</h2>
-      <p>Pilihan premium di samping MAGI-2. Wajah dari foto referensi konsisten, sekali generate bisa 45 detik tanpa sambung klip.</p>
+      <p>Pilihan premium di samping MAGI-2. Wajah dari foto referensi tetap konsisten, sekali buat langsung 45 detik penuh, cerita mengalir tanpa putus.</p>
     </div>
     <div class="pricing" id="packages-happywan">
       @foreach($happywanPackages as $id => $p)
