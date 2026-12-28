@@ -208,7 +208,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
       <a href="{{ url('/#kontak') }}">Kontak</a>
       <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
       <a href="{{ route('chatbot') }}" class="tanya">Tanya AI</a>
-      <a class="btn btn-sm" href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya." target="_blank">Konsultasi Sekarang</a>
+      <a class="btn btn-sm" href="{{ route('video-ai.admin.login') }}">Login</a>
     </nav>
   </div>
 </header>
