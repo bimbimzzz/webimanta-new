@@ -36,6 +36,12 @@ class OrderController extends Controller
             'previous_code' => ['nullable', 'string', 'max:20'],
             'photos' => ['nullable', 'array', 'max:9'],
             'photos.*' => ['image', 'max:10240'],
+            // Audio referensi pelanggan sendiri: MP3/WAV maks 10 MB.
+            'audio' => ['nullable', 'file', 'mimes:mp3,wav',
+                'mimetypes:audio/mpeg,audio/wav,audio/x-wav,audio/wave',
+                'max:'.config('video-ai.audio.max_kb', 10240)],
+            // Wajib konfirmasi hak cipta bila mengunggah audio.
+            'audio_rights' => ['required_with:audio', 'accepted'],
         ]);
 
         $templates = config('video-ai.templates');
@@ -80,6 +86,19 @@ class OrderController extends Controller
             $photos = $previous->photos ?? [];
         }
 
+        // Simpan audio referensi di storage; database hanya menyimpan
+        // path + metadata. Nama file dibuat server, bukan nama pelanggan.
+        $audioPath = $audioName = $audioMime = null;
+        $audioSizeKb = null;
+        if ($request->hasFile('audio')) {
+            $audio = $request->file('audio');
+            $audioMime = $audio->getMimeType();
+            $ext = $audioMime === 'audio/mpeg' ? 'mp3' : 'wav';
+            $audioPath = $audio->storeAs('video-ai/audio/'.$code, 'referensi.'.$ext);
+            $audioName = $audio->getClientOriginalName();
+            $audioSizeKb = (int) ceil($audio->getSize() / 1024);
+        }
+
         $order = VideoAiOrder::create([
             'code' => $code,
             'customer_name' => $data['customer_name'],
@@ -88,6 +107,11 @@ class OrderController extends Controller
             'package_id' => $packageId,
             'prompt' => $prompt,
             'photos' => $photos,
+            'audio_path' => $audioPath,
+            'audio_original_name' => $audioName,
+            'audio_mime' => $audioMime,
+            'audio_size_kb' => $audioSizeKb,
+            'audio_rights_confirmed' => (bool) $audioPath,
             'price_idr' => $price,
             'duration_sec' => $duration,
             'mode' => $mode,

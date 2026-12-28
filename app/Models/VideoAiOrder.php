@@ -13,6 +13,7 @@ class VideoAiOrder extends Model
     protected $casts = [
         'photos' => 'array',
         'retry_used' => 'boolean',
+        'audio_rights_confirmed' => 'boolean',
         'paid_at' => 'datetime',
         'finished_at' => 'datetime',
     ];

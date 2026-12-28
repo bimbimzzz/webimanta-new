@@ -35,7 +35,7 @@ class SandAiMagiService
             ->timeout(120);
     }
 
-    /** Badan permintaan generate: prompt + maks 9 foto referensi (base64). */
+    /** Badan permintaan generate: prompt + maks 9 foto + audio referensi (base64). */
     private function generationBody(VideoAiOrder $order): array
     {
         $parts = [['type' => 'text', 'text' => $order->prompt]];
@@ -46,6 +46,16 @@ class SandAiMagiService
                     'url' => 'data:'.$mime.';base64,'.base64_encode(Storage::get($photo['path'])),
                 ]];
             }
+        }
+
+        // Audio referensi pelanggan sendiri. Batch API menerima audio
+        // base64 data URI di parts[].audio.url; jalur real-time memakai
+        // skema parts yang sama (cocokkan lagi dgn docs resmi saat tes).
+        if (! empty($order->audio_path) && Storage::exists($order->audio_path)) {
+            $mime = $order->audio_mime ?: (Storage::mimeType($order->audio_path) ?: 'audio/mpeg');
+            $parts[] = ['type' => 'audio', 'audio' => [
+                'url' => 'data:'.$mime.';base64,'.base64_encode(Storage::get($order->audio_path)),
+            ]];
         }
 
         return [

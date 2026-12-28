@@ -45,6 +45,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .trust{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:#e2e8f0;font-size:14px;font-weight:600}
 .trust span::before{content:"✓ ";color:#4ade80;font-weight:800}
+.hero-posters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px auto 4px;max-width:980px}
+.hero-posters figure{margin:0;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.22)}
+.hero-posters img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-posters figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,23,42,.78);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
 
 /* Sections */
 section{padding:52px 0 8px}
@@ -55,9 +59,11 @@ section{padding:52px 0 8px}
 
 /* Template cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
 .tcard:hover{transform:translateY(-3px);border-color:#c7d2fe}
 .tcard.selected{border:2px solid var(--brand);box-shadow:0 12px 28px rgba(79,70,229,.18)}
+.tcard .poster{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1e1b4b}
+.tcard .tbody{padding:18px 20px 20px}
 .tcard .tag{display:inline-block;background:#eef2ff;color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .tcard .hook{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:19px;line-height:1.25}
 .tcard .name{color:var(--muted);font-size:14px;margin-top:6px}
@@ -112,6 +118,10 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{border:1.5px dashed #cbd5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:600;background:#f8fafc}
 .slot input{width:100%;margin-top:7px;font-size:12px}
+.audio-box{border:1.5px dashed #c7d2fe;border-radius:14px;padding:14px;background:#eef2ff}
+.audio-box input[type=file]{width:100%;font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;margin-top:12px}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--brand)}
 .err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:13px 16px;font-weight:600;margin-bottom:16px}
 .summary{position:sticky;top:86px;background:linear-gradient(180deg,#1e1b4b,#0f172a);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
 .summary h3{margin:0 0 14px;font-size:18px}
@@ -132,6 +142,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
 .footer-in{padding:28px 0 90px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sticky-cta{display:none}
 @@media (max-width:860px){
+  .hero-posters{grid-template-columns:repeat(2,1fr)}
   .order-grid{grid-template-columns:1fr}
   .summary{position:static}
   .nav a:not(.btn){display:none}
@@ -169,6 +180,12 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
       <span>Garansi generate ulang 1x gratis</span>
       <span>Tanpa langganan, bayar per video</span>
     </div>
+    <div class="hero-posters" aria-label="Contoh poster cerita drama">
+      <figure><img src="{{ asset('images/video-ai/drama-cinta.svg') }}" alt="Poster Drama Cinta"><figcaption>Drama Cinta</figcaption></figure>
+      <figure><img src="{{ asset('images/video-ai/drama-ceo.svg') }}" alt="Poster Drama CEO"><figcaption>Drama CEO</figcaption></figure>
+      <figure><img src="{{ asset('images/video-ai/drama-keluarga.svg') }}" alt="Poster Drama Keluarga"><figcaption>Drama Keluarga</figcaption></figure>
+      <figure><img src="{{ asset('images/video-ai/cerita-bersambung.svg') }}" alt="Poster Cerita Bersambung"><figcaption>Cerita Bersambung</figcaption></figure>
+    </div>
   </div>
 </div>
 
@@ -182,9 +199,12 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
     <div class="grid" id="templates">
       @foreach($templates as $id => $t)
         <div class="tcard" data-template="{{ $id }}" data-name="{{ $t['name'] }}">
-          <span class="tag">{{ $t['name'] }}</span>
-          <div class="hook">{{ $t['hook'] }}</div>
-          <div class="name">Klik untuk pakai cerita ini</div>
+          <img class="poster" src="{{ asset('images/video-ai/' . $id . '.svg') }}" alt="Poster {{ $t['name'] }}" loading="lazy">
+          <div class="tbody">
+            <span class="tag">{{ $t['name'] }}</span>
+            <div class="hook">{{ $t['hook'] }}</div>
+            <div class="name">Klik untuk pakai cerita ini</div>
+          </div>
         </div>
       @endforeach
     </div>
@@ -308,6 +328,14 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
         </div>
         <p class="note">Hanya foto sendiri atau yang ada izinnya. Konten dewasa, kekerasan, dan penipuan dilarang; order seperti itu hangus tanpa refund.</p>
 
+        <label>Audio referensi kamu sendiri (opsional)</label>
+        <div class="audio-box">
+          <input type="file" name="audio" id="audio" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
+          <p class="note">Format MP3 atau WAV, maks 10 MB, disarankan maks 30 detik mengikuti durasi klip. Audio ini dikirim sebagai referensi suara/musik saat video dibuat.</p>
+          <label class="check"><input type="checkbox" name="audio_rights" id="audio_rights" value="1">
+            <span>Saya menyatakan audio ini milik saya sendiri atau saya punya izin memakainya. Audio berhak cipta tanpa izin (lagu artis, suara orang lain) dilarang dan order dapat dibatalkan tanpa refund.</span></label>
+        </div>
+
         <label>Sambung Episode: kode order episode sebelumnya (opsional)</label>
         <input type="text" name="previous_code" maxlength="20" placeholder="VID-XXXXXX — foto episode lalu dipakai lagi, wajah tetap sama">
       </form>
@@ -319,6 +347,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
         <div class="sum-row"><span>Durasi</span><strong id="sumDuration">30 detik</strong></div>
         <div class="sum-row"><span>Jalur</span><strong id="sumMode">Antre</strong></div>
         <div class="sum-row"><span>Foto referensi</span><strong id="sumPhotos">0/9</strong></div>
+        <div class="sum-row"><span>Audio referensi</span><strong id="sumAudio">Tidak ada</strong></div>
         <div class="sum-total"><span>Total bayar</span><span class="price" id="sumPrice">Rp55.000</span></div>
         <button class="btn" type="submit" form="orderForm">Bayar QRIS &amp; Buat Video</button>
         <p class="note">Setelah bayar, simpan kode ordermu untuk lacak &amp; download hasil dari web ini.</p>
@@ -344,6 +373,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
         <p>Setiap order punya garansi generate ulang 1x gratis. Tekan tombol generate ulang di halaman ordermu.</p></details>
       <details><summary>Foto apa saja yang boleh dipakai?</summary>
         <p>Hanya foto sendiri atau foto yang ada izinnya, maks 9 foto referensi. Konten dewasa, kekerasan, dan penipuan dilarang dan ordernya hangus tanpa refund.</p></details>
+      <details><summary>Bisa pakai audio saya sendiri?</summary>
+        <p>Bisa. Upload 1 file MP3 atau WAV maks 10 MB di form order, disarankan maks 30 detik. Audio harus milikmu sendiri atau berizin; lagu berhak cipta tanpa izin dilarang.</p></details>
       <details><summary>Bayarnya pakai apa?</summary>
         <p>QRIS via Midtrans, bisa dari semua e-wallet dan m-banking. Begitu pembayaran terkonfirmasi, generate langsung jalan otomatis.</p></details>
     </div>
@@ -404,6 +435,17 @@ document.querySelectorAll('.photo').forEach(input => input.addEventListener('cha
   $('photoCount').textContent = n;
   $('sumPhotos').textContent = n + '/9';
 }));
+$('audio').addEventListener('change', () => {
+  const f = $('audio').files[0];
+  if (!f) { $('sumAudio').textContent = 'Tidak ada'; return; }
+  if (f.size > 10 * 1024 * 1024) {
+    alert('Audio maks 10 MB ya. Kecilkan dulu file-nya.');
+    $('audio').value = '';
+    $('sumAudio').textContent = 'Tidak ada';
+    return;
+  }
+  $('sumAudio').textContent = f.name.length > 24 ? f.name.slice(0, 24) + '…' : f.name;
+});
 document.querySelector('[data-template="drama-cinta"]').classList.add('selected');
 document.querySelector('[data-package="hemat"]').classList.add('selected');
 </script>

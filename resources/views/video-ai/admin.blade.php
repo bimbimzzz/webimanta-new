@@ -24,10 +24,11 @@ button{cursor:pointer}
   <p>Sand.ai API key: <strong>{{ $sandAiConfigured ? 'terisi' : 'BELUM diisi di .env' }}</strong>
      · Pantau sisa saldo Sand.ai dan top-up sebelum habis.</p>
   <table>
-    <tr><th>Kode</th><th>Pelanggan</th><th>Template</th><th>Durasi/Mode</th><th>Harga</th><th>Status</th><th>Episode</th><th>Aksi</th></tr>
+    <tr><th>Kode</th><th>Pelanggan</th><th>Template</th><th>Audio referensi</th><th>Durasi/Mode</th><th>Harga</th><th>Status</th><th>Episode</th><th>Aksi</th></tr>
     @foreach($orders as $o)
       <tr>
         <td>{{ $o->code }}</td><td>{{ $o->customer_name }}</td><td>{{ $o->template_id }}</td>
+        <td>{{ $o->audio_path ? ($o->audio_original_name ?? 'audio') . ' (' . number_format(($o->audio_size_kb ?? 0) / 1024, 1, ',', '.') . ' MB, hak cipta dikonfirmasi)' : '—' }}</td>
         <td>{{ $o->duration_sec }} dtk / {{ $o->mode }}</td>
         <td>Rp{{ number_format($o->price_idr, 0, ',', '.') }}</td>
         <td>{{ $o->status }}</td><td>{{ $o->episode }}</td>

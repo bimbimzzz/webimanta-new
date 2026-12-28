@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Poster promosi-produk">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#082f49"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#glow)"/>
+
+<path d="M400 35 L610 520 L190 520 Z" fill="#fef9c3" opacity=".28"/>
+<ellipse cx="400" cy="512" rx="255" ry="38" fill="#000" opacity=".3"/>
+<rect x="205" y="485" width="390" height="28" rx="14" fill="#f59e0b"/>
+<g transform="rotate(-5 400 330)"><rect x="315" y="205" width="170" height="285" rx="34" fill="#0ea5e9"/><rect x="355" y="150" width="90" height="70" rx="18" fill="#e0f2fe"/><rect x="340" y="285" width="120" height="105" rx="18" fill="#fff"/><path d="M370 360 q30-55 60 0 q-30 22-60 0" fill="#f59e0b"/><circle cx="400" cy="325" r="17" fill="#e11d48"/></g>
+<circle cx="220" cy="300" r="48" fill="#f472b6" opacity=".9"/><circle cx="590" cy="275" r="58" fill="#a78bfa" opacity=".9"/>
+<path d="M205 300 h30 M220 285 v30 M572 275 h36 M590 257 v36" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+<path d="M90,72 L95,85 L108,90 L95,95 L90,108 L85,95 L72,90 L85,85 Z" fill="#fde68a" opacity=".85"/><path d="M150,162 L155,175 L168,180 L155,185 L150,198 L145,185 L132,180 L145,175 Z" fill="#fde68a" opacity=".85"/><path d="M680,82 L685,95 L698,100 L685,105 L680,118 L675,105 L662,100 L675,95 Z" fill="#fde68a" opacity=".85"/><path d="M720,192 L725,205 L738,210 L725,215 L720,228 L715,215 L702,210 L715,205 Z" fill="#fde68a" opacity=".85"/><path d="M620,52 L625,65 L638,70 L625,75 L620,88 L615,75 L602,70 L615,65 Z" fill="#fde68a" opacity=".85"/><path d="M80,282 L85,295 L98,300 L85,305 L80,318 L75,305 L62,300 L75,295 Z" fill="#fde68a" opacity=".85"/><path d="M730,342 L735,355 L748,360 L735,365 L730,378 L725,365 L712,360 L725,355 Z" fill="#fde68a" opacity=".85"/>
+<rect width="800" height="600" fill="url(#shade)"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Poster foto-bergerak">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#f472b6" stop-opacity=".55"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#glow)"/>
+
+<rect x="235" y="65" width="330" height="430" rx="28" fill="#fff" opacity=".96" transform="rotate(-3 400 280)"/>
+<rect x="262" y="92" width="276" height="320" rx="18" fill="#fda4af"/>
+<circle cx="400" cy="215" r="105" fill="#fff7ed" opacity=".75"/>
+
+<g>
+<path d="M289.75,424.5 q10.5,-110.25 110.25,-110.25 q99.75,0 110.25,110.25 z" fill="#4f46e5"/>
+<rect x="381.1" y="275.4" width="37.800000000000004" height="60.900000000000006" rx="16.8" fill="#c98a5e"/>
+<ellipse cx="400" cy="225" rx="58.800000000000004" ry="71.4" fill="#c98a5e"/>
+<path d="M339.1,185.1 q60.900000000000006,-81.9 121.80000000000001,0 l10.5,110.25 l-29.400000000000002,0 l-8.4,-65.10000000000001 q-33.6,-31.5 -67.2,0 l-8.4,65.10000000000001 l-29.400000000000002,0 z" fill="#2b211f"/>
+<circle cx="379.0" cy="233.4" r="5.25" fill="#241a18"/><circle cx="421.0" cy="233.4" r="5.25" fill="#241a18"/>
+<path d="M383.2,264.9 q16.8,12.600000000000001 33.6,0" stroke="#8a4b3a" stroke-width="5.25" fill="none" stroke-linecap="round"/>
+</g>
+<circle cx="400" cy="455" r="42" fill="#e11d48"/><path d="M386 432 L424 455 L386 478 Z" fill="#fff"/>
+<path d="M90,72 L95,85 L108,90 L95,95 L90,108 L85,95 L72,90 L85,85 Z" fill="#fde68a" opacity=".85"/><path d="M150,162 L155,175 L168,180 L155,185 L150,198 L145,185 L132,180 L145,175 Z" fill="#fde68a" opacity=".85"/><path d="M680,82 L685,95 L698,100 L685,105 L680,118 L675,105 L662,100 L675,95 Z" fill="#fde68a" opacity=".85"/><path d="M720,192 L725,205 L738,210 L725,215 L720,228 L715,215 L702,210 L715,205 Z" fill="#fde68a" opacity=".85"/><path d="M620,52 L625,65 L638,70 L625,75 L620,88 L615,75 L602,70 L615,65 Z" fill="#fde68a" opacity=".85"/><path d="M80,282 L85,295 L98,300 L85,305 L80,318 L75,305 L62,300 L75,295 Z" fill="#fde68a" opacity=".85"/><path d="M730,342 L735,355 L748,360 L735,365 L730,378 L725,365 L712,360 L725,355 Z" fill="#fde68a" opacity=".85"/>
+<rect width="800" height="600" fill="url(#shade)"/>
+</svg>

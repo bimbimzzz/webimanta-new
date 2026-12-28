@@ -7,7 +7,12 @@ Halaman pelanggan di `/video-ai`, admin di `/video-ai/admin`.
 
 1. Pelanggan pilih template (termasuk drama clickbait) atau tulis prompt,
    upload maks 9 foto referensi berlabel, pilih paket atau geser durasi
-   5-30 detik (30 detik antre = Rp55.000).
+   5-30 detik (30 detik antre = Rp55.000). Poster template drama tampil
+   di hero dan kartu template (`public/images/video-ai/*.svg`, ilustrasi
+   orisinal). Pelanggan juga bisa upload 1 audio referensi sendiri
+   (MP3/WAV maks 10 MB, wajib konfirmasi hak cipta); audio disimpan di
+   storage, dicatat di database order, dan dikirim ke MAGI-2 sebagai
+   referensi audio (batch: base64 di `parts[].audio.url`).
 2. Moderasi prompt sebelum pembayaran.
 3. QRIS Midtrans diterbitkan; pelanggan bayar dari e-wallet/m-banking apa saja.
 4. Webhook Midtrans (signature diverifikasi) menandai terbayar, lalu
@@ -46,4 +51,4 @@ php artisan queue:work   # jalankan sebagai service/supervisor
   untuk pembayaran dan generate otomatis.
 - Sesuaikan payload Sand.ai dengan dokumentasi resmi
   https://platform.sand.ai/docs bila skema berubah.
-- Hapus berkala foto/video pelanggan lama dari storage sesuai kebijakan.
+- Hapus berkala foto/audio/video pelanggan lama dari storage sesuai kebijakan.

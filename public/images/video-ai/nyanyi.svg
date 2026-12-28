@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Poster nyanyi">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#831843"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#f472b6" stop-opacity=".55"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#glow)"/>
+
+<path d="M105 0 L330 520 L470 520 L250 0 Z" fill="#facc15" opacity=".20"/><path d="M695 0 L470 520 L330 520 L550 0 Z" fill="#f472b6" opacity=".22"/>
+
+<g>
+<path d="M233.75,487.5 q12.5,-131.25 131.25,-131.25 q118.75,0 131.25,131.25 z" fill="#111827"/>
+<rect x="342.5" y="310.0" width="45.0" height="72.5" rx="20.0" fill="#b9784f"/>
+<ellipse cx="365" cy="250" rx="70.0" ry="85.0" fill="#b9784f"/>
+<path d="M292.5,202.5 q72.5,-97.5 145.0,0 l12.5,131.25 l-35.0,0 l-10.0,-77.5 q-40.0,-37.5 -80.0,0 l-10.0,77.5 l-35.0,0 z" fill="#171210"/>
+<circle cx="340.0" cy="260.0" r="6.25" fill="#241a18"/><circle cx="390.0" cy="260.0" r="6.25" fill="#241a18"/>
+<path d="M345.0,297.5 q20.0,15.0 40.0,0" stroke="#8a4b3a" stroke-width="6.25" fill="none" stroke-linecap="round"/>
+</g>
+<g transform="rotate(24 520 360)"><rect x="500" y="300" width="42" height="190" rx="21" fill="#1f2937"/><circle cx="521" cy="275" r="58" fill="#374151"/><path d="M472 250 h98 M466 278 h110 M478 306 h86" stroke="#d1d5db" stroke-width="7" stroke-linecap="round"/></g>
+<text x="120" y="180" font-family="Arial" font-size="92" fill="#fff" opacity=".9">♪</text><text x="625" y="205" font-family="Arial" font-size="76" fill="#fde68a">♫</text><text x="650" y="360" font-family="Arial" font-size="58" fill="#fff" opacity=".8">♪</text>
+<ellipse cx="400" cy="545" rx="330" ry="42" fill="#000" opacity=".35"/>
+<rect width="800" height="600" fill="url(#shade)"/>
+</svg>

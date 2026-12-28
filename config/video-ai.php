@@ -43,6 +43,14 @@ return [
         'price_at_30' => ['batch' => 55000, 'realtime' => 89000],
     ],
 
+    // Audio referensi milik pelanggan sendiri (opsional, 1 file per order).
+    // MP3/WAV maks 10 MB; disarankan maks 30 detik mengikuti durasi klip.
+    // Pelanggan wajib menyatakan audio miliknya/berizin (hak cipta).
+    'audio' => [
+        'max_kb' => 10240,
+        'mimes' => ['mp3', 'wav'],
+    ],
+
     // 9 slot foto referensi berlabel (untuk cerita bersambung, wajah konsisten).
     'photo_slots' => [
         'Pemeran utama', 'Pasangan', 'Keluarga', 'Teman', 'Lokasi',
