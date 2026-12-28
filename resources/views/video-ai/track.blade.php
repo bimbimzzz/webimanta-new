@@ -54,6 +54,7 @@ footer a:hover{color:#00a8cc}
   <div class="card">
     <p><strong>{{ $order->customer_name }}</strong> · Episode {{ $order->episode }} · {{ $order->duration_sec }} detik ·
        {{ $order->mode === 'batch' ? 'Hemat Antre' : 'Ekspres' }} · Rp{{ number_format($order->price_idr, 0, ',', '.') }}</p>
+    <p class="muted">{{ $order->modelLabel() }} · Rasio {{ $order->aspectRatioLabel() }}</p>
     <p>Status: <strong>{{ str_replace('_', ' ', $order->status) }}</strong></p>
 
     @if($order->status === 'menunggu_bayar')

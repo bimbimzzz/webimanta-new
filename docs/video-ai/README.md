@@ -92,3 +92,23 @@ VIDEO_AI_USD_IDR=18453
 ```
 
 Setelah pull: `php artisan migrate` (kolom model/resolusi/character_map).
+
+## Pilihan rasio & resolusi
+
+Form order dirapikan seperti platform video AI: kotak referensi foto
+9 slot berlabel karakter (dengan pratinjau gambar), pilihan resolusi
+480p/720p/1080p, dan pilihan rasio dengan ikon kotak rasio:
+
+- `16:9` — YouTube
+- `9:16` — TikTok / Reels (bawaan)
+- `1:1` — Feed
+- `4:3` — Klasik
+
+Rasio tersimpan di kolom `aspect_ratio` database order, tampil di
+ringkasan order, halaman lacak, dan admin, lalu dikirim ke API sebagai
+`aspect_ratio` untuk MAGI-2 (Sand.ai, real-time maupun batch) dan
+HappyWan (fal.ai). MAGI-2 selalu 1080p sehingga pilihan resolusinya
+terkunci mengikuti model; HappyWan resolusinya dipilih pelanggan.
+Setelah pull jalankan `php artisan migrate` (kolom `aspect_ratio`).
+Cocokkan nama field `aspect_ratio` dan nilai rasio yang didukung
+(termasuk 4:3) dengan dokumentasi resmi Sand.ai/fal.ai saat tes pertama.

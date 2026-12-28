@@ -121,10 +121,28 @@ input[type=text],input[type=tel],textarea,select{width:100%;padding:12px 14px;bo
 input:focus,textarea:focus,select:focus{outline:2px solid #bcd7f5;border-color:var(--brand)}
 input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .note{color:var(--muted);font-size:13.5px}
+.settings-box{border:1.5px solid var(--line);border-radius:18px;padding:6px 18px 18px;margin-top:18px;background:#f8fafc}
+.settings-box label:first-of-type{margin-top:14px}
+.choice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.choice-grid.res-grid{grid-template-columns:repeat(3,1fr)}
+.choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:14px;
+  padding:14px 8px 11px;background:#fff;cursor:pointer;font-weight:700;font-size:14px;margin:0;text-align:center;transition:border-color .15s,background .15s}
+.choice small{color:var(--muted);font-weight:600;font-size:12px;line-height:1.25}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice:has(input:checked){border-color:var(--brand);background:#e6f6fa;box-shadow:0 0 0 2px #bcd7f5 inset}
+.choice:has(input:disabled){opacity:.45;cursor:not-allowed}
+.ratio-icon{display:block;border:2.5px solid var(--brand);border-radius:5px;background:linear-gradient(135deg,#dbeafe,#e6f6fa)}
+.ratio-16-9{width:46px;height:26px}
+.ratio-9-16{width:26px;height:46px}
+.ratio-1-1{width:36px;height:36px}
+.ratio-4-3{width:44px;height:33px}
+@media (max-width:560px){.choice-grid{grid-template-columns:repeat(2,1fr)}.choice-grid.res-grid{grid-template-columns:repeat(3,1fr)}}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{border:1.5px dashed #cbd5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:600;background:#f8fafc}
 .slot input{width:100%;margin-top:7px;font-size:12px}
 .slot input[type=text]{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:13px}
+.slot-preview{width:100%;height:92px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}
+.slot.filled{border-style:solid;border-color:#9fc8ee;background:#e6f6fa}
 .prompt-preview{background:#0b1220;color:#dbeafe;border-radius:14px;padding:14px 16px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
 .audio-box{border:1.5px dashed #9fc8ee;border-radius:14px;padding:14px;background:#e6f6fa}
 .audio-box input[type=file]{width:100%;font-size:14px}
@@ -368,32 +386,53 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <label>Tambahan cerita (opsional)</label>
         <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>
 
-        <label>Pilih model</label>
-        <select name="model" id="model">
-          <option value="magi-2">MAGI-2 — utama, 1080p paling hemat, maks 30 detik</option>
-          <option value="happywan">HappyWan — premium, dialog rapi, maks 45 detik</option>
-        </select>
-        <label id="resolutionLabel" style="display:none">Resolusi HappyWan</label>
-        <select name="resolution" id="resolution" style="display:none">
-          <option value="480p">480p — paling hemat</option>
-          <option value="720p" selected>720p — jernih</option>
-          <option value="1080p">1080p — Full HD premium</option>
-        </select>
+        <div class="settings-box">
+          <label>Pilih model</label>
+          <select name="model" id="model">
+            <option value="magi-2">MAGI-2 — utama, 1080p paling hemat, maks 30 detik</option>
+            <option value="happywan">HappyWan — premium, dialog rapi, maks 45 detik</option>
+          </select>
 
-        <label>Atau geser durasi sendiri: <span id="durLabel">30</span> detik — <span id="durPrice">Rp55.000</span></label>
-        <input type="range" id="duration" name="duration_sec" min="{{ $slider['min_sec'] }}" max="{{ $slider['max_sec'] }}" value="30">
-        <label>Jalur</label>
-        <select name="mode" id="mode">
-          <option value="batch">Hemat Antre (beberapa jam s.d. 1x24 jam)</option>
-          <option value="realtime">Ekspres (hitungan menit)</option>
-        </select>
-        <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. MAGI-2 di 30 detik antre Rp55.000; HappyWan harga mengikuti durasi &amp; resolusi (30 detik 720p = Rp90.000).</p>
+          <label>Resolusi</label>
+          <div class="choice-grid res-grid" id="resolutionChoices">
+            @foreach($resolutions as $res)
+              <label class="choice">
+                <input type="radio" name="resolution" value="{{ $res }}" @checked($res === '1080p')>
+                <span>{{ $res }}</span>
+                <small>{{ $res === '480p' ? 'Paling hemat' : ($res === '720p' ? 'Jernih' : 'Full HD') }}</small>
+              </label>
+            @endforeach
+          </div>
+          <p class="note" id="resolutionNote">MAGI-2 selalu 1080p, resolusi mengikuti model. Pilih HappyWan untuk resolusi 480p/720p/1080p.</p>
+
+          <label>Ukuran / rasio video</label>
+          <div class="choice-grid" id="aspectChoices">
+            @foreach($aspectRatios as $ratio => $ratioLabel)
+              <label class="choice">
+                <input type="radio" name="aspect_ratio" value="{{ $ratio }}" @checked($ratio === $defaultAspectRatio)>
+                <span class="ratio-icon ratio-{{ str_replace(':', '-', $ratio) }}" aria-hidden="true"></span>
+                <span>{{ $ratio }}</span>
+                <small>{{ $ratioLabel }}</small>
+              </label>
+            @endforeach
+          </div>
+
+          <label>Atau geser durasi sendiri: <span id="durLabel">30</span> detik — <span id="durPrice">Rp55.000</span></label>
+          <input type="range" id="duration" name="duration_sec" min="{{ $slider['min_sec'] }}" max="{{ $slider['max_sec'] }}" value="30">
+          <label>Jalur</label>
+          <select name="mode" id="mode">
+            <option value="batch">Hemat Antre (beberapa jam s.d. 1x24 jam)</option>
+            <option value="realtime">Ekspres (hitungan menit)</option>
+          </select>
+          <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. MAGI-2 di 30 detik antre Rp55.000; HappyWan harga mengikuti durasi &amp; resolusi (30 detik 720p = Rp90.000). Rasio tidak mengubah harga.</p>
+        </div>
 
         <label>Foto referensi (maks 9) — <span id="photoCount">0</span>/9</label>
         <p class="note">Tiap slot adalah satu karakter. Isi nama karakternya supaya jelas gambar mana yang sedang bicara: peran utama bicara adalah karakter pada gambar tersebut.</p>
         <div class="slots">
           @foreach($photoSlots as $i => $slot)
             <div class="slot">Karakter {{ $i + 1 }} — {{ $slot }}
+              <img class="slot-preview" alt="Pratinjau foto {{ $slot }}">
               <input type="file" name="photos[{{ $i }}]" accept="image/*" class="photo" data-slot="{{ $slot }}">
               <input type="text" name="character_names[{{ $i }}]" class="char-name" data-slot="{{ $slot }}" maxlength="40" placeholder="Nama karakter, mis. Sari">
             </div>
@@ -420,6 +459,8 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <div class="sum-row"><span>Cerita</span><strong id="sumTemplate">Drama Cinta</strong></div>
         <div class="sum-row"><span>Paket</span><strong id="sumPackage">Hemat Antre</strong></div>
         <div class="sum-row"><span>Model</span><strong id="sumModel">MAGI-2 1080p</strong></div>
+        <div class="sum-row"><span>Resolusi</span><strong id="sumResolution">1080p</strong></div>
+        <div class="sum-row"><span>Rasio</span><strong id="sumAspect">9:16 · TikTok / Reels</strong></div>
         <div class="sum-row"><span>Durasi</span><strong id="sumDuration">30 detik</strong></div>
         <div class="sum-row"><span>Jalur</span><strong id="sumMode">Antre</strong></div>
         <div class="sum-row"><span>Foto referensi</span><strong id="sumPhotos">0/9</strong></div>
@@ -451,6 +492,8 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <p>Bisa. Upload 1 file MP3 atau WAV maks 10 MB di form order, disarankan maks 30 detik. Audio harus milikmu sendiri atau berizin; lagu berhak cipta tanpa izin dilarang.</p></details>
       <details><summary>Bedanya MAGI-2 dan HappyWan?</summary>
         <p>MAGI-2 pilihan utama: 1080p paling hemat, maks 30 detik, ada jalur antre murah. HappyWan pilihan premium: dialog lebih rapi, wajah konsisten, sekali generate sampai 45 detik, pilihan resolusi 480p/720p/1080p.</p></details>
+      <details><summary>Ukuran videonya bisa dipilih?</summary>
+        <p>Bisa. Pilih rasio 16:9 untuk YouTube, 9:16 untuk TikTok/Reels, 1:1 untuk feed, atau 4:3 klasik. Resolusi MAGI-2 selalu 1080p; HappyWan bisa 480p, 720p, atau 1080p.</p></details>
       <details><summary>Bayarnya pakai apa?</summary>
         <p>QRIS via Midtrans, bisa dari semua e-wallet dan m-banking. Begitu pembayaran terkonfirmasi, generate langsung jalan otomatis.</p></details>
     </div>
@@ -515,26 +558,58 @@ function happywanPrice(d, res) {
   const total = (modal * 1.25 + 20000 * d / 30) / 0.993;
   return Math.ceil(total / 1000) * 1000;
 }
+let lastHappywanResolution = '720p';
+function currentResolution() {
+  const checked = document.querySelector('input[name=resolution]:checked');
+  return $('model').value === 'happywan' ? (checked ? checked.value : '720p') : '1080p';
+}
+function setResolution(res) {
+  document.querySelectorAll('input[name=resolution]').forEach(r => { r.checked = r.value === res; });
+}
+function currentAspect() {
+  const checked = document.querySelector('input[name=aspect_ratio]:checked');
+  return checked ? checked.value : '9:16';
+}
+const aspectLabels = {'16:9': 'YouTube', '9:16': 'TikTok / Reels', '1:1': 'Feed', '4:3': 'Klasik'};
+function refreshAspectSummary() {
+  const ratio = currentAspect();
+  $('sumAspect').textContent = ratio + ' · ' + (aspectLabels[ratio] || '');
+  $('sumResolution').textContent = currentResolution();
+}
 function modelLabel() {
-  return $('model').value === 'happywan' ? 'HappyWan ' + $('resolution').value : 'MAGI-2 1080p';
+  return $('model').value === 'happywan' ? 'HappyWan ' + currentResolution() : 'MAGI-2 1080p';
 }
 function setSummary(pkgName, duration, mode, price) {
   $('sumPackage').textContent = pkgName;
   $('sumModel').textContent = modelLabel();
   $('sumDuration').textContent = duration + ' detik';
   $('sumMode').textContent = $('model').value === 'happywan' ? 'Premium' : (mode === 'batch' ? 'Antre' : 'Ekspres');
+  refreshAspectSummary();
   $('sumPrice').textContent = fmt(price);
 }
 function refreshSlider() {
   const isHw = $('model').value === 'happywan';
-  $('resolution').style.display = isHw ? '' : 'none';
-  $('resolutionLabel').style.display = isHw ? '' : 'none';
+  // MAGI-2 selalu 1080p (terkunci); HappyWan resolusi dipilih pelanggan.
+  if (isHw) {
+    if (document.querySelector('input[name=resolution]:checked')?.dataset.locked) setResolution(lastHappywanResolution);
+  } else {
+    const checked = document.querySelector('input[name=resolution]:checked');
+    if (checked && checked.value !== '1080p') lastHappywanResolution = checked.value;
+    setResolution('1080p');
+  }
+  document.querySelectorAll('input[name=resolution]').forEach(r => {
+    r.disabled = !isHw && r.value !== '1080p';
+    if (!isHw && r.value === '1080p') r.dataset.locked = '1'; else delete r.dataset.locked;
+  });
+  $('resolutionNote').textContent = isHw
+    ? 'HappyWan: pilih resolusi 480p (hemat), 720p (jernih), atau 1080p (Full HD premium). Harga mengikuti resolusi.'
+    : 'MAGI-2 selalu 1080p, resolusi mengikuti model. Pilih HappyWan untuk resolusi 480p/720p/1080p.';
   $('mode').disabled = isHw;
   $('duration').max = isHw ? 45 : 30;
   if (!isHw && +$('duration').value > 30) $('duration').value = 30;
   const d = +$('duration').value;
   const mode = $('mode').value;
-  const price = isHw ? happywanPrice(d, $('resolution').value)
+  const price = isHw ? happywanPrice(d, currentResolution())
                      : Math.round(priceAt30[mode] * d / 30 / 1000) * 1000;
   $('durLabel').textContent = d;
   $('durPrice').textContent = fmt(price);
@@ -545,7 +620,11 @@ function refreshSlider() {
 $('duration').addEventListener('input', refreshSlider);
 $('mode').addEventListener('change', refreshSlider);
 $('model').addEventListener('change', refreshSlider);
-$('resolution').addEventListener('change', refreshSlider);
+document.querySelectorAll('input[name=resolution]').forEach(r => r.addEventListener('change', () => {
+  if ($('model').value === 'happywan') lastHappywanResolution = r.value;
+  refreshSlider();
+}));
+document.querySelectorAll('input[name=aspect_ratio]').forEach(r => r.addEventListener('change', refreshAspectSummary));
 
 function refreshPreview() {
   const extra = document.querySelector('textarea[name=prompt]').value.trim();
@@ -553,6 +632,20 @@ function refreshPreview() {
   let n = 0;
   document.querySelectorAll('.slot').forEach(slot => {
     const file = slot.querySelector('.photo');
+    const preview = slot.querySelector('.slot-preview');
+    if (preview) {
+      if (file.files.length) {
+        if (preview.dataset.file !== file.files[0].name + file.files[0].size) {
+          preview.src = URL.createObjectURL(file.files[0]);
+          preview.dataset.file = file.files[0].name + file.files[0].size;
+        }
+        preview.style.display = 'block';
+        slot.classList.add('filled');
+      } else {
+        preview.style.display = 'none';
+        slot.classList.remove('filled');
+      }
+    }
     const nameInput = slot.querySelector('.char-name');
     const name = nameInput.value.trim();
     if (!file.files.length && !name) return;
@@ -588,9 +681,15 @@ document.querySelectorAll('.pcard').forEach(card => card.addEventListener('click
   card.classList.add('selected');
   $('package_id').value = card.dataset.package;
   $('model').value = card.dataset.model || 'magi-2';
-  if (card.dataset.resolution) $('resolution').value = card.dataset.resolution;
-  $('resolution').style.display = $('model').value === 'happywan' ? '' : 'none';
-  $('resolutionLabel').style.display = $('model').value === 'happywan' ? '' : 'none';
+  if (card.dataset.resolution) { setResolution(card.dataset.resolution); lastHappywanResolution = card.dataset.resolution; }
+  else if ($('model').value !== 'happywan') setResolution('1080p');
+  document.querySelectorAll('input[name=resolution]').forEach(r => {
+    r.disabled = $('model').value !== 'happywan' && r.value !== '1080p';
+    if ($('model').value !== 'happywan' && r.value === '1080p') r.dataset.locked = '1'; else delete r.dataset.locked;
+  });
+  $('resolutionNote').textContent = $('model').value === 'happywan'
+    ? 'HappyWan: pilih resolusi 480p (hemat), 720p (jernih), atau 1080p (Full HD premium). Harga mengikuti resolusi.'
+    : 'MAGI-2 selalu 1080p, resolusi mengikuti model. Pilih HappyWan untuk resolusi 480p/720p/1080p.';
   $('mode').disabled = $('model').value === 'happywan';
   $('duration').max = $('model').value === 'happywan' ? 45 : 30;
   $('duration').value = card.dataset.duration;
@@ -613,6 +712,7 @@ $('audio').addEventListener('change', () => {
 document.querySelector('[data-template="drama-cinta"]').classList.add('selected');
 templatePrompt = document.querySelector('[data-template="drama-cinta"]').dataset.prompt || '';
 document.querySelector('[data-package="hemat"]').classList.add('selected');
+refreshAspectSummary();
 refreshPreview();
 </script>
 </body>

@@ -62,7 +62,11 @@ class SandAiMagiService
             'model' => config('video-ai.sand_ai.model'),
             'parts' => $parts,
             'duration' => $order->duration_sec,
+            // MAGI-2 selalu 1080p; rasio mengikuti pilihan pelanggan
+            // (16:9, 9:16, 1:1, 4:3). Cocokkan nama field aspect_ratio
+            // dengan dokumentasi resmi Sand.ai saat tes pertama.
             'resolution' => '1080p',
+            'aspect_ratio' => $order->aspect_ratio ?? '9:16',
         ];
     }
 

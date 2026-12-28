@@ -84,6 +84,21 @@ return [
         'mimes' => ['mp3', 'wav'],
     ],
 
+    // Pilihan ukuran/rasio video seperti platform video AI.
+    // Rasio dikirim ke API MAGI-2 (Sand.ai) dan HappyWan (fal.ai)
+    // sebagai aspect_ratio, dicatat di database order.
+    'aspect_ratios' => [
+        '16:9' => 'YouTube',
+        '9:16' => 'TikTok / Reels',
+        '1:1' => 'Feed',
+        '4:3' => 'Klasik',
+    ],
+    'default_aspect_ratio' => '9:16',
+
+    // Pilihan resolusi. MAGI-2 selalu 1080p (mengikuti model);
+    // HappyWan resolusinya dipilih pelanggan.
+    'resolutions' => ['480p', '720p', '1080p'],
+
     // 9 slot foto referensi berlabel (untuk cerita bersambung, wajah konsisten).
     'photo_slots' => [
         'Pemeran utama', 'Pasangan', 'Keluarga', 'Teman', 'Lokasi',

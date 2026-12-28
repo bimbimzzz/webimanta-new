@@ -21,6 +21,9 @@ class OrderController extends Controller
             'photoSlots' => config('video-ai.photo_slots'),
             'slider' => config('video-ai.slider'),
             'happywanPackages' => config('video-ai.happywan_packages'),
+            'aspectRatios' => config('video-ai.aspect_ratios'),
+            'defaultAspectRatio' => config('video-ai.default_aspect_ratio', '9:16'),
+            'resolutions' => config('video-ai.resolutions'),
         ]);
     }
 
@@ -37,6 +40,9 @@ class OrderController extends Controller
             // Pilihan model: MAGI-2 utama, HappyWan premium (fal.ai).
             'model' => ['nullable', 'in:magi-2,happywan'],
             'resolution' => ['nullable', 'in:480p,720p,1080p'],
+            // Ukuran/rasio video: 16:9 YouTube, 9:16 TikTok/Reels,
+            // 1:1 Feed, 4:3 Klasik.
+            'aspect_ratio' => ['nullable', 'in:16:9,9:16,1:1,4:3'],
             // Nama karakter per slot foto (maks 9), untuk pemetaan gambar.
             'character_names' => ['nullable', 'array', 'max:9'],
             'character_names.*' => ['nullable', 'string', 'max:40'],
@@ -172,6 +178,7 @@ class OrderController extends Controller
             'character_map' => $characterMap,
             'model' => $model,
             'resolution' => $resolution,
+            'aspect_ratio' => $data['aspect_ratio'] ?? config('video-ai.default_aspect_ratio', '9:16'),
             'audio_path' => $audioPath,
             'audio_original_name' => $audioName,
             'audio_mime' => $audioMime,

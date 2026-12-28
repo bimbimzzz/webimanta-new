@@ -57,7 +57,8 @@ class FalHappyWanService
             'prompt' => $order->prompt,
             'duration' => (int) $order->duration_sec,
             'resolution' => $order->resolution ?? '720p',
-            'aspect_ratio' => '9:16',
+            // Rasio pilihan pelanggan: 16:9, 9:16, 1:1, atau 4:3.
+            'aspect_ratio' => $order->aspect_ratio ?? '9:16',
         ];
         if ($images !== []) {
             $body['image_urls'] = $images;

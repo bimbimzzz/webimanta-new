@@ -48,4 +48,13 @@ class VideoAiOrder extends Model
             ? 'HappyWan '.($this->resolution ?? '720p')
             : 'MAGI-2 1080p';
     }
+
+    /** Label rasio, mis. "9:16 · TikTok / Reels". */
+    public function aspectRatioLabel(): string
+    {
+        $ratio = $this->aspect_ratio ?? config('video-ai.default_aspect_ratio', '9:16');
+        $label = config('video-ai.aspect_ratios')[$ratio] ?? null;
+
+        return $label ? $ratio.' · '.$label : $ratio;
+    }
 }
