@@ -22,12 +22,20 @@ Route::prefix('video-ai')->name('video-ai.')->group(function () {
     // bila Laravel menolak, lihat docs/video-ai/README.md).
     Route::post('/webhook/midtrans', MidtransWebhookController::class)->name('webhook.midtrans');
 
-    // Akun pelanggan: daftar & login nomor WhatsApp + kata sandi,
+    // Akun pelanggan: daftar & login nomor WhatsApp + kata sandi / Google,
     // halaman akun berisi order milik pelanggan sendiri.
     Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('customer.login');
     Route::post('/login', [CustomerAuthController::class, 'login'])
         ->middleware('throttle:10,1')
         ->name('customer.login.submit');
+    // Pilihan Masuk dengan Google (OAuth). Callback ini yang didaftarkan
+    // sebagai Authorized redirect URI di Google Cloud Console.
+    Route::get('/login/google', [CustomerAuthController::class, 'redirectToGoogle'])
+        ->middleware('throttle:20,1')
+        ->name('customer.google');
+    Route::get('/login/google/callback', [CustomerAuthController::class, 'googleCallback'])
+        ->middleware('throttle:20,1')
+        ->name('customer.google.callback');
     Route::get('/daftar', [CustomerAuthController::class, 'showRegister'])->name('customer.register');
     Route::post('/daftar', [CustomerAuthController::class, 'register'])
         ->middleware('throttle:10,1')

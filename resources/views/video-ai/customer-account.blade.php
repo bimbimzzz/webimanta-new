@@ -34,7 +34,12 @@
 
 <main class="max-w-5xl mx-auto px-4 py-8" x-data="{ saring: 'semua' }">
   <h1 class="text-3xl font-extrabold">Halo, {{ $customer->name }}!</h1>
-  <p class="text-slate-500 mt-1">Nomor WhatsApp: <span class="font-bold text-slate-700">+{{ $customer->whatsapp }}</span></p>
+  @if($customer->whatsapp)
+    <p class="text-slate-500 mt-1">Nomor WhatsApp: <span class="font-bold text-slate-700">+{{ $customer->whatsapp }}</span></p>
+  @endif
+  @if($customer->email)
+    <p class="text-slate-500 mt-1">Email Google: <span class="font-bold text-slate-700">{{ $customer->email }}</span></p>
+  @endif
 
   @if(session('status'))
     <div class="mt-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 text-sm font-semibold">{{ session('status') }}</div>

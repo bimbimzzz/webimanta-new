@@ -407,7 +407,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <label>Nama kamu</label>
         <input type="text" name="customer_name" required maxlength="60" placeholder="Nama panggilan saja cukup" value="{{ $customer->name ?? old('customer_name') }}">
         <label>Nomor WhatsApp (dianjurkan, untuk notifikasi sudah bayar &amp; video jadi)</label>
-        <input type="tel" name="whatsapp" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel" value="{{ isset($customer) && $customer ? '0'.substr($customer->whatsapp, 2) : old('whatsapp') }}">
+        <input type="tel" name="whatsapp" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel" value="{{ isset($customer) && $customer && $customer->whatsapp ? '0'.substr($customer->whatsapp, 2) : old('whatsapp') }}">
         <p class="note">Isi nomor WA aktifmu, nanti kami kabari lewat WhatsApp begitu pembayaran diterima dan saat videomu selesai. Videonya tetap di-download dari web ini.</p>
         <label>Tambahan cerita (opsional)</label>
         <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>

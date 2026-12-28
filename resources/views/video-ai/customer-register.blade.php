@@ -25,6 +25,8 @@
       <div class="mb-4 rounded-xl bg-red-50 border border-red-200 text-red-600 px-4 py-3 text-sm font-semibold">{{ $errors->first() }}</div>
     @endif
 
+    @include('video-ai.partials.google-button')
+
     <form method="POST" action="{{ route('video-ai.customer.register.submit') }}" class="space-y-4">
       @csrf
       <div>

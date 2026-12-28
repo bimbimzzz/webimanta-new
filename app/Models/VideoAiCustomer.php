@@ -6,7 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Akun pelanggan Video AI: masuk pakai nomor WhatsApp + kata sandi.
+ * Akun pelanggan Video AI: masuk pakai nomor WhatsApp + kata sandi
+ * atau akun Google (google_id + email; whatsapp/password boleh kosong).
  * Terpisah dari login admin (token .env) dan dari user website utama.
  */
 class VideoAiCustomer extends Model

@@ -10,6 +10,19 @@ return [
     // Token halaman admin (isi di .env server). Kosong = admin terkunci.
     'admin_token' => env('VIDEO_AI_ADMIN_TOKEN'),
 
+    // Login pelanggan dengan Google (OAuth 2.0 / OpenID Connect manual,
+    // tanpa paket Socialite). Buat OAuth client tipe Web application di
+    // Google Cloud Console, lalu isi tiga nilai ini di .env server.
+    // GOOGLE_REDIRECT_URI harus sama persis dengan Authorized redirect URI
+    // yang didaftarkan di Google. Bila kosong, alamat callback route
+    // /video-ai/login/google/callback dipakai otomatis. Panduan lengkap:
+    // docs/video-ai/README.md bagian "Login Google".
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect_uri' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
     'sand_ai' => [
         'api_key' => env('SAND_AI_API_KEY'),
         'model' => env('SAND_AI_MODEL', 'magi-2'),

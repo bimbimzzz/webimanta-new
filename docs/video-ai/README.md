@@ -178,3 +178,71 @@ WA API terhubung/belum.
   footer halaman Video AI.
 - Setelah `git pull`, jalankan `php artisan migrate` sekali untuk
   tabel `video_ai_customers` dan kolom `customer_id`.
+
+### Login Google
+
+Halaman login (`/video-ai/login`) dan daftar (`/video-ai/daftar`) punya
+tombol **Masuk dengan Google** di samping login nomor WhatsApp. Alurnya
+OAuth 2.0 / OpenID Connect manual (paket Socialite belum terpasang, jadi
+tidak perlu install paket baru): pelanggan login di Google, Google
+mengembalikan pelanggan ke `/video-ai/login/google/callback`, server
+menukar kode jadi profil (nama + email terverifikasi), lalu:
+
+- akun yang sudah terhubung Google itu langsung masuk;
+- akun lama dengan email yang sama dihubungkan (`google_id` + `email`
+  di tabel `video_ai_customers`);
+- pelanggan baru dibuat otomatis, tanpa wajib nomor WA / kata sandi
+  (kolom `whatsapp` dan `password` sekarang boleh kosong).
+
+Bila kredensial Google belum diisi, tombol tetap tampil, tetapi diklik
+memberi pesan jelas "Login Google belum aktif" dan pelanggan diarahkan
+login pakai nomor WhatsApp.
+
+#### Cara mengaktifkan (sekali saja, di Google Cloud Console)
+
+1. Buka Google Cloud Console, buat/pilih project (mis. `webimanta`).
+2. Menu **Google Auth Platform** (di tampilan lama: **APIs & Services →
+   OAuth consent screen**). Isi nama aplikasi (mis. `Webimanta Video AI`)
+   dan email dukungan. **Audience: External**. Bila statusnya masih
+   **Testing**, hanya email yang didaftarkan sebagai *test user* yang
+   bisa login; untuk pelanggan umum klik **Publish app** sampai status
+   **In production**.
+3. Menu **Google Auth Platform → Data Access**: pastikan scope
+   `openid`, `email`, dan `profile` ada (tiga itu saja, tidak minta
+   akses lain).
+4. Menu **Google Auth Platform → Clients → Create client** (tampilan
+   lama: **APIs & Services → Credentials → Create credentials → OAuth
+   client ID**). **Application type: Web application**, nama bebas
+   (mis. `Video AI Webimanta`).
+5. Di **Authorized redirect URIs**, tambahkan alamat callback persis
+   sama huruf per huruf dengan yang dipakai website:
+   - Tes di laptop: `http://127.0.0.1:8000/video-ai/login/google/callback`
+   - Produksi: `https://webimanta.id/video-ai/login/google/callback`
+     (ganti domain bila Video AI nanti pindah domain sendiri).
+   Boleh mendaftarkan dua-duanya sekaligus. `localhost` dan
+   `127.0.0.1` dianggap alamat berbeda oleh Google, jadi pakai satu
+   yang sama terus: buka website dari alamat yang sama dengan redirect
+   URI-nya, jangan campur. **Authorized JavaScript origins** tidak
+   wajib untuk alur ini; bila mau diisi, isi asal websitenya saja
+   (mis. `http://127.0.0.1:8000` dan `https://webimanta.id`).
+6. Klik **Create**. Google menampilkan **Client ID** dan
+   **Client secret**. Salin keduanya langsung ke `.env` server, jangan
+   kirim lewat chat dan jangan commit ke GitHub:
+
+```
+GOOGLE_CLIENT_ID=isi-client-id-dari-google
+GOOGLE_CLIENT_SECRET=isi-client-secret-dari-google
+GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/video-ai/login/google/callback
+```
+
+   Di server produksi, `GOOGLE_REDIRECT_URI` diganti alamat produksi
+   yang sama persis dengan yang didaftarkan di langkah 5.
+7. Jalankan `php artisan migrate` lalu `php artisan config:clear`,
+   buka `/video-ai/login`, klik **Masuk dengan Google**, pilih akun,
+   dan pelanggan harus mendarat di `/video-ai/akun`.
+
+Catatan: perubahan OAuth client di Google kadang butuh beberapa menit
+sampai berlaku. Error `redirect_uri_mismatch` artinya alamat callback
+di `.env`/website tidak sama persis dengan **Authorized redirect URIs**
+di Google; samakan huruf per huruf (http/https, domain, port, dan
+tanpa garis miring tambahan di akhir).
