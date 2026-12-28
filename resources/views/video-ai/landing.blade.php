@@ -537,6 +537,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     <div class="footer-bottom">
       <span>&copy; 2026 Webimanta Solusi Digital. Hak Cipta Dilindungi Undang-Undang.</span>
       <div class="footer-bottom-links">
+        <a href="{{ route('video-ai.admin.login') }}">Admin</a>
         <a href="{{ route('privacy') }}">Kebijakan Privasi</a>
         <a href="{{ route('terms') }}">Syarat &amp; Ketentuan</a>
       </div>

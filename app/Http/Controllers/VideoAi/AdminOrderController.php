@@ -21,13 +21,18 @@ class AdminOrderController extends Controller
     {
         $token = config('video-ai.admin_token');
 
-        return $token && hash_equals($token, (string) $request->session()->get('video_ai_admin'));
+        // Sesi hanya menyimpan sidik jari token, bukan token aslinya.
+        // Bila token di .env diganti, sesi login lama otomatis tidak berlaku.
+        return $token && hash_equals(
+            hash('sha256', $token),
+            (string) $request->session()->get('video_ai_admin')
+        );
     }
 
     public function index(Request $request)
     {
         if (! $this->guard($request)) {
-            return view('video-ai.admin', ['orders' => null, 'locked' => true]);
+            return redirect()->route('video-ai.admin.login');
         }
 
         $whatsapp = app(WhatsAppNotificationService::class);
@@ -41,7 +46,6 @@ class AdminOrderController extends Controller
         }
 
         return view('video-ai.admin', [
-            'locked' => false,
             'orders' => $orders,
             'whatsappConfigured' => $whatsapp->configured(),
             'sandAiConfigured' => app(SandAiMagiService::class)->configured(),
@@ -53,14 +57,53 @@ class AdminOrderController extends Controller
         ]);
     }
 
-    public function login(Request $request)
+    /** Halaman login admin: /video-ai/admin/login */
+    public function showLogin(Request $request)
     {
-        $token = config('video-ai.admin_token');
-        if ($token && hash_equals($token, (string) $request->input('token'))) {
-            $request->session()->put('video_ai_admin', $token);
+        if ($this->guard($request)) {
+            return redirect()->route('video-ai.admin');
         }
 
-        return redirect()->route('video-ai.admin');
+        return view('video-ai.admin-login', [
+            'tokenConfigured' => (bool) config('video-ai.admin_token'),
+        ]);
+    }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'token' => ['required', 'string'],
+        ], [
+            'token.required' => 'Isi token/kata sandi admin dulu.',
+        ]);
+
+        $token = config('video-ai.admin_token');
+        if (! $token) {
+            return back()->withErrors([
+                'token' => 'VIDEO_AI_ADMIN_TOKEN belum diisi di .env server.',
+            ]);
+        }
+
+        if (! hash_equals($token, (string) $request->input('token'))) {
+            return back()->withErrors([
+                'token' => 'Token/kata sandi admin salah. Coba lagi.',
+            ]);
+        }
+
+        $request->session()->regenerate();
+        $request->session()->put('video_ai_admin', hash('sha256', $token));
+
+        return redirect()->route('video-ai.admin')
+            ->with('status', 'Selamat datang, BosssBimo. Kamu sudah masuk dashboard admin.');
+    }
+
+    public function logout(Request $request)
+    {
+        $request->session()->forget('video_ai_admin');
+        $request->session()->regenerateToken();
+
+        return redirect()->route('video-ai.admin.login')
+            ->with('status', 'Kamu sudah keluar dari dashboard admin.');
     }
 
     /** Tombol ulang generate dari admin. */

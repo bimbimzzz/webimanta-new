@@ -18,7 +18,11 @@ Route::prefix('video-ai')->name('video-ai.')->group(function () {
     Route::post('/webhook/midtrans', MidtransWebhookController::class)->name('webhook.midtrans');
 
     Route::get('/admin', [AdminOrderController::class, 'index'])->name('admin');
-    Route::post('/admin/login', [AdminOrderController::class, 'login'])->name('admin.login');
+    Route::get('/admin/login', [AdminOrderController::class, 'showLogin'])->name('admin.login');
+    Route::post('/admin/login', [AdminOrderController::class, 'login'])
+        ->middleware('throttle:10,1')
+        ->name('admin.login.submit');
+    Route::post('/admin/logout', [AdminOrderController::class, 'logout'])->name('admin.logout');
     Route::post('/admin/ulang/{code}', [AdminOrderController::class, 'regenerate'])->name('admin.regenerate');
     Route::post('/admin/cek/{code}', [AdminOrderController::class, 'refresh'])->name('admin.refresh');
 });

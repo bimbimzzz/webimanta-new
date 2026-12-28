@@ -1,7 +1,10 @@
 # Modul Jasa Generate Video AI (tambahan)
 
 Fitur tambahan di atas website yang ada, tanpa mengubah tampilan/struktur lama.
-Halaman pelanggan di `/video-ai`, admin di `/video-ai/admin`.
+Halaman pelanggan di `/video-ai`, login admin di `/video-ai/admin/login`
+(token dari `VIDEO_AI_ADMIN_TOKEN` di `.env`), dashboard admin di
+`/video-ai/admin` (ada tombol Keluar; tautan Admin kecil ada di footer
+`/video-ai`). Halaman login dan dashboard admin memakai Tailwind + Alpine.js.
 
 ## Alur
 
