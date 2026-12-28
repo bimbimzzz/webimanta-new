@@ -11,7 +11,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Webhook Midtrans datang dari server Midtrans (tanpa sesi/CSRF).
+        // Keamanannya dijaga verifikasi signature di controller webhook.
+        $middleware->validateCsrfTokens(except: [
+            'video-ai/webhook/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

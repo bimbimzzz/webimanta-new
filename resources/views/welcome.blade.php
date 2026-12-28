@@ -102,6 +102,7 @@
                 <a href="#jasa-web" class="nav-link">Jasa Web</a>
                 <a href="#keunggulan" class="nav-link">Keunggulan</a>
                 <a href="#kontak" class="nav-link">Kontak</a>
+                <a href="{{ route('video-ai.landing') }}" class="nav-link">Video AI</a>
                 <a href="{{ route('chatbot') }}" class="nav-link"
                     style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"

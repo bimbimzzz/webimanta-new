@@ -168,3 +168,6 @@ Route::post('/api/chat', function (Request $request) {
         return response()->json(['error' => 'Connection failed: ' . $e->getMessage()], 500);
     }
 })->name('chat.proxy');
+
+// Tambahan: modul jasa generate video AI (file rute baru, website lama tidak diubah).
+require __DIR__ . '/video-ai.php';

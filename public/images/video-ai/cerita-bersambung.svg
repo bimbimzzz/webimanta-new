@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Poster cerita-bersambung">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#09090b"/><stop offset="1" stop-color="#312e81"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".38" r=".65"><stop offset="0" stop-color="#f59e0b" stop-opacity=".55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#glow)"/>
+
+<rect x="285" y="55" width="230" height="490" rx="18" fill="#292524"/>
+<rect x="310" y="82" width="180" height="438" rx="12" fill="#44403c"/>
+<path d="M490 82 L690 600 L490 520 Z" fill="#fde68a" opacity=".48"/>
+<path d="M490 82 L565 600 L490 520 Z" fill="#fff7ed" opacity=".55"/>
+<circle cx="455" cy="315" r="15" fill="#fbbf24"/>
+<path d="M120 545 q90-55 180 0 t180 0 t200 0" stroke="#a78bfa" stroke-width="10" fill="none" stroke-dasharray="4 24" stroke-linecap="round"/>
+<circle cx="145" cy="150" r="42" fill="#ede9fe"/><text x="145" y="168" text-anchor="middle" font-family="Arial" font-weight="700" font-size="48" fill="#4c1d95">1</text>
+<path d="M190 150 h95 M262 128 l28 22 l-28 22" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90,72 L95,85 L108,90 L95,95 L90,108 L85,95 L72,90 L85,85 Z" fill="#c4b5fd" opacity=".85"/><path d="M150,162 L155,175 L168,180 L155,185 L150,198 L145,185 L132,180 L145,175 Z" fill="#c4b5fd" opacity=".85"/><path d="M680,82 L685,95 L698,100 L685,105 L680,118 L675,105 L662,100 L675,95 Z" fill="#c4b5fd" opacity=".85"/><path d="M720,192 L725,205 L738,210 L725,215 L720,228 L715,215 L702,210 L715,205 Z" fill="#c4b5fd" opacity=".85"/><path d="M620,52 L625,65 L638,70 L625,75 L620,88 L615,75 L602,70 L615,65 Z" fill="#c4b5fd" opacity=".85"/><path d="M80,282 L85,295 L98,300 L85,305 L80,318 L75,305 L62,300 L75,295 Z" fill="#c4b5fd" opacity=".85"/><path d="M730,342 L735,355 L748,360 L735,365 L730,378 L725,365 L712,360 L725,355 Z" fill="#c4b5fd" opacity=".85"/>
+<rect width="800" height="600" fill="url(#shade)"/>
+</svg>

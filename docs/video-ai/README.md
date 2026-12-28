@@ -1,0 +1,116 @@
+# Modul Jasa Generate Video AI (tambahan)
+
+Fitur tambahan di atas website yang ada, tanpa mengubah tampilan/struktur lama.
+Halaman pelanggan di `/video-ai`, admin di `/video-ai/admin`.
+
+## Alur
+
+1. Pelanggan pilih template (termasuk drama clickbait) atau tulis prompt,
+   upload maks 9 foto referensi berlabel, pilih paket atau geser durasi
+   5-30 detik (30 detik antre = Rp55.000). Poster template drama tampil
+   di hero dan kartu template (`public/images/video-ai/*.svg`, ilustrasi
+   orisinal). Pelanggan juga bisa upload 1 audio referensi sendiri
+   (MP3/WAV maks 10 MB, wajib konfirmasi hak cipta); audio disimpan di
+   storage, dicatat di database order, dan dikirim ke MAGI-2 sebagai
+   referensi audio (batch: base64 di `parts[].audio.url`).
+2. Moderasi prompt sebelum pembayaran.
+3. QRIS Midtrans diterbitkan; pelanggan bayar dari e-wallet/m-banking apa saja.
+4. Webhook Midtrans (signature diverifikasi) menandai terbayar, lalu
+   `GenerateVideoAiJob` langsung jalan otomatis ke MAGI-2 Sand.ai:
+   real-time $0,08/detik atau batch $0,05/detik (antre beberapa jam s.d. 1x24 jam).
+5. Hasil disimpan di storage; pelanggan download dari web pakai kode order
+   (TIDAK dikirim lewat WhatsApp).
+6. Sambung Episode: order berikutnya memakai kode episode sebelumnya,
+   foto referensi diwarisi supaya wajah tokoh konsisten.
+
+## Environment variable (.env server, jangan commit)
+
+```
+SAND_AI_API_KEY=
+SAND_AI_MODEL=magi-2
+MIDTRANS_SERVER_KEY=
+MIDTRANS_CLIENT_KEY=
+MIDTRANS_IS_PRODUCTION=false
+VIDEO_AI_ADMIN_TOKEN=
+VIDEO_AI_BRAND=VideoGerak AI
+```
+
+## Deploy di server Laravel
+
+```bash
+git pull
+php artisan migrate
+php artisan config:cache
+php artisan queue:work   # jalankan sebagai service/supervisor
+```
+
+- Tes pembayaran sandbox tanpa API video: lihat
+  `docs/video-ai/TES-MIDTRANS.md` (mode `VIDEO_AI_PAYMENT_TEST=true`).
+- Webhook Midtrans: daftarkan `https://domain/video-ai/webhook/midtrans`
+  di dashboard Midtrans. Bila Laravel menolak CSRF, tambahkan pengecualian
+  `video-ai/webhook/*` di `bootstrap/app.php` (validateCsrfTokens except).
+- Butuh server PHP/Laravel + queue worker; GitHub Pages statis tidak cukup
+  untuk pembayaran dan generate otomatis.
+- Sesuaikan payload Sand.ai dengan dokumentasi resmi
+  https://platform.sand.ai/docs bila skema berubah.
+- Hapus berkala foto/audio/video pelanggan lama dari storage sesuai kebijakan.
+
+## Model premium HappyWan (fal.ai)
+
+Di samping MAGI-2 (utama), pelanggan bisa memilih HappyWan lewat fal.ai:
+480p $0,05/detik, 720p $0,10/detik, 1080p $0,20/detik, maks 45 detik.
+Harga jual = (modal + cadangan ulang 25% + target untung Rp20.000 per
+30 detik) / (1 - biaya QRIS 0,7%), dibulatkan ke atas per Rp1.000,
+kurs `VIDEO_AI_USD_IDR` (awal 18453, sesuaikan berkala). Paket:
+Hemat 30dtk 480p Rp55.000, Jernih 30dtk 720p Rp90.000,
+Panjang 45dtk 720p Rp135.000, Premium 30dtk 1080p Rp160.000.
+Geser durasi 5-45 detik juga tersedia untuk HappyWan.
+Order mencatat `model`, `resolution`, dan `provider_job_id`;
+admin menampilkan model dan status API key fal.ai.
+Endpoint fal.ai: `alibaba/happy-wan/reference-to-video` bila ada
+foto/audio referensi, `alibaba/happy-wan/text-to-video` bila prompt saja
+(bisa diganti lewat `FAL_HAPPYWAN_MODEL_REFERENCE`/`FAL_HAPPYWAN_MODEL_TEXT`).
+Cocokkan payload & ketersediaan resolusi dengan docs fal.ai saat tes pertama.
+
+## Pemetaan 9 foto referensi ke karakter
+
+Tiap slot foto adalah satu karakter (Karakter 1 Pemeran Utama, Karakter 2
+Pasangan, dst) dan pelanggan mengisi nama karakternya di form. Prompt yang
+dikirim ke model otomatis ditambah keterangan pemetaan, contoh:
+"Gambar 1 adalah Pemeran utama bernama Sari. Saat Pemeran utama bernama
+Sari bicara, gunakan wajah, ekspresi, dan suara karakter Gambar 1; jangan
+tertukar dengan karakter gambar lain." Penomoran Gambar mengikuti urutan
+foto yang benar-benar terunggah/dikirim. Form menampilkan pratinjau prompt
+gabungan, dan pemetaan tersimpan di kolom `character_map` database order
+serta tampil di admin. Episode berikutnya mewarisi pemetaan episode lalu.
+
+Environment variable tambahan:
+
+```
+FAL_API_KEY=
+FAL_HAPPYWAN_MODEL_REFERENCE=alibaba/happy-wan/reference-to-video
+FAL_HAPPYWAN_MODEL_TEXT=alibaba/happy-wan/text-to-video
+VIDEO_AI_USD_IDR=18453
+```
+
+Setelah pull: `php artisan migrate` (kolom model/resolusi/character_map).
+
+## Pilihan rasio & resolusi
+
+Form order dirapikan seperti platform video AI: kotak referensi foto
+9 slot berlabel karakter (dengan pratinjau gambar), pilihan resolusi
+480p/720p/1080p, dan pilihan rasio dengan ikon kotak rasio:
+
+- `16:9` — YouTube
+- `9:16` — TikTok / Reels (bawaan)
+- `1:1` — Feed
+- `4:3` — Klasik
+
+Rasio tersimpan di kolom `aspect_ratio` database order, tampil di
+ringkasan order, halaman lacak, dan admin, lalu dikirim ke API sebagai
+`aspect_ratio` untuk MAGI-2 (Sand.ai, real-time maupun batch) dan
+HappyWan (fal.ai). MAGI-2 selalu 1080p sehingga pilihan resolusinya
+terkunci mengikuti model; HappyWan resolusinya dipilih pelanggan.
+Setelah pull jalankan `php artisan migrate` (kolom `aspect_ratio`).
+Cocokkan nama field `aspect_ratio` dan nilai rasio yang didukung
+(termasuk 4:3) dengan dokumentasi resmi Sand.ai/fal.ai saat tes pertama.
