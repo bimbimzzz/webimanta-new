@@ -5,6 +5,7 @@ namespace App\Http\Controllers\VideoAi;
 use App\Http\Controllers\Controller;
 use App\Jobs\VideoAi\GenerateVideoAiJob;
 use App\Models\VideoAiOrder;
+use App\Services\VideoAi\FalHappyWanService;
 use App\Services\VideoAi\SandAiMagiService;
 use Illuminate\Http\Request;
 
@@ -31,6 +32,7 @@ class AdminOrderController extends Controller
             'locked' => false,
             'orders' => VideoAiOrder::latest()->limit(100)->get(),
             'sandAiConfigured' => app(SandAiMagiService::class)->configured(),
+            'falConfigured' => app(FalHappyWanService::class)->configured(),
         ]);
     }
 
@@ -55,16 +57,18 @@ class AdminOrderController extends Controller
         return redirect()->route('video-ai.admin');
     }
 
-    /** Cek status job Sand.ai dan unduh hasil ke storage bila selesai. */
-    public function refresh(Request $request, string $code, SandAiMagiService $sandAi)
+    /** Cek status job provider (Sand.ai/fal.ai) dan unduh hasil bila selesai. */
+    public function refresh(Request $request, string $code, SandAiMagiService $sandAi, FalHappyWanService $fal)
     {
         abort_unless($this->guard($request), 403);
         $order = VideoAiOrder::where('code', $code)->firstOrFail();
-        if ($order->sandai_job_id) {
-            $result = $sandAi->checkStatus($order);
+        $isHappyWan = ($order->model ?? 'magi-2') === 'happywan';
+        if ($isHappyWan ? $order->provider_job_id : $order->sandai_job_id) {
+            $service = $isHappyWan ? $fal : $sandAi;
+            $result = $service->checkStatus($order);
             if ($result['status'] === 'selesai' && $result['video_url']) {
                 $order->update([
-                    'result_video_path' => $sandAi->downloadResult($order, $result['video_url']),
+                    'result_video_path' => $service->downloadResult($order, $result['video_url']),
                     'status' => 'selesai',
                     'finished_at' => now(),
                 ]);

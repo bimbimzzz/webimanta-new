@@ -20,6 +20,39 @@ return [
         'max_duration_sec' => 30,
     ],
 
+    // HappyWan (Alibaba) lewat fal.ai, pilihan model PREMIUM di samping
+    // MAGI-2. Tarif fal.ai: 480p $0,05/detik, 720p $0,10/detik,
+    // 1080p $0,20/detik, maks 45 detik sekali generate.
+    // API key hanya dari environment variable FAL_API_KEY.
+    'fal' => [
+        'api_key' => env('FAL_API_KEY'),
+        'base_url' => env('FAL_BASE_URL', 'https://queue.fal.run'),
+        // Endpoint fal.ai; reference-to-video bila ada foto/audio referensi,
+        // text-to-video bila prompt saja. Cocokkan dgn docs fal.ai saat tes.
+        'model_reference' => env('FAL_HAPPYWAN_MODEL_REFERENCE', 'alibaba/happy-wan/reference-to-video'),
+        'model_text' => env('FAL_HAPPYWAN_MODEL_TEXT', 'alibaba/happy-wan/text-to-video'),
+        'rates_usd' => ['480p' => 0.05, '720p' => 0.10, '1080p' => 0.20],
+        'max_duration_sec' => 45,
+    ],
+
+    // Kurs & margin HappyWan: harga = (modal + cadangan ulang 25% +
+    // target untung Rp20.000 per 30 detik) / (1 - biaya QRIS 0,7%),
+    // dibulatkan ke atas per Rp1.000. Kurs dicek 28 Des 2026.
+    'pricing' => [
+        'usd_idr' => (int) env('VIDEO_AI_USD_IDR', 18453),
+        'retry_reserve' => 0.25,
+        'profit_per_30_idr' => 20000,
+        'qris_fee' => 0.007,
+    ],
+
+    // Paket HappyWan premium (harga hasil rumus di atas).
+    'happywan_packages' => [
+        'hw-hemat' => ['name' => 'HappyWan Hemat', 'duration_sec' => 30, 'resolution' => '480p', 'price_idr' => 55000, 'note' => '30 detik, dialog rapi, resolusi 480p'],
+        'hw-jernih' => ['name' => 'HappyWan Jernih', 'duration_sec' => 30, 'resolution' => '720p', 'price_idr' => 90000, 'note' => '30 detik kualitas 720p, wajah konsisten'],
+        'hw-panjang' => ['name' => 'HappyWan Panjang', 'duration_sec' => 45, 'resolution' => '720p', 'price_idr' => 135000, 'note' => '45 detik sekali jadi, tanpa sambung klip'],
+        'hw-premium' => ['name' => 'HappyWan Premium', 'duration_sec' => 30, 'resolution' => '1080p', 'price_idr' => 160000, 'note' => '30 detik Full HD 1080p'],
+    ],
+
     'midtrans' => [
         'server_key' => env('MIDTRANS_SERVER_KEY'),
         'client_key' => env('MIDTRANS_CLIENT_KEY'),

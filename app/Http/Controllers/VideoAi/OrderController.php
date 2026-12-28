@@ -20,6 +20,7 @@ class OrderController extends Controller
             'templates' => config('video-ai.templates'),
             'photoSlots' => config('video-ai.photo_slots'),
             'slider' => config('video-ai.slider'),
+            'happywanPackages' => config('video-ai.happywan_packages'),
         ]);
     }
 
@@ -31,8 +32,14 @@ class OrderController extends Controller
             'template_id' => ['required', 'string'],
             'prompt' => ['nullable', 'string', 'max:2000'],
             'package_id' => ['nullable', 'string'],
-            'duration_sec' => ['nullable', 'integer', 'min:5', 'max:30'],
+            'duration_sec' => ['nullable', 'integer', 'min:5', 'max:45'],
             'mode' => ['nullable', 'in:realtime,batch'],
+            // Pilihan model: MAGI-2 utama, HappyWan premium (fal.ai).
+            'model' => ['nullable', 'in:magi-2,happywan'],
+            'resolution' => ['nullable', 'in:480p,720p,1080p'],
+            // Nama karakter per slot foto (maks 9), untuk pemetaan gambar.
+            'character_names' => ['nullable', 'array', 'max:9'],
+            'character_names.*' => ['nullable', 'string', 'max:40'],
             'previous_code' => ['nullable', 'string', 'max:20'],
             'photos' => ['nullable', 'array', 'max:9'],
             'photos.*' => ['image', 'max:10240'],
@@ -58,12 +65,25 @@ class OrderController extends Controller
 
         // Harga ditentukan server, bukan dari browser.
         $packages = config('video-ai.packages');
-        if (! empty($data['package_id']) && isset($packages[$data['package_id']])) {
+        $happywanPackages = config('video-ai.happywan_packages');
+        $model = $data['model'] ?? 'magi-2';
+        $resolution = '1080p'; // MAGI-2 selalu 1080p
+        if (! empty($data['package_id']) && isset($happywanPackages[$data['package_id']])) {
+            $package = $happywanPackages[$data['package_id']];
+            [$duration, $mode, $price] = [$package['duration_sec'], 'realtime', $package['price_idr']];
+            [$model, $resolution, $packageId] = ['happywan', $package['resolution'], $data['package_id']];
+        } elseif (! empty($data['package_id']) && isset($packages[$data['package_id']])) {
             $package = $packages[$data['package_id']];
             [$duration, $mode, $price] = [$package['duration_sec'], $package['mode'], $package['price_idr']];
-            $packageId = $data['package_id'];
-        } else {
+            [$model, $packageId] = ['magi-2', $data['package_id']];
+        } elseif ($model === 'happywan') {
             $duration = $data['duration_sec'] ?? 30;
+            $mode = 'realtime';
+            $resolution = $data['resolution'] ?? '720p';
+            $price = VideoAiOrder::priceForHappyWan($duration, $resolution);
+            $packageId = 'geser-happywan';
+        } else {
+            $duration = min(30, $data['duration_sec'] ?? 30); // MAGI-2 maks 30 detik
             $mode = $data['mode'] ?? 'batch';
             $price = VideoAiOrder::priceForSlider($duration, $mode);
             $packageId = 'geser';
@@ -78,12 +98,54 @@ class OrderController extends Controller
 
         $photos = [];
         $slots = config('video-ai.photo_slots');
-        foreach ($request->file('photos', []) as $i => $file) {
+        $names = $data['character_names'] ?? [];
+        // Urutan gambar yang dikirim ke model = urutan slot yang terisi,
+        // jadi penomoran Gambar 1..9 mengikuti urutan kirim tersebut.
+        foreach ($slots as $i => $slot) {
+            $file = $request->file('photos.'.$i);
+            if (! $file) {
+                continue;
+            }
             $path = $file->storeAs('video-ai/photos/'.$code, ($i + 1).'.'.$file->getClientOriginalExtension());
-            $photos[] = ['label' => $slots[$i] ?? 'Foto '.($i + 1), 'path' => $path];
+            $photos[] = [
+                'label' => $slot,
+                'slot_index' => $i,
+                'name' => trim($names[$i] ?? '') ?: null,
+                'path' => $path,
+            ];
         }
         if ($photos === [] && $previous) {
             $photos = $previous->photos ?? [];
+        }
+
+        // Pemetaan gambar -> karakter: prompt harus jelas gambar mana yang
+        // sedang bicara. Peran utama bicara = karakter gambar tersebut.
+        $characterMap = [];
+        $mappingLines = [];
+        foreach ($photos as $idx => $photo) {
+            $n = $idx + 1;
+            $role = $photo['label'] ?? ('Karakter '.$n);
+            $name = $photo['name'] ?? trim($names[$photo['slot_index'] ?? $idx] ?? '');
+            $characterMap[] = ['image' => $n, 'slot' => $role, 'name' => $name ?: null, 'role' => $role];
+            $who = $name ? $role.' bernama '.$name : $role;
+            $mappingLines[] = 'Gambar '.$n.' adalah '.$who.'. Saat '.$who.' bicara, '
+                .'gunakan wajah, ekspresi, dan suara karakter Gambar '.$n
+                .'; jangan tertukar dengan karakter gambar lain.';
+        }
+        if ($characterMap === [] && $previous?->character_map) {
+            $characterMap = $previous->character_map;
+            foreach ($characterMap as $entry) {
+                $who = ($entry['name'] ?? null) ? $entry['role'].' bernama '.$entry['name'] : $entry['role'];
+                $mappingLines[] = 'Gambar '.$entry['image'].' adalah '.$who.'. Saat '.$who.' bicara, '
+                    .'gunakan wajah, ekspresi, dan suara karakter Gambar '.$entry['image']
+                    .'; jangan tertukar dengan karakter gambar lain.';
+            }
+        }
+        if ($mappingLines !== []) {
+            $prompt .= "\n\nPemetaan gambar referensi ke karakter (wajib diikuti):\n"
+                .implode("\n", $mappingLines)
+                ."\nPeran utama yang bicara adalah karakter pada gambar yang disebut; "
+                .'karakter lain hanya bereaksi, tidak ikut bicara pada giliran itu.';
         }
 
         // Simpan audio referensi di storage; database hanya menyimpan
@@ -107,6 +169,9 @@ class OrderController extends Controller
             'package_id' => $packageId,
             'prompt' => $prompt,
             'photos' => $photos,
+            'character_map' => $characterMap,
+            'model' => $model,
+            'resolution' => $resolution,
             'audio_path' => $audioPath,
             'audio_original_name' => $audioName,
             'audio_mime' => $audioMime,

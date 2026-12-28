@@ -123,6 +123,8 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{border:1.5px dashed #cbd5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:600;background:#f8fafc}
 .slot input{width:100%;margin-top:7px;font-size:12px}
+.slot input[type=text]{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font-size:13px}
+.prompt-preview{background:#0b1220;color:#dbeafe;border-radius:14px;padding:14px 16px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
 .audio-box{border:1.5px dashed #9fc8ee;border-radius:14px;padding:14px;background:#e6f6fa}
 .audio-box input[type=file]{width:100%;font-size:14px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;margin-top:12px}
@@ -223,7 +225,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     </div>
     <div class="grid" id="templates">
       @foreach($templates as $id => $t)
-        <div class="tcard" data-template="{{ $id }}" data-name="{{ $t['name'] }}">
+        <div class="tcard" data-template="{{ $id }}" data-name="{{ $t['name'] }}" data-prompt="{{ $t['prompt'] }}">
           <img class="poster" src="{{ asset('images/video-ai/' . $id . '.svg') }}" alt="Poster {{ $t['name'] }}" loading="lazy">
           <div class="tbody">
             <span class="tag">{{ $t['name'] }}</span>
@@ -272,6 +274,39 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
       @endforeach
     </div>
     <p class="pay-note">Pembayaran QRIS via Midtrans — bisa dari semua e-wallet &amp; m-banking. Begitu pembayaran masuk, generate langsung jalan otomatis.</p>
+  </div>
+</section>
+
+<section id="paket-happywan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Model Premium</div>
+      <h2>HappyWan: dialog lebih rapi, sampai 45 detik</h2>
+      <p>Pilihan premium di samping MAGI-2. Wajah dari foto referensi konsisten, sekali generate bisa 45 detik tanpa sambung klip.</p>
+    </div>
+    <div class="pricing" id="packages-happywan">
+      @foreach($happywanPackages as $id => $p)
+        <div class="pcard {{ $id === 'hw-jernih' ? 'popular' : '' }}" data-package="{{ $id }}" data-name="{{ $p['name'] }}"
+             data-price="{{ $p['price_idr'] }}" data-duration="{{ $p['duration_sec'] }}" data-mode="realtime"
+             data-model="happywan" data-resolution="{{ $p['resolution'] }}">
+          @if($id === 'hw-jernih')<div class="badge">Premium Favorit</div>@endif
+          <div class="pname">{{ $p['name'] }}</div>
+          <div class="pmode">{{ $p['duration_sec'] }} detik · HappyWan {{ $p['resolution'] }}</div>
+          <div class="price">Rp{{ number_format($p['price_idr'], 0, ',', '.') }} <small>/ video</small></div>
+          <p class="pnote">{{ $p['note'] }}</p>
+          <ul class="feats">
+            <li>Video {{ $p['duration_sec'] }} detik kualitas {{ $p['resolution'] }}</li>
+            <li>Dialog rapi, wajah konsisten dari foto</li>
+            <li>Maks 9 foto referensi + nama karakter</li>
+            <li>Sambung Episode, wajah tetap sama</li>
+            <li>Download hasil dari web</li>
+            <li>Garansi generate ulang 1x gratis</li>
+          </ul>
+          <a class="btn" href="#order">Pilih {{ $p['name'] }}</a>
+        </div>
+      @endforeach
+    </div>
+    <p class="pay-note">MAGI-2 tetap pilihan utama paling hemat 1080p. HappyWan untuk yang mau durasi lebih panjang dan dialog premium.</p>
   </div>
 </section>
 
@@ -336,6 +371,18 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <label>Tambahan cerita (opsional)</label>
         <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>
 
+        <label>Pilih model</label>
+        <select name="model" id="model">
+          <option value="magi-2">MAGI-2 — utama, 1080p paling hemat, maks 30 detik</option>
+          <option value="happywan">HappyWan — premium, dialog rapi, maks 45 detik</option>
+        </select>
+        <label id="resolutionLabel" style="display:none">Resolusi HappyWan</label>
+        <select name="resolution" id="resolution" style="display:none">
+          <option value="480p">480p — paling hemat</option>
+          <option value="720p" selected>720p — jernih</option>
+          <option value="1080p">1080p — Full HD premium</option>
+        </select>
+
         <label>Atau geser durasi sendiri: <span id="durLabel">30</span> detik — <span id="durPrice">Rp55.000</span></label>
         <input type="range" id="duration" name="duration_sec" min="{{ $slider['min_sec'] }}" max="{{ $slider['max_sec'] }}" value="30">
         <label>Jalur</label>
@@ -343,14 +390,20 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
           <option value="batch">Hemat Antre (beberapa jam s.d. 1x24 jam)</option>
           <option value="realtime">Ekspres (hitungan menit)</option>
         </select>
-        <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. Di 30 detik antre harganya Rp55.000.</p>
+        <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. MAGI-2 di 30 detik antre Rp55.000; HappyWan harga mengikuti durasi &amp; resolusi (30 detik 720p = Rp90.000).</p>
 
         <label>Foto referensi (maks 9) — <span id="photoCount">0</span>/9</label>
+        <p class="note">Tiap slot adalah satu karakter. Isi nama karakternya supaya jelas gambar mana yang sedang bicara: peran utama bicara adalah karakter pada gambar tersebut.</p>
         <div class="slots">
-          @foreach($photoSlots as $slot)
-            <div class="slot">{{ $slot }}<input type="file" name="photos[]" accept="image/*" class="photo"></div>
+          @foreach($photoSlots as $i => $slot)
+            <div class="slot">Karakter {{ $i + 1 }} — {{ $slot }}
+              <input type="file" name="photos[{{ $i }}]" accept="image/*" class="photo" data-slot="{{ $slot }}">
+              <input type="text" name="character_names[{{ $i }}]" class="char-name" data-slot="{{ $slot }}" maxlength="40" placeholder="Nama karakter, mis. Sari">
+            </div>
           @endforeach
         </div>
+        <label>Pratinjau prompt gabungan (yang dikirim ke model)</label>
+        <div class="prompt-preview" id="promptPreview">Upload foto dan isi nama karakter, pemetaan gambar ke karakter akan muncul di sini.</div>
         <p class="note">Hanya foto sendiri atau yang ada izinnya. Konten dewasa, kekerasan, dan penipuan dilarang; order seperti itu hangus tanpa refund.</p>
 
         <label>Audio referensi kamu sendiri (opsional)</label>
@@ -369,6 +422,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <h3>Ringkasan Order</h3>
         <div class="sum-row"><span>Cerita</span><strong id="sumTemplate">Drama Cinta</strong></div>
         <div class="sum-row"><span>Paket</span><strong id="sumPackage">Hemat Antre</strong></div>
+        <div class="sum-row"><span>Model</span><strong id="sumModel">MAGI-2 1080p</strong></div>
         <div class="sum-row"><span>Durasi</span><strong id="sumDuration">30 detik</strong></div>
         <div class="sum-row"><span>Jalur</span><strong id="sumMode">Antre</strong></div>
         <div class="sum-row"><span>Foto referensi</span><strong id="sumPhotos">0/9</strong></div>
@@ -400,6 +454,8 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <p>Hanya foto sendiri atau foto yang ada izinnya, maks 9 foto referensi. Konten dewasa, kekerasan, dan penipuan dilarang dan ordernya hangus tanpa refund.</p></details>
       <details><summary>Bisa pakai audio saya sendiri?</summary>
         <p>Bisa. Upload 1 file MP3 atau WAV maks 10 MB di form order, disarankan maks 30 detik. Audio harus milikmu sendiri atau berizin; lagu berhak cipta tanpa izin dilarang.</p></details>
+      <details><summary>Bedanya MAGI-2 dan HappyWan?</summary>
+        <p>MAGI-2 pilihan utama: 1080p paling hemat, maks 30 detik, ada jalur antre murah. HappyWan pilihan premium: dialog lebih rapi, wajah konsisten, sekali generate sampai 45 detik, pilihan resolusi 480p/720p/1080p.</p></details>
       <details><summary>Bayarnya pakai apa?</summary>
         <p>QRIS via Midtrans, bisa dari semua e-wallet dan m-banking. Begitu pembayaran terkonfirmasi, generate langsung jalan otomatis.</p></details>
     </div>
@@ -452,48 +508,101 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
 
 <script>
 const priceAt30 = {batch: 55000, realtime: 89000};
+// HappyWan fal.ai: modal/detik + cadangan ulang 25% + untung Rp20rb/30dtk + QRIS 0,7%
+const happywanRate = {'480p': 0.05, '720p': 0.10, '1080p': 0.20};
+const USD_IDR = 18453;
 const fmt = n => 'Rp' + n.toLocaleString('id-ID');
 const $ = id => document.getElementById(id);
+let templatePrompt = '';
 
+function happywanPrice(d, res) {
+  const modal = happywanRate[res] * d * USD_IDR;
+  const total = (modal * 1.25 + 20000 * d / 30) / 0.993;
+  return Math.ceil(total / 1000) * 1000;
+}
+function modelLabel() {
+  return $('model').value === 'happywan' ? 'HappyWan ' + $('resolution').value : 'MAGI-2 1080p';
+}
 function setSummary(pkgName, duration, mode, price) {
   $('sumPackage').textContent = pkgName;
+  $('sumModel').textContent = modelLabel();
   $('sumDuration').textContent = duration + ' detik';
-  $('sumMode').textContent = mode === 'batch' ? 'Antre' : 'Ekspres';
+  $('sumMode').textContent = $('model').value === 'happywan' ? 'Premium' : (mode === 'batch' ? 'Antre' : 'Ekspres');
   $('sumPrice').textContent = fmt(price);
 }
 function refreshSlider() {
+  const isHw = $('model').value === 'happywan';
+  $('resolution').style.display = isHw ? '' : 'none';
+  $('resolutionLabel').style.display = isHw ? '' : 'none';
+  $('mode').disabled = isHw;
+  $('duration').max = isHw ? 45 : 30;
+  if (!isHw && +$('duration').value > 30) $('duration').value = 30;
   const d = +$('duration').value;
   const mode = $('mode').value;
-  const price = Math.round(priceAt30[mode] * d / 30 / 1000) * 1000;
+  const price = isHw ? happywanPrice(d, $('resolution').value)
+                     : Math.round(priceAt30[mode] * d / 30 / 1000) * 1000;
   $('durLabel').textContent = d;
   $('durPrice').textContent = fmt(price);
   $('package_id').value = '';
-  document.querySelectorAll('#packages .pcard').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.pcard').forEach(c => c.classList.remove('selected'));
   setSummary('Geser durasi', d, mode, price);
 }
 $('duration').addEventListener('input', refreshSlider);
 $('mode').addEventListener('change', refreshSlider);
+$('model').addEventListener('change', refreshSlider);
+$('resolution').addEventListener('change', refreshSlider);
+
+function refreshPreview() {
+  const extra = document.querySelector('textarea[name=prompt]').value.trim();
+  const lines = [];
+  let n = 0;
+  document.querySelectorAll('.slot').forEach(slot => {
+    const file = slot.querySelector('.photo');
+    const nameInput = slot.querySelector('.char-name');
+    const name = nameInput.value.trim();
+    if (!file.files.length && !name) return;
+    n++;
+    const role = nameInput.dataset.slot;
+    const who = name ? role + ' bernama ' + name : role;
+    lines.push('Gambar ' + n + ' adalah ' + who + '. Saat ' + who + ' bicara, gunakan wajah, ekspresi, dan suara karakter Gambar ' + n + '; jangan tertukar dengan karakter gambar lain.');
+  });
+  let text = (templatePrompt + ' ' + extra).trim();
+  if (lines.length) {
+    text += '\n\nPemetaan gambar referensi ke karakter (wajib diikuti):\n' + lines.join('\n')
+      + '\nPeran utama yang bicara adalah karakter pada gambar yang disebut; karakter lain hanya bereaksi, tidak ikut bicara pada giliran itu.';
+  }
+  $('promptPreview').textContent = text || 'Upload foto dan isi nama karakter, pemetaan gambar ke karakter akan muncul di sini.';
+  const count = [...document.querySelectorAll('.photo')].filter(i => i.files.length).length;
+  $('photoCount').textContent = count;
+  $('sumPhotos').textContent = count + '/9';
+}
+document.querySelectorAll('.photo,.char-name').forEach(i => i.addEventListener('input', refreshPreview));
+document.querySelectorAll('.photo').forEach(i => i.addEventListener('change', refreshPreview));
+document.querySelector('textarea[name=prompt]').addEventListener('input', refreshPreview);
 
 document.querySelectorAll('#templates .tcard').forEach(card => card.addEventListener('click', () => {
   document.querySelectorAll('#templates .tcard').forEach(c => c.classList.remove('selected'));
   card.classList.add('selected');
   $('template_id').value = card.dataset.template;
   $('sumTemplate').textContent = card.dataset.name;
+  templatePrompt = card.dataset.prompt || '';
+  refreshPreview();
 }));
-document.querySelectorAll('#packages .pcard').forEach(card => card.addEventListener('click', () => {
-  document.querySelectorAll('#packages .pcard').forEach(c => c.classList.remove('selected'));
+document.querySelectorAll('.pcard').forEach(card => card.addEventListener('click', () => {
+  document.querySelectorAll('.pcard').forEach(c => c.classList.remove('selected'));
   card.classList.add('selected');
   $('package_id').value = card.dataset.package;
+  $('model').value = card.dataset.model || 'magi-2';
+  if (card.dataset.resolution) $('resolution').value = card.dataset.resolution;
+  $('resolution').style.display = $('model').value === 'happywan' ? '' : 'none';
+  $('resolutionLabel').style.display = $('model').value === 'happywan' ? '' : 'none';
+  $('mode').disabled = $('model').value === 'happywan';
+  $('duration').max = $('model').value === 'happywan' ? 45 : 30;
   $('duration').value = card.dataset.duration;
   $('mode').value = card.dataset.mode;
   $('durLabel').textContent = card.dataset.duration;
   $('durPrice').textContent = fmt(+card.dataset.price);
   setSummary(card.dataset.name, +card.dataset.duration, card.dataset.mode, +card.dataset.price);
-}));
-document.querySelectorAll('.photo').forEach(input => input.addEventListener('change', () => {
-  const n = [...document.querySelectorAll('.photo')].filter(i => i.files.length).length;
-  $('photoCount').textContent = n;
-  $('sumPhotos').textContent = n + '/9';
 }));
 $('audio').addEventListener('change', () => {
   const f = $('audio').files[0];
@@ -507,7 +616,9 @@ $('audio').addEventListener('change', () => {
   $('sumAudio').textContent = f.name.length > 24 ? f.name.slice(0, 24) + '…' : f.name;
 });
 document.querySelector('[data-template="drama-cinta"]').classList.add('selected');
+templatePrompt = document.querySelector('[data-template="drama-cinta"]').dataset.prompt || '';
 document.querySelector('[data-package="hemat"]').classList.add('selected');
+refreshPreview();
 </script>
 </body>
 </html>

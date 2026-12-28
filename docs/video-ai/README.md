@@ -52,3 +52,43 @@ php artisan queue:work   # jalankan sebagai service/supervisor
 - Sesuaikan payload Sand.ai dengan dokumentasi resmi
   https://platform.sand.ai/docs bila skema berubah.
 - Hapus berkala foto/audio/video pelanggan lama dari storage sesuai kebijakan.
+
+## Model premium HappyWan (fal.ai)
+
+Di samping MAGI-2 (utama), pelanggan bisa memilih HappyWan lewat fal.ai:
+480p $0,05/detik, 720p $0,10/detik, 1080p $0,20/detik, maks 45 detik.
+Harga jual = (modal + cadangan ulang 25% + target untung Rp20.000 per
+30 detik) / (1 - biaya QRIS 0,7%), dibulatkan ke atas per Rp1.000,
+kurs `VIDEO_AI_USD_IDR` (awal 18453, sesuaikan berkala). Paket:
+Hemat 30dtk 480p Rp55.000, Jernih 30dtk 720p Rp90.000,
+Panjang 45dtk 720p Rp135.000, Premium 30dtk 1080p Rp160.000.
+Geser durasi 5-45 detik juga tersedia untuk HappyWan.
+Order mencatat `model`, `resolution`, dan `provider_job_id`;
+admin menampilkan model dan status API key fal.ai.
+Endpoint fal.ai: `alibaba/happy-wan/reference-to-video` bila ada
+foto/audio referensi, `alibaba/happy-wan/text-to-video` bila prompt saja
+(bisa diganti lewat `FAL_HAPPYWAN_MODEL_REFERENCE`/`FAL_HAPPYWAN_MODEL_TEXT`).
+Cocokkan payload & ketersediaan resolusi dengan docs fal.ai saat tes pertama.
+
+## Pemetaan 9 foto referensi ke karakter
+
+Tiap slot foto adalah satu karakter (Karakter 1 Pemeran Utama, Karakter 2
+Pasangan, dst) dan pelanggan mengisi nama karakternya di form. Prompt yang
+dikirim ke model otomatis ditambah keterangan pemetaan, contoh:
+"Gambar 1 adalah Pemeran utama bernama Sari. Saat Pemeran utama bernama
+Sari bicara, gunakan wajah, ekspresi, dan suara karakter Gambar 1; jangan
+tertukar dengan karakter gambar lain." Penomoran Gambar mengikuti urutan
+foto yang benar-benar terunggah/dikirim. Form menampilkan pratinjau prompt
+gabungan, dan pemetaan tersimpan di kolom `character_map` database order
+serta tampil di admin. Episode berikutnya mewarisi pemetaan episode lalu.
+
+Environment variable tambahan:
+
+```
+FAL_API_KEY=
+FAL_HAPPYWAN_MODEL_REFERENCE=alibaba/happy-wan/reference-to-video
+FAL_HAPPYWAN_MODEL_TEXT=alibaba/happy-wan/text-to-video
+VIDEO_AI_USD_IDR=18453
+```
+
+Setelah pull: `php artisan migrate` (kolom model/resolusi/character_map).
