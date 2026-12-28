@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Video AI</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;color:#14101f}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:14px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Admin Jasa Video AI</h1>
+@if($locked)
+  <form method="POST" action="{{ route('video-ai.admin.login') }}">
+    @csrf
+    <label>Token admin (dari .env VIDEO_AI_ADMIN_TOKEN)
+      <input type="password" name="token" required>
+    </label>
+    <button type="submit">Masuk</button>
+  </form>
+@else
+  <p>Sand.ai API key: <strong>{{ $sandAiConfigured ? 'terisi' : 'BELUM diisi di .env' }}</strong>
+     · Pantau sisa saldo Sand.ai dan top-up sebelum habis.</p>
+  <table>
+    <tr><th>Kode</th><th>Pelanggan</th><th>Template</th><th>Durasi/Mode</th><th>Harga</th><th>Status</th><th>Episode</th><th>Aksi</th></tr>
+    @foreach($orders as $o)
+      <tr>
+        <td>{{ $o->code }}</td><td>{{ $o->customer_name }}</td><td>{{ $o->template_id }}</td>
+        <td>{{ $o->duration_sec }} dtk / {{ $o->mode }}</td>
+        <td>Rp{{ number_format($o->price_idr, 0, ',', '.') }}</td>
+        <td>{{ $o->status }}</td><td>{{ $o->episode }}</td>
+        <td>
+          <form method="POST" action="{{ route('video-ai.admin.refresh', $o->code) }}" style="display:inline">@csrf<button>Cek status</button></form>
+          <form method="POST" action="{{ route('video-ai.admin.regenerate', $o->code) }}" style="display:inline">@csrf<button>Ulang generate</button></form>
+        </td>
+      </tr>
+    @endforeach
+  </table>
+@endif
+</body>
+</html>
