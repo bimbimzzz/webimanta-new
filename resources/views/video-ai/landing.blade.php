@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ config('video-ai.brand') }} — Jasa Generate Video AI</title>
 <meta name="description" content="Upload foto, pilih cerita drama, bayar QRIS, video AI 1080p dibuatkan otomatis. Hasil download langsung dari web.">
+<link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
-  --brand:#4f46e5; --brand2:#7c3aed; --accent:#f59e0b; --ok:#16a34a;
+  --brand:#004aad; --brand2:#00a8cc; --accent:#f59e0b; --ok:#16a34a;
   --radius:20px; --shadow:0 10px 30px rgba(15,23,42,.08);
 }
 *{box-sizing:border-box}
@@ -21,22 +22,26 @@ h1,h2,h3,.logo,.price{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-sp
 a{color:inherit}
 .wrap{max-width:1140px;margin:auto;padding:0 20px}
 
-/* Header */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
-.logo{font-size:24px;font-weight:800}
-.logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav{display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
-.nav a{text-decoration:none;color:#334155}
-.nav a:hover{color:var(--brand)}
+/* Header Webimanta */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(226,232,240,.8)}
+.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:40px;height:40px}
+.logo-text{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:1.35rem;color:#004aad;letter-spacing:-.02em}
+.logo-sub{font-size:12px;font-weight:700;color:#64748b;border-left:1px solid var(--line);padding-left:10px}
+.nav{display:flex;gap:26px;align-items:center;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:500;font-size:.95rem}
+.nav a{text-decoration:none;color:#1e293b}
+.nav a:hover{color:#004aad}
+.nav a.active{color:#004aad;font-weight:800}
+.nav a.tanya{color:#26a5e4;font-weight:700}
 .btn{display:inline-block;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff!important;text-decoration:none;
-  border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+  border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,168,204,.30)}
 .btn:hover{filter:brightness(1.07)}
 .btn-ghost{background:#fff;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none}
 .btn-sm{padding:10px 20px}
 
 /* Hero */
-.hero{background:radial-gradient(900px 420px at 15% -10%,#312e81 0,transparent 60%),radial-gradient(800px 400px at 90% 0,#7c3aed 0,transparent 55%),linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff}
+.hero{background:radial-gradient(900px 420px at 15% -10%,#004aad 0,transparent 60%),radial-gradient(800px 400px at 90% 0,#00a8cc 0,transparent 55%),linear-gradient(135deg,#090d16,#002d5b);color:#fff}
 .hero-in{padding:64px 0 56px;text-align:center}
 .pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
 .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:18px auto 14px;max-width:820px;font-weight:800}
@@ -60,11 +65,11 @@ section{padding:52px 0 8px}
 /* Template cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
-.tcard:hover{transform:translateY(-3px);border-color:#c7d2fe}
-.tcard.selected{border:2px solid var(--brand);box-shadow:0 12px 28px rgba(79,70,229,.18)}
-.tcard .poster{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1e1b4b}
+.tcard:hover{transform:translateY(-3px);border-color:#bcd7f5}
+.tcard.selected{border:2px solid var(--brand);box-shadow:0 12px 28px rgba(0,74,173,.18)}
+.tcard .poster{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#002d5b}
 .tcard .tbody{padding:18px 20px 20px}
-.tcard .tag{display:inline-block;background:#eef2ff;color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.tcard .tag{display:inline-block;background:#e6f6fa;color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .tcard .hook{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:19px;line-height:1.25}
 .tcard .name{color:var(--muted);font-size:14px;margin-top:6px}
 
@@ -73,9 +78,9 @@ section{padding:52px 0 8px}
 .pcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;display:flex;flex-direction:column}
 .pcard:hover{transform:translateY(-3px)}
 .pcard.selected{border:2px solid var(--brand)}
-.pcard.popular{border:2px solid var(--brand);background:linear-gradient(180deg,#eef2ff,#fff 55%)}
+.pcard.popular{border:2px solid var(--brand);background:linear-gradient(180deg,#e6f6fa,#fff 55%)}
 .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;
-  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 16px;white-space:nowrap;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 16px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,74,173,.35)}
 .pname{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px}
 .pmode{color:var(--muted);font-size:14px;margin:2px 0 14px}
 .price{font-size:38px;font-weight:800;line-height:1}
@@ -86,13 +91,13 @@ section{padding:52px 0 8px}
 .feats li.off{color:#94a3b8}
 .feats li.off::before{content:"—";color:#cbd5e1}
 .pcard .btn{margin-top:auto;text-align:center;width:100%}
-.pcard:not(.popular) .btn{background:#fff;color:var(--brand)!important;border:1.5px solid #c7d2fe;box-shadow:none}
+.pcard:not(.popular) .btn{background:#fff;color:var(--brand)!important;border:1.5px solid #bcd7f5;box-shadow:none}
 .pay-note{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
 
 /* Steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-.step .num{width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--brand);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;
+.step .num{width:38px;height:38px;border-radius:12px;background:#e6f6fa;color:var(--brand);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;
   display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
 .step h3{margin:0 0 6px;font-size:17px}
 .step p{margin:0;color:var(--muted);font-size:14.5px}
@@ -112,25 +117,25 @@ form.order{background:var(--card);border:1px solid var(--line);border-radius:24p
 label{font-weight:700;display:block;margin:18px 0 7px;font-size:15px}
 label:first-of-type{margin-top:0}
 input[type=text],input[type=tel],textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-input:focus,textarea:focus,select:focus{outline:2px solid #c7d2fe;border-color:var(--brand)}
+input:focus,textarea:focus,select:focus{outline:2px solid #bcd7f5;border-color:var(--brand)}
 input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .note{color:var(--muted);font-size:13.5px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{border:1.5px dashed #cbd5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:600;background:#f8fafc}
 .slot input{width:100%;margin-top:7px;font-size:12px}
-.audio-box{border:1.5px dashed #c7d2fe;border-radius:14px;padding:14px;background:#eef2ff}
+.audio-box{border:1.5px dashed #9fc8ee;border-radius:14px;padding:14px;background:#e6f6fa}
 .audio-box input[type=file]{width:100%;font-size:14px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;margin-top:12px}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--brand)}
 .err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:13px 16px;font-weight:600;margin-bottom:16px}
-.summary{position:sticky;top:86px;background:linear-gradient(180deg,#1e1b4b,#0f172a);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.summary{position:sticky;top:86px;background:linear-gradient(180deg,#002d5b,#090d16);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
 .summary h3{margin:0 0 14px;font-size:18px}
 .sum-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14.5px}
 .sum-row span:first-child{color:#cbd5e1}
 .sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
 .sum-total .price{font-size:32px}
 .summary .btn{width:100%;margin-top:16px;text-align:center}
-.summary .note{color:#a5b4fc}
+.summary .note{color:#7dd3e8}
 
 /* FAQ */
 .faq{max-width:820px;margin:auto;display:grid;gap:12px}
@@ -138,14 +143,27 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 summary{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;cursor:pointer}
 details p{color:var(--muted);margin:10px 0 0}
 
-footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
-.footer-in{padding:28px 0 90px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* Footer Webimanta */
+footer{margin-top:60px;background:#090d16;color:#cbd5e1}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding:52px 0 34px}
+.footer .logo-text{color:#fff}
+.footer-desc{color:#94a3b8;font-size:14.5px;max-width:340px;margin:14px 0 0}
+.footer-title{font-family:"Plus Jakarta Sans",Inter,sans-serif;color:#fff;font-size:16px;margin:4px 0 16px}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:14.5px}
+.footer-links a{color:#cbd5e1;text-decoration:none}
+.footer-links a:hover{color:#00a8cc}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:22px 0 96px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13.5px;color:rgba(255,255,255,.45)}
+.footer-bottom a{color:rgba(255,255,255,.6);text-decoration:none}
+.footer-bottom a:hover{color:#00a8cc}
+.footer-bottom-links{display:flex;gap:22px}
 .sticky-cta{display:none}
 @@media (max-width:860px){
   .hero-posters{grid-template-columns:repeat(2,1fr)}
   .order-grid{grid-template-columns:1fr}
   .summary{position:static}
   .nav a:not(.btn){display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .logo-sub{display:none}
   .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}
   .sticky-cta .btn{display:block;width:100%;padding:16px}
 }
@@ -155,13 +173,20 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
 
 <header>
   <div class="wrap header-in">
-    <div class="logo">Video<span>Gerak</span> AI</div>
+    <a href="{{ url('/') }}" class="logo" title="Kembali ke Webimanta">
+      <img src="{{ asset('images/logo.svg') }}" alt="Logo Webimanta" class="logo-icon">
+      <span class="logo-text">webimanta</span>
+      <span class="logo-sub">{{ config('video-ai.brand') }}</span>
+    </a>
     <nav class="nav">
-      <a href="#cerita">Cerita</a>
-      <a href="#paket">Paket &amp; Harga</a>
-      <a href="#cara">Cara Order</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-sm" href="#order">Buat Video</a>
+      <a href="{{ url('/#tentang') }}">Tentang</a>
+      <a href="{{ url('/#produk') }}">Produk</a>
+      <a href="{{ url('/#jasa-web') }}">Jasa Web</a>
+      <a href="{{ url('/#keunggulan') }}">Keunggulan</a>
+      <a href="{{ url('/#kontak') }}">Kontak</a>
+      <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
+      <a href="{{ route('chatbot') }}" class="tanya">Tanya AI</a>
+      <a class="btn btn-sm" href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya." target="_blank">Konsultasi Sekarang</a>
     </nav>
   </div>
 </header>
@@ -381,10 +406,45 @@ footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
   </div>
 </section>
 
-<footer>
-  <div class="wrap footer-in">
-    <div><strong>{{ config('video-ai.brand') }}</strong> · Jasa generate video AI 1080p, maks 30 detik per klip.</div>
-    <div>Cerita lebih panjang = Sambung Episode per klip · Simpan kode ordermu untuk lacak &amp; download.</div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="{{ url('/') }}" class="logo" title="Kembali ke Webimanta">
+          <img src="{{ asset('images/logo.svg') }}" alt="Logo Webimanta" class="logo-icon">
+          <span class="logo-text">webimanta</span>
+        </a>
+        <p class="footer-desc">{{ config('video-ai.brand') }} adalah layanan jasa generate video AI 1080p dari Webimanta Solusi Digital. Cerita lebih panjang = Sambung Episode per klip. Simpan kode ordermu untuk lacak &amp; download.</p>
+      </div>
+      <div>
+        <h4 class="footer-title">Navigasi Cepat</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url('/#tentang') }}">Tentang Kami</a></li>
+          <li><a href="{{ url('/#produk') }}">Produk SaaS</a></li>
+          <li><a href="{{ url('/#jasa-web') }}">Jasa Web &amp; Aplikasi</a></li>
+          <li><a href="{{ url('/#keunggulan') }}">Keunggulan Kami</a></li>
+          <li><a href="{{ route('video-ai.landing') }}">Video AI</a></li>
+          <li><a href="{{ url('/') }}">← Kembali ke Webimanta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Kontak Webimanta</h4>
+        <ul class="footer-links">
+          <li><a href="https://webimanta.id" target="_blank">webimanta.id</a></li>
+          <li><a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20bertanya%20tentang%20jasa%20Video%20AI." target="_blank">WhatsApp 0856 3020 305</a></li>
+          <li><a href="#paket">Paket &amp; Harga Video AI</a></li>
+          <li><a href="#cara">Cara Order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Webimanta Solusi Digital. Hak Cipta Dilindungi Undang-Undang.</span>
+      <div class="footer-bottom-links">
+        <a href="{{ route('privacy') }}">Kebijakan Privasi</a>
+        <a href="{{ route('terms') }}">Syarat &amp; Ketentuan</a>
+      </div>
+    </div>
   </div>
 </footer>
 
