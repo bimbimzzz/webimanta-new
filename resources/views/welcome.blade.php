@@ -100,18 +100,13 @@
                 <a href="#tentang" class="nav-link">Tentang</a>
                 <a href="#produk" class="nav-link">Produk</a>
                 <a href="{{ route('video-ai.landing') }}" class="nav-link">Video AI</a>
-                <a href="{{ route('chatbot') }}" class="nav-link"
-                    style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                        style="transform: rotate(-10deg); margin-top: 1px;">
-                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                    Tanya AI
-                </a>
-                <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
-                    target="_blank" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Konsultasi Sekarang</a>
+                @if (session('video_ai_customer_id'))
+                    <a href="{{ route('video-ai.account') }}" class="btn btn-primary btn-sm"
+                        style="margin-left: 0.5rem;">Akun Saya</a>
+                @else
+                    <a href="{{ route('video-ai.customer.login') }}" class="btn btn-primary btn-sm"
+                        style="margin-left: 0.5rem;">Login</a>
+                @endif
             </nav>
 
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu Navigation">
@@ -141,6 +136,15 @@
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
+                        </a>
+                        <a href="{{ route('chatbot') }}" class="btn btn-outline-white">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                style="transform: rotate(-10deg);">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            Tanya AI
                         </a>
                     </div>
                 </div>
