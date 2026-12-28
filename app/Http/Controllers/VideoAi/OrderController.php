@@ -37,6 +37,18 @@ class OrderController extends Controller
 
     public function store(Request $request, PromptModerationService $moderation, MidtransQrisService $midtrans)
     {
+        // Normalisasi metode pembayaran supaya variasi penulisan dari form
+        // (mis. "VA-BCA", "bca", "Shopee Pay") tetap dikenali server.
+        if ($request->filled('payment_method')) {
+            $pm = strtolower(str_replace(['-', ' '], '_', trim((string) $request->input('payment_method'))));
+            $aliases = [
+                'bca' => 'va_bca', 'bni' => 'va_bni', 'bri' => 'va_bri',
+                'mandiri' => 'va_mandiri', 'permata' => 'va_permata',
+                'go_pay' => 'gopay', 'shopee_pay' => 'shopeepay', 'shopee' => 'shopeepay',
+            ];
+            $request->merge(['payment_method' => $aliases[$pm] ?? $pm]);
+        }
+
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:60'],
             // Opsional tapi dianjurkan: untuk notifikasi WA sudah bayar
@@ -69,6 +81,20 @@ class OrderController extends Controller
             // diunggah. Tanpa audio field ini dikecualikan, karena rule
             // 'accepted' bersifat implicit dan tetap gagal bila field absen.
             'audio_rights' => [Rule::excludeUnless($request->hasFile('audio')), 'accepted'],
+        ], [
+            'customer_name.required' => 'Nama kamu wajib diisi.',
+            'template_id.required' => 'Pilih template cerita dulu ya.',
+            'payment_method.in' => 'Cara bayar yang dipilih tidak tersedia. Pilih QRIS, Virtual Account, GoPay, atau ShopeePay.',
+            'model.in' => 'Model video yang dipilih tidak tersedia.',
+            'resolution.in' => 'Resolusi yang dipilih tidak tersedia.',
+            'aspect_ratio.in' => 'Ukuran video yang dipilih tidak tersedia.',
+            'duration_sec.min' => 'Durasi minimal 5 detik.',
+            'duration_sec.max' => 'Durasi maksimal 45 detik.',
+            'photos.max' => 'Foto referensi maksimal 9.',
+            'photos.*.image' => 'File referensi harus berupa gambar.',
+            'audio.mimes' => 'Audio harus format MP3 atau WAV.',
+            'audio.max' => 'Audio maksimal 10 MB.',
+            'audio_rights.accepted' => 'Centang pernyataan hak cipta audio dulu ya.',
         ]);
 
         $whatsapp = WhatsAppNotificationService::normalize($data['whatsapp'] ?? null);

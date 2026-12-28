@@ -463,7 +463,8 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
 
         <div class="settings-box" id="paymentBox">
           <label>Cara bayar</label>
-          @foreach(collect($paymentMethods)->groupBy('group') as $group => $methods)
+          {{-- groupBy preserveKeys=true wajib: kunci qris/va_bca/gopay/dst jadi value radio; tanpa itu value berubah 0,1,2 dan validasi payment_method gagal --}}
+          @foreach(collect($paymentMethods)->groupBy('group', true) as $group => $methods)
             <div class="pay-group">{{ $group }}</div>
             <div class="choice-grid pay-grid">
               @foreach($methods as $key => $method)
