@@ -197,7 +197,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
   <div class="wrap hero-in">
     <span class="pill">Jasa Generate Video AI · Kualitas 1080p</span>
     <h1>Foto kamu jadi <span class="grad">video drama</span> yang bikin penasaran</h1>
-    <p>Upload foto, pilih cerita, bayar QRIS — video dibuatkan otomatis. Hasil download langsung dari web ini, bukan lewat WhatsApp.</p>
+    <p>Video AI 1080p cuma Rp1.833 per detik! Upload foto, pilih cerita, bayar QRIS — video dibuatkan otomatis. Sabar antre, hasil maksimal, cuma Rp55 ribu untuk 30 detik penuh suara. Hasil download langsung dari web ini.</p>
     <div class="hero-cta">
       <a class="btn" href="#order">Buat Video Sekarang</a>
       <a class="btn btn-ghost" href="#paket">Lihat Paket &amp; Harga</a>
