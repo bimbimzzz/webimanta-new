@@ -29,9 +29,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdro
 .logo-icon{width:40px;height:40px}
 .logo-text{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:1.35rem;color:#004aad;letter-spacing:-.02em}
 .logo-sub{font-size:12px;font-weight:700;color:#64748b;border-left:1px solid var(--line);padding-left:10px}
-.nav{display:flex;gap:26px;align-items:center;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:500;font-size:.95rem}
+.nav{display:flex;gap:2.25rem;align-items:center;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:500;font-size:.95rem}
 .nav a{text-decoration:none;color:#1e293b}
-.nav a:hover{color:#004aad}
+.nav a:hover{color:#00a8cc}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:0}
+.menu-toggle span{display:block;width:25px;height:3px;background-color:#004aad;margin:5px 0;transition:all .3s cubic-bezier(.4,0,.2,1)}
+.nav-link{position:relative;padding:.5rem 0}
+.nav-link::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background-color:#00a8cc;transition:all .3s cubic-bezier(.4,0,.2,1)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+
 .nav a.active{color:#004aad;font-weight:800}
 .nav a.tanya{color:#26a5e4;font-weight:700}
 .btn{display:inline-block;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff!important;text-decoration:none;
@@ -185,11 +191,19 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
   .hero-posters{grid-template-columns:repeat(2,1fr)}
   .order-grid{grid-template-columns:1fr}
   .summary{position:static}
-  .nav a:not(.btn){display:none}
   .footer-grid{grid-template-columns:1fr}
   .logo-sub{display:none}
   .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}
   .sticky-cta .btn{display:block;width:100%;padding:16px}
+}
+@@media (max-width:768px){
+  .header-in{height:70px;padding-top:0;padding-bottom:0}
+  .nav{position:fixed;top:70px;left:-100%;width:100%;height:calc(100vh - 70px);height:calc(100dvh - 70px);background-color:#fff;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:3rem;gap:2rem;transition:all .3s cubic-bezier(.4,0,.2,1);box-shadow:0 10px 30px rgba(15,23,42,.12);z-index:20}
+  .nav.active{left:0}
+  .menu-toggle{display:block}
+  .menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
+  .menu-toggle.active span:nth-child(2){opacity:0}
+  .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 }
 </style>
 </head>
@@ -202,16 +216,21 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
       <span class="logo-text">webimanta</span>
       <span class="logo-sub">{{ config('video-ai.brand') }}</span>
     </a>
-    <nav class="nav">
-      <a href="{{ url('/#tentang') }}">Tentang</a>
-      <a href="{{ url('/#produk') }}">Produk</a>
-      <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
+    <nav class="nav" id="navLinks">
+      <a href="{{ url('/#tentang') }}" class="nav-link">Tentang</a>
+      <a href="{{ url('/#produk') }}" class="nav-link">Produk</a>
+      <a href="{{ route('video-ai.landing') }}" class="nav-link active">Video AI</a>
       @if(!empty($customer))
         <a class="btn btn-sm" href="{{ route('video-ai.account') }}">Akun Saya</a>
       @else
         <a class="btn btn-sm" href="{{ route('video-ai.customer.login') }}">Login</a>
       @endif
     </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu Navigation" aria-controls="navLinks" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
@@ -755,6 +774,35 @@ templatePrompt = document.querySelector('[data-template="drama-cinta"]').dataset
 document.querySelector('[data-package="hemat"]').classList.add('selected');
 refreshAspectSummary();
 refreshPreview();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Mobile Menu Toggle (sama seperti homepage)
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', function() {
+      const open = navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('active', open);
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+});
 </script>
 </body>
 </html>
