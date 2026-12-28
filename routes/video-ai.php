@@ -12,7 +12,6 @@ Route::prefix('video-ai')->name('video-ai.')->group(function () {
     Route::post('/order', [OrderController::class, 'store'])->name('store');
     Route::get('/lacak/{code}', [OrderController::class, 'track'])->name('track');
     Route::get('/download/{code}', [OrderController::class, 'download'])->name('download');
-    Route::post('/ulang/{code}', [OrderController::class, 'retry'])->name('retry');
 
     // Webhook Midtrans (tanpa CSRF: daftarkan pengecualian di bootstrap/app.php
     // bila Laravel menolak, lihat docs/video-ai/README.md).

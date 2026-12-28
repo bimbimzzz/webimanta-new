@@ -70,14 +70,7 @@ footer a:hover{color:#00a8cc}
       <p>Hasil video tidak dikirim lewat WhatsApp. Download langsung di sini, bisa diulang kapan saja pakai kode order ini.</p>
       <p><a class="btn" href="{{ route('video-ai.download', $order->code) }}">Download Video Sekarang</a></p>
     @elseif($order->status === 'gagal')
-      <p>Generate gagal. Kamu masih punya garansi ulang 1x gratis.</p>
-    @endif
-
-    @if($order->paid_at && ! $order->retry_used && in_array($order->status, ['selesai', 'gagal']))
-      <form method="POST" action="{{ route('video-ai.retry', $order->code) }}">
-        @csrf
-        <button type="submit">Generate Ulang Gratis 1x</button>
-      </form>
+      <p>Generate gagal. Hubungi admin dengan kode order ini untuk dibantu pengecekan.</p>
     @endif
 
     <p class="muted">Mau lanjut cerita? Order lagi dan isi kode <strong>{{ $order->code }}</strong> di kolom

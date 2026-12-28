@@ -204,7 +204,6 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     </div>
     <div class="trust">
       <span>Bayar QRIS semua e-wallet &amp; m-banking</span>
-      <span>Garansi generate ulang 1x gratis</span>
       <span>Tanpa langganan, bayar per video</span>
     </div>
     <div class="hero-posters" aria-label="Contoh poster cerita drama">
@@ -243,7 +242,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     <div class="sec-head">
       <div class="eyebrow">Paket &amp; Harga</div>
       <h2>Murah karena sabar, cepat kalau mau ekspres</h2>
-      <p>Semua paket hasil video 1080p, download dari web, garansi ulang 1x gratis. Tanpa langganan.</p>
+      <p>Semua paket hasil video 1080p, download dari web. Tanpa langganan.</p>
     </div>
 
     <div class="pricing" id="packages">
@@ -262,7 +261,6 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
             <li>Template drama clickbait</li>
             <li>Sambung Episode, wajah tetap sama</li>
             <li>Download hasil dari web</li>
-            <li>Garansi generate ulang 1x gratis</li>
             @if($p['mode'] === 'batch')
               <li class="off">Jadi dalam hitungan menit</li>
             @else
@@ -300,7 +298,6 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
             <li>Maks 9 foto referensi + nama karakter</li>
             <li>Sambung Episode, wajah tetap sama</li>
             <li>Download hasil dari web</li>
-            <li>Garansi generate ulang 1x gratis</li>
           </ul>
           <a class="btn" href="#order">Pilih {{ $p['name'] }}</a>
         </div>
@@ -341,7 +338,6 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <tr><td>Maks 9 foto referensi</td><td class="yes">✓</td><td class="yes">✓</td></tr>
         <tr><td>Template drama clickbait</td><td class="yes">✓</td><td class="yes">✓</td></tr>
         <tr><td>Sambung Episode</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-        <tr><td>Garansi ulang 1x gratis</td><td class="yes">✓</td><td class="yes">✓</td></tr>
         <tr><td>Download hasil dari web</td><td class="yes">✓</td><td class="yes">✓</td></tr>
       </table>
     </div>
@@ -448,8 +444,6 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <p>Tidak lewat WhatsApp. Hasil video di-download langsung dari web ini memakai kode ordermu, dan bisa di-download ulang kapan saja.</p></details>
       <details><summary>Bisa bikin cerita bersambung?</summary>
         <p>Bisa, pakai fitur Sambung Episode. Isi kode order episode sebelumnya, foto referensinya dipakai lagi otomatis supaya wajah tokoh tetap sama di episode berikutnya.</p></details>
-      <details><summary>Kalau hasil videonya jelek bagaimana?</summary>
-        <p>Setiap order punya garansi generate ulang 1x gratis. Tekan tombol generate ulang di halaman ordermu.</p></details>
       <details><summary>Foto apa saja yang boleh dipakai?</summary>
         <p>Hanya foto sendiri atau foto yang ada izinnya, maks 9 foto referensi. Konten dewasa, kekerasan, dan penipuan dilarang dan ordernya hangus tanpa refund.</p></details>
       <details><summary>Bisa pakai audio saya sendiri?</summary>

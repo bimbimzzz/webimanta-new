@@ -218,15 +218,4 @@ class OrderController extends Controller
         return Storage::download($order->result_video_path, $order->code.'.mp4');
     }
 
-    /** Garansi generate ulang 1x gratis per order. */
-    public function retry(string $code)
-    {
-        $order = VideoAiOrder::where('code', $code)->firstOrFail();
-        if ($order->paid_at && ! $order->retry_used && in_array($order->status, ['selesai', 'gagal'])) {
-            $order->update(['retry_used' => true, 'status' => 'antre', 'result_video_path' => null]);
-            GenerateVideoAiJob::dispatch($order->id);
-        }
-
-        return redirect()->route('video-ai.track', $order->code);
-    }
 }

@@ -19,7 +19,7 @@ Halaman pelanggan di `/video-ai`, admin di `/video-ai/admin`.
    `GenerateVideoAiJob` langsung jalan otomatis ke MAGI-2 Sand.ai:
    real-time $0,08/detik atau batch $0,05/detik (antre beberapa jam s.d. 1x24 jam).
 5. Hasil disimpan di storage; pelanggan download dari web pakai kode order
-   (TIDAK dikirim lewat WhatsApp). Garansi generate ulang 1x gratis.
+   (TIDAK dikirim lewat WhatsApp).
 6. Sambung Episode: order berikutnya memakai kode episode sebelumnya,
    foto referensi diwarisi supaya wajah tokoh konsisten.
 
