@@ -20,11 +20,11 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
 h1,h2,h3,.logo,.price{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}
 a{color:inherit}
-.wrap{max-width:1140px;margin:auto;padding:0 20px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 1.5rem}
 
 /* Header Webimanta */
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(226,232,240,.8)}
-.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}
+.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .logo-icon{width:40px;height:40px}
 .logo-text{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:1.35rem;color:#004aad;letter-spacing:-.02em}
@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdro
 
 /* Hero */
 .hero{background:radial-gradient(900px 420px at 15% -10%,#004aad 0,transparent 60%),radial-gradient(800px 400px at 90% 0,#00a8cc 0,transparent 55%),linear-gradient(135deg,#090d16,#002d5b);color:#fff}
-.hero-in{padding:64px 0 56px;text-align:center}
+.hero-in{padding-top:64px;padding-bottom:56px;text-align:center}
 .pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
 .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:18px auto 14px;max-width:820px;font-weight:800}
 .hero h1 .grad{background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -193,7 +193,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
   .summary{position:static}
   .footer-grid{grid-template-columns:1fr}
   .logo-sub{display:none}
-  .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}
+  .sticky-cta{display:block;position:fixed;left:1.25rem;right:1.25rem;bottom:14px;z-index:30;text-align:center}
   .sticky-cta .btn{display:block;width:100%;padding:16px}
 }
 @@media (max-width:768px){
@@ -204,6 +204,9 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
   .menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(6px,6px)}
   .menu-toggle.active span:nth-child(2){opacity:0}
   .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+}
+@@media (max-width:576px){
+  .wrap{padding:0 1.25rem}
 }
 </style>
 </head>

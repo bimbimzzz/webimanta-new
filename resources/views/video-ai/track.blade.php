@@ -13,7 +13,7 @@ body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f172a;
     radial-gradient(900px 420px at 85% -80px,rgba(0,168,204,.20),transparent 60%),
     radial-gradient(760px 420px at -10% 120px,rgba(0,74,173,.16),transparent 60%),
     linear-gradient(180deg,#eef6ff 0%,#f8fafc 340px)}
-main{max-width:1080px;margin:auto;padding:34px 20px 10px}
+main{width:100%;max-width:1200px;margin:0 auto;padding:34px 1.5rem 10px}
 h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(28px,5vw,42px);margin:0 0 6px}
 .sub{color:#475569;margin:0 0 24px}
 .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
@@ -25,7 +25,7 @@ h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.0
 .btn-ghost:hover{background:#eff6ff}
 .muted{color:#64748b}
 header{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(219,234,254,.9);position:sticky;top:0;z-index:20}
-.header-in{max-width:1140px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.header-in{width:100%;max-width:1200px;margin:0 auto;padding:12px 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .logo-icon{width:40px;height:40px}
 .logo-text{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.35rem;color:#004aad}
@@ -41,7 +41,7 @@ header{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom
 
 .nav a.active{color:#004aad;font-weight:800}
 footer{margin-top:60px;background:#090d16;color:#cbd5e1}
-.footer-in{max-width:1140px;margin:auto;padding:34px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+.footer-in{width:100%;max-width:1200px;margin:0 auto;padding:34px 1.5rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
 footer .logo-text{color:#fff}
 footer a{color:#cbd5e1;text-decoration:none}
 footer a:hover{color:#00a8cc}
@@ -149,6 +149,7 @@ footer a:hover{color:#00a8cc}
   .menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 }
 @media (max-width:560px){.card{padding:22px 18px}.countdown{text-align:left}}
+@media (max-width:576px){main{padding-left:1.25rem;padding-right:1.25rem}.header-in,.footer-in{padding-left:1.25rem;padding-right:1.25rem}}
 </style>
 </head>
 <body>
