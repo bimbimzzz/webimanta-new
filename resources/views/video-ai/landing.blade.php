@@ -148,6 +148,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .audio-box input[type=file]{width:100%;font-size:14px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;margin-top:12px}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--brand)}
+.check[hidden]{display:none}
 .err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:13px 16px;font-weight:600;margin-bottom:16px}
 .summary{position:sticky;top:86px;background:linear-gradient(180deg,#002d5b,#090d16);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
 .summary h3{margin:0 0 14px;font-size:18px}
@@ -446,7 +447,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <div class="audio-box">
           <input type="file" name="audio" id="audio" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
           <p class="note">Format MP3 atau WAV, maks 10 MB, disarankan maks 30 detik mengikuti durasi klip. Audio ini dikirim sebagai referensi suara/musik saat video dibuat.</p>
-          <label class="check"><input type="checkbox" name="audio_rights" id="audio_rights" value="1">
+          <label class="check" id="audioRightsWrap" hidden><input type="checkbox" name="audio_rights" id="audio_rights" value="1" disabled>
             <span>Saya menyatakan audio ini milik saya sendiri atau saya punya izin memakainya. Audio berhak cipta tanpa izin (lagu artis, suara orang lain) dilarang dan order dapat dibatalkan tanpa refund.</span></label>
         </div>
 
@@ -698,17 +699,26 @@ document.querySelectorAll('.pcard').forEach(card => card.addEventListener('click
   $('durPrice').textContent = fmt(+card.dataset.price);
   setSummary(card.dataset.name, +card.dataset.duration, card.dataset.mode, +card.dataset.price);
 }));
+function setAudioRightsVisible(show) {
+  $('audioRightsWrap').hidden = !show;
+  $('audio_rights').required = show;
+  $('audio_rights').disabled = !show;
+  if (!show) $('audio_rights').checked = false;
+}
 $('audio').addEventListener('change', () => {
   const f = $('audio').files[0];
-  if (!f) { $('sumAudio').textContent = 'Tidak ada'; return; }
+  if (!f) { setAudioRightsVisible(false); $('sumAudio').textContent = 'Tidak ada'; return; }
   if (f.size > 10 * 1024 * 1024) {
     alert('Audio maks 10 MB ya. Kecilkan dulu file-nya.');
     $('audio').value = '';
+    setAudioRightsVisible(false);
     $('sumAudio').textContent = 'Tidak ada';
     return;
   }
+  setAudioRightsVisible(true);
   $('sumAudio').textContent = f.name.length > 24 ? f.name.slice(0, 24) + '…' : f.name;
 });
+setAudioRightsVisible($('audio').files.length > 0);
 document.querySelector('[data-template="drama-cinta"]').classList.add('selected');
 templatePrompt = document.querySelector('[data-template="drama-cinta"]').dataset.prompt || '';
 document.querySelector('[data-package="hemat"]').classList.add('selected');

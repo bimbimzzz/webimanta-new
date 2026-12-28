@@ -8,6 +8,7 @@ use App\Models\VideoAiOrder;
 use App\Services\VideoAi\MidtransQrisService;
 use App\Services\VideoAi\PromptModerationService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -53,8 +54,10 @@ class OrderController extends Controller
             'audio' => ['nullable', 'file', 'mimes:mp3,wav',
                 'mimetypes:audio/mpeg,audio/wav,audio/x-wav,audio/wave',
                 'max:'.config('video-ai.audio.max_kb', 10240)],
-            // Wajib konfirmasi hak cipta bila mengunggah audio.
-            'audio_rights' => ['required_with:audio', 'accepted'],
+            // Wajib konfirmasi hak cipta hanya bila file audio benar-benar
+            // diunggah. Tanpa audio field ini dikecualikan, karena rule
+            // 'accepted' bersifat implicit dan tetap gagal bila field absen.
+            'audio_rights' => [Rule::excludeUnless($request->hasFile('audio')), 'accepted'],
         ]);
 
         $templates = config('video-ai.templates');
