@@ -146,9 +146,6 @@ footer a:hover{color:#00a8cc}
     <nav class="nav">
       <a href="{{ url('/#tentang') }}">Tentang</a>
       <a href="{{ url('/#produk') }}">Produk</a>
-      <a href="{{ url('/#jasa-web') }}">Jasa Web</a>
-      <a href="{{ url('/#keunggulan') }}">Keunggulan</a>
-      <a href="{{ url('/#kontak') }}">Kontak</a>
       <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
       @if(!empty($customer))
         <a href="{{ route('video-ai.account') }}">Akun Saya</a>

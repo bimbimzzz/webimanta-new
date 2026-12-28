@@ -205,11 +205,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     <nav class="nav">
       <a href="{{ url('/#tentang') }}">Tentang</a>
       <a href="{{ url('/#produk') }}">Produk</a>
-      <a href="{{ url('/#jasa-web') }}">Jasa Web</a>
-      <a href="{{ url('/#keunggulan') }}">Keunggulan</a>
-      <a href="{{ url('/#kontak') }}">Kontak</a>
       <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
-      <a href="{{ route('chatbot') }}" class="tanya">Tanya AI</a>
       @if(!empty($customer))
         <a class="btn btn-sm" href="{{ route('video-ai.account') }}">Akun Saya</a>
       @else
