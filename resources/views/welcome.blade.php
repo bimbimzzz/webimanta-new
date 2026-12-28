@@ -100,6 +100,16 @@
                 <a href="#tentang" class="nav-link">Tentang</a>
                 <a href="#produk" class="nav-link">Produk</a>
                 <a href="{{ route('video-ai.landing') }}" class="nav-link">Video AI</a>
+                <a href="{{ route('chatbot') }}" class="nav-link"
+                    style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                        style="transform: rotate(-10deg); margin-top: 1px;">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    Tanya AI
+                </a>
                 <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
                     target="_blank" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Konsultasi Sekarang</a>
             </nav>
