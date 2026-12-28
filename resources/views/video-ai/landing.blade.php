@@ -4,143 +4,405 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ config('video-ai.brand') }} — Jasa Generate Video AI</title>
+<meta name="description" content="Upload foto, pilih cerita drama, bayar QRIS, video AI 1080p dibuatkan otomatis. Hasil download langsung dari web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14101f;--accent:#ffcf3f;--accent2:#ff4d8d;--card:#fff;--muted:#5b5670}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff7e6}
-h1,h2,.price,.logo{font-family:"Bricolage Grotesque",Inter,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
-header{padding:20px;max-width:1080px;margin:auto;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px}.logo span{color:var(--accent2)}
-.hero{max-width:1080px;margin:auto;padding:12px 20px 8px}
-.hero h1{font-size:clamp(38px,7vw,72px);line-height:.98;margin:8px 0}
-.hero h1 mark{background:var(--accent);padding:0 10px}
-.hero p{font-size:18px;color:var(--muted);max-width:640px}
-section{max-width:1080px;margin:auto;padding:18px 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--ink);cursor:pointer}
-.card.selected{outline:4px solid var(--accent2)}
-.card .hook{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;font-size:19px;line-height:1.15}
-.card .name{color:var(--muted);font-weight:600;margin-top:6px}
-.price{font-size:30px}.note{color:var(--muted);font-size:14px}
-form{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:20px}
-label{font-weight:800;display:block;margin:14px 0 6px}
-input[type=text],input[type=tel],textarea,select{width:100%;padding:12px;border:2px solid var(--ink);border-radius:12px;font:inherit}
-input[type=range]{width:100%;accent-color:var(--accent2);height:36px}
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f8fafc; --card:#ffffff;
+  --brand:#4f46e5; --brand2:#7c3aed; --accent:#f59e0b; --ok:#16a34a;
+  --radius:20px; --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+h1,h2,h3,.logo,.price{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.logo{font-size:24px;font-weight:800}
+.logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;color:#334155}
+.nav a:hover{color:var(--brand)}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff!important;text-decoration:none;
+  border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+.btn:hover{filter:brightness(1.07)}
+.btn-ghost{background:#fff;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none}
+.btn-sm{padding:10px 20px}
+
+/* Hero */
+.hero{background:radial-gradient(900px 420px at 15% -10%,#312e81 0,transparent 60%),radial-gradient(800px 400px at 90% 0,#7c3aed 0,transparent 55%),linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff}
+.hero-in{padding:64px 0 56px;text-align:center}
+.pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:18px auto 14px;max-width:820px;font-weight:800}
+.hero h1 .grad{background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#cbd5e1;font-size:18px;max-width:680px;margin:0 auto 26px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.trust{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:#e2e8f0;font-size:14px;font-weight:600}
+.trust span::before{content:"✓ ";color:#4ade80;font-weight:800}
+
+/* Sections */
+section{padding:52px 0 8px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 28px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-weight:800}
+.sec-head p{color:var(--muted);margin:0}
+.eyebrow{color:var(--brand);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+
+/* Template cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;cursor:pointer;box-shadow:var(--shadow);transition:.15s}
+.tcard:hover{transform:translateY(-3px);border-color:#c7d2fe}
+.tcard.selected{border:2px solid var(--brand);box-shadow:0 12px 28px rgba(79,70,229,.18)}
+.tcard .tag{display:inline-block;background:#eef2ff;color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.tcard .hook{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:19px;line-height:1.25}
+.tcard .name{color:var(--muted);font-size:14px;margin-top:6px}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:stretch}
+.pcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-3px)}
+.pcard.selected{border:2px solid var(--brand)}
+.pcard.popular{border:2px solid var(--brand);background:linear-gradient(180deg,#eef2ff,#fff 55%)}
+.badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 16px;white-space:nowrap;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.pname{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px}
+.pmode{color:var(--muted);font-size:14px;margin:2px 0 14px}
+.price{font-size:38px;font-weight:800;line-height:1}
+.price small{font-size:14px;color:var(--muted);font-weight:600}
+.pnote{color:var(--muted);font-size:14px;margin:10px 0 16px}
+.feats{list-style:none;margin:0 0 22px;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:9px;font-size:14.5px}
+.feats li::before{content:"✓";color:var(--ok);font-weight:800;margin-right:9px}
+.feats li.off{color:#94a3b8}
+.feats li.off::before{content:"—";color:#cbd5e1}
+.pcard .btn{margin-top:auto;text-align:center;width:100%}
+.pcard:not(.popular) .btn{background:#fff;color:var(--brand)!important;border:1.5px solid #c7d2fe;box-shadow:none}
+.pay-note{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step .num{width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--brand);font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Compare table */
+.table-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:"Plus Jakarta Sans",sans-serif}
+td.yes{color:var(--ok);font-weight:800}
+td.no{color:#cbd5e1}
+tr:last-child td{border-bottom:0}
+
+/* Order form */
+.order-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+form.order{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+label{font-weight:700;display:block;margin:18px 0 7px;font-size:15px}
+label:first-of-type{margin-top:0}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid #c7d2fe;border-color:var(--brand)}
+input[type=range]{width:100%;accent-color:var(--brand);height:36px}
+.note{color:var(--muted);font-size:13.5px}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.slot{border:2px dashed var(--ink);border-radius:14px;padding:10px;font-size:13px;font-weight:600}
-.slot input{width:100%;margin-top:6px;font-size:12px}
-button{background:var(--accent);border:3px solid var(--ink);border-radius:999px;padding:14px 26px;font:inherit;font-weight:800;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
-.err{background:#ffe1ec;border:2px solid var(--accent2);border-radius:12px;padding:12px;font-weight:600}
-footer{max-width:1080px;margin:auto;padding:24px 20px;color:var(--muted);font-size:14px}
+.slot{border:1.5px dashed #cbd5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:600;background:#f8fafc}
+.slot input{width:100%;margin-top:7px;font-size:12px}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:13px 16px;font-weight:600;margin-bottom:16px}
+.summary{position:sticky;top:86px;background:linear-gradient(180deg,#1e1b4b,#0f172a);color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.summary h3{margin:0 0 14px;font-size:18px}
+.sum-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14.5px}
+.sum-row span:first-child{color:#cbd5e1}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
+.sum-total .price{font-size:32px}
+.summary .btn{width:100%;margin-top:16px;text-align:center}
+.summary .note{color:#a5b4fc}
+
+/* FAQ */
+.faq{max-width:820px;margin:auto;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+summary{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+
+footer{margin-top:60px;border-top:1px solid var(--line);background:#fff}
+.footer-in{padding:28px 0 90px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky-cta{display:none}
+@@media (max-width:860px){
+  .order-grid{grid-template-columns:1fr}
+  .summary{position:static}
+  .nav a:not(.btn){display:none}
+  .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}
+  .sticky-cta .btn{display:block;width:100%;padding:16px}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="logo">Video<span>Gerak</span> AI</div>
-  <div><strong>Lacak &amp; Download</strong> pakai kode order</div>
+  <div class="wrap header-in">
+    <div class="logo">Video<span>Gerak</span> AI</div>
+    <nav class="nav">
+      <a href="#cerita">Cerita</a>
+      <a href="#paket">Paket &amp; Harga</a>
+      <a href="#cara">Cara Order</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-sm" href="#order">Buat Video</a>
+    </nav>
+  </div>
 </header>
 
 <div class="hero">
-  <h1>Foto kamu jadi <mark>video drama</mark> 1080p</h1>
-  <p>Upload foto, pilih cerita, bayar QRIS, video dibuatkan otomatis. Hasil download langsung dari web ini, bukan lewat WhatsApp. Garansi generate ulang 1x gratis.</p>
+  <div class="wrap hero-in">
+    <span class="pill">Jasa Generate Video AI · Kualitas 1080p</span>
+    <h1>Foto kamu jadi <span class="grad">video drama</span> yang bikin penasaran</h1>
+    <p>Upload foto, pilih cerita, bayar QRIS — video dibuatkan otomatis. Hasil download langsung dari web ini, bukan lewat WhatsApp.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#order">Buat Video Sekarang</a>
+      <a class="btn btn-ghost" href="#paket">Lihat Paket &amp; Harga</a>
+    </div>
+    <div class="trust">
+      <span>Bayar QRIS semua e-wallet &amp; m-banking</span>
+      <span>Garansi generate ulang 1x gratis</span>
+      <span>Tanpa langganan, bayar per video</span>
+    </div>
+  </div>
 </div>
 
-<section>
-  <h2>Pilih cerita clickbait-nya</h2>
-  <div class="grid" id="templates">
-    @foreach($templates as $id => $t)
-      <div class="card" data-template="{{ $id }}">
-        <div class="hook">{{ $t['hook'] }}</div>
-        <div class="name">{{ $t['name'] }}</div>
-      </div>
-    @endforeach
-  </div>
-</section>
-
-<section>
-  <h2>Paket</h2>
-  <div class="grid" id="packages">
-    @foreach($packages as $id => $p)
-      <div class="card" data-package="{{ $id }}">
-        <div class="name">{{ $p['name'] }} · {{ $p['duration_sec'] }} detik · {{ $p['mode'] === 'batch' ? 'Antre' : 'Ekspres' }}</div>
-        <div class="price">Rp{{ number_format($p['price_idr'], 0, ',', '.') }}</div>
-        <div class="note">{{ $p['note'] }}</div>
-      </div>
-    @endforeach
-  </div>
-</section>
-
-<section>
-  <h2>Order sekarang</h2>
-  @if($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
-  <form method="POST" action="{{ route('video-ai.store') }}" enctype="multipart/form-data">
-    @csrf
-    <input type="hidden" name="template_id" id="template_id" value="drama-cinta">
-    <input type="hidden" name="package_id" id="package_id" value="hemat">
-
-    <label>Nama kamu</label>
-    <input type="text" name="customer_name" required maxlength="60">
-    <label>Nomor WhatsApp (opsional, hanya bila ada kendala)</label>
-    <input type="tel" name="whatsapp" maxlength="16">
-    <label>Tambahan cerita (opsional)</label>
-    <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>
-
-    <label>Atau geser durasi sendiri: <span id="durLabel">30</span> detik — <span id="durPrice">Rp55.000</span></label>
-    <input type="range" id="duration" name="duration_sec" min="{{ $slider['min_sec'] }}" max="{{ $slider['max_sec'] }}" value="30">
-    <label>Jalur</label>
-    <select name="mode" id="mode">
-      <option value="batch">Hemat Antre (beberapa jam s.d. 1x24 jam)</option>
-      <option value="realtime">Ekspres (hitungan menit)</option>
-    </select>
-    <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. Di 30 detik antre harganya Rp55.000.</p>
-
-    <label>Foto referensi (maks 9) — <span id="photoCount">0</span>/9</label>
-    <div class="slots">
-      @foreach($photoSlots as $slot)
-        <div class="slot">{{ $slot }}<input type="file" name="photos[]" accept="image/*" class="photo"></div>
+<section id="cerita">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Template Siap Klik</div>
+      <h2>Pilih cerita clickbait-nya</h2>
+      <p>Tidak perlu pintar bikin prompt. Klik cerita yang kamu suka, sisanya kami yang racik.</p>
+    </div>
+    <div class="grid" id="templates">
+      @foreach($templates as $id => $t)
+        <div class="tcard" data-template="{{ $id }}" data-name="{{ $t['name'] }}">
+          <span class="tag">{{ $t['name'] }}</span>
+          <div class="hook">{{ $t['hook'] }}</div>
+          <div class="name">Klik untuk pakai cerita ini</div>
+        </div>
       @endforeach
     </div>
-    <p class="note">Hanya foto sendiri atau yang ada izinnya. Konten dewasa, kekerasan, dan penipuan dilarang; order seperti itu hangus tanpa refund.</p>
+  </div>
+</section>
 
-    <label>Sambung Episode: kode order episode sebelumnya (opsional)</label>
-    <input type="text" name="previous_code" maxlength="20" placeholder="VID-XXXXXX — foto episode lalu dipakai lagi, wajah tetap sama">
+<section id="paket">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Paket &amp; Harga</div>
+      <h2>Murah karena sabar, cepat kalau mau ekspres</h2>
+      <p>Semua paket hasil video 1080p, download dari web, garansi ulang 1x gratis. Tanpa langganan.</p>
+    </div>
 
-    <p><button type="submit">Bayar QRIS &amp; Buat Video</button></p>
-  </form>
+    <div class="pricing" id="packages">
+      @foreach($packages as $id => $p)
+        <div class="pcard {{ $id === 'hemat' ? 'popular' : '' }}" data-package="{{ $id }}" data-name="{{ $p['name'] }}"
+             data-price="{{ $p['price_idr'] }}" data-duration="{{ $p['duration_sec'] }}" data-mode="{{ $p['mode'] }}">
+          @if($id === 'hemat')<div class="badge">Paling Laris</div>@endif
+          @if($id === 'standar')<div class="badge">Paket Utama</div>@endif
+          <div class="pname">{{ $p['name'] }}</div>
+          <div class="pmode">{{ $p['duration_sec'] }} detik · {{ $p['mode'] === 'batch' ? 'Hemat Antre' : 'Ekspres' }}</div>
+          <div class="price">Rp{{ number_format($p['price_idr'], 0, ',', '.') }} <small>/ video</small></div>
+          <p class="pnote">{{ $p['note'] }}</p>
+          <ul class="feats">
+            <li>Video {{ $p['duration_sec'] }} detik kualitas 1080p</li>
+            <li>Maks 9 foto referensi</li>
+            <li>Template drama clickbait</li>
+            <li>Sambung Episode, wajah tetap sama</li>
+            <li>Download hasil dari web</li>
+            <li>Garansi generate ulang 1x gratis</li>
+            @if($p['mode'] === 'batch')
+              <li class="off">Jadi dalam hitungan menit</li>
+            @else
+              <li>Jadi dalam hitungan menit</li>
+            @endif
+          </ul>
+          <a class="btn" href="#order">Pilih {{ $p['name'] }}</a>
+        </div>
+      @endforeach
+    </div>
+    <p class="pay-note">Pembayaran QRIS via Midtrans — bisa dari semua e-wallet &amp; m-banking. Begitu pembayaran masuk, generate langsung jalan otomatis.</p>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cara Order</div>
+      <h2>Empat langkah, video jadi</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Pilih cerita &amp; paket</h3><p>Klik template drama atau tulis ceritamu sendiri, lalu pilih durasi dan paket.</p></div>
+      <div class="step"><div class="num">2</div><h3>Upload foto referensi</h3><p>Maks 9 foto berlabel: pemeran, pasangan, lokasi, kostum, sampai suasana.</p></div>
+      <div class="step"><div class="num">3</div><h3>Bayar QRIS</h3><p>Scan QRIS dari e-wallet atau m-banking apa saja. Generate langsung jalan setelah bayar.</p></div>
+      <div class="step"><div class="num">4</div><h3>Download dari web</h3><p>Simpan kode ordermu. Hasil video di-download dari web, bisa diulang kapan saja.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Perbandingan</div>
+      <h2>Antre atau ekspres?</h2>
+      <p>Hasil videonya sama persis. Bedanya cuma kecepatan dan harga.</p>
+    </div>
+    <div class="table-box">
+      <table>
+        <tr><th>Fitur</th><th>Hemat Antre</th><th>Ekspres</th></tr>
+        <tr><td>Harga 30 detik</td><td><strong>Rp55.000</strong></td><td><strong>Rp89.000</strong></td></tr>
+        <tr><td>Kecepatan</td><td>Antre, beberapa jam s.d. 1x24 jam</td><td>Hitungan menit</td></tr>
+        <tr><td>Kualitas 1080p</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Maks 9 foto referensi</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Template drama clickbait</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Sambung Episode</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Garansi ulang 1x gratis</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Download hasil dari web</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Order</div>
+      <h2>Buat video kamu sekarang</h2>
+      <p>Isi form di bawah, bayar QRIS, video langsung dibuatkan.</p>
+    </div>
+
+    @if($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
+
+    <div class="order-grid">
+      <form class="order" method="POST" action="{{ route('video-ai.store') }}" enctype="multipart/form-data" id="orderForm">
+        @csrf
+        <input type="hidden" name="template_id" id="template_id" value="drama-cinta">
+        <input type="hidden" name="package_id" id="package_id" value="hemat">
+
+        <label>Nama kamu</label>
+        <input type="text" name="customer_name" required maxlength="60" placeholder="Nama panggilan saja cukup">
+        <label>Nomor WhatsApp (opsional, hanya bila ada kendala)</label>
+        <input type="tel" name="whatsapp" maxlength="16" placeholder="08xxxxxxxxxx">
+        <label>Tambahan cerita (opsional)</label>
+        <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>
+
+        <label>Atau geser durasi sendiri: <span id="durLabel">30</span> detik — <span id="durPrice">Rp55.000</span></label>
+        <input type="range" id="duration" name="duration_sec" min="{{ $slider['min_sec'] }}" max="{{ $slider['max_sec'] }}" value="30">
+        <label>Jalur</label>
+        <select name="mode" id="mode">
+          <option value="batch">Hemat Antre (beberapa jam s.d. 1x24 jam)</option>
+          <option value="realtime">Ekspres (hitungan menit)</option>
+        </select>
+        <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. Di 30 detik antre harganya Rp55.000.</p>
+
+        <label>Foto referensi (maks 9) — <span id="photoCount">0</span>/9</label>
+        <div class="slots">
+          @foreach($photoSlots as $slot)
+            <div class="slot">{{ $slot }}<input type="file" name="photos[]" accept="image/*" class="photo"></div>
+          @endforeach
+        </div>
+        <p class="note">Hanya foto sendiri atau yang ada izinnya. Konten dewasa, kekerasan, dan penipuan dilarang; order seperti itu hangus tanpa refund.</p>
+
+        <label>Sambung Episode: kode order episode sebelumnya (opsional)</label>
+        <input type="text" name="previous_code" maxlength="20" placeholder="VID-XXXXXX — foto episode lalu dipakai lagi, wajah tetap sama">
+      </form>
+
+      <aside class="summary">
+        <h3>Ringkasan Order</h3>
+        <div class="sum-row"><span>Cerita</span><strong id="sumTemplate">Drama Cinta</strong></div>
+        <div class="sum-row"><span>Paket</span><strong id="sumPackage">Hemat Antre</strong></div>
+        <div class="sum-row"><span>Durasi</span><strong id="sumDuration">30 detik</strong></div>
+        <div class="sum-row"><span>Jalur</span><strong id="sumMode">Antre</strong></div>
+        <div class="sum-row"><span>Foto referensi</span><strong id="sumPhotos">0/9</strong></div>
+        <div class="sum-total"><span>Total bayar</span><span class="price" id="sumPrice">Rp55.000</span></div>
+        <button class="btn" type="submit" form="orderForm">Bayar QRIS &amp; Buat Video</button>
+        <p class="note">Setelah bayar, simpan kode ordermu untuk lacak &amp; download hasil dari web ini.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Berapa lama videonya jadi?</summary>
+        <p>Paket Ekspres jadi dalam hitungan menit. Paket Hemat Antre masuk antrean, estimasi beberapa jam sampai 1x24 jam, karena itu harganya lebih murah. Hasil videonya sama-sama 1080p.</p></details>
+      <details><summary>Hasil videonya dikirim ke mana?</summary>
+        <p>Tidak lewat WhatsApp. Hasil video di-download langsung dari web ini memakai kode ordermu, dan bisa di-download ulang kapan saja.</p></details>
+      <details><summary>Bisa bikin cerita bersambung?</summary>
+        <p>Bisa, pakai fitur Sambung Episode. Isi kode order episode sebelumnya, foto referensinya dipakai lagi otomatis supaya wajah tokoh tetap sama di episode berikutnya.</p></details>
+      <details><summary>Kalau hasil videonya jelek bagaimana?</summary>
+        <p>Setiap order punya garansi generate ulang 1x gratis. Tekan tombol generate ulang di halaman ordermu.</p></details>
+      <details><summary>Foto apa saja yang boleh dipakai?</summary>
+        <p>Hanya foto sendiri atau foto yang ada izinnya, maks 9 foto referensi. Konten dewasa, kekerasan, dan penipuan dilarang dan ordernya hangus tanpa refund.</p></details>
+      <details><summary>Bayarnya pakai apa?</summary>
+        <p>QRIS via Midtrans, bisa dari semua e-wallet dan m-banking. Begitu pembayaran terkonfirmasi, generate langsung jalan otomatis.</p></details>
+    </div>
+  </div>
 </section>
 
 <footer>
-  {{ config('video-ai.brand') }} · Video 1080p maks 30 detik per klip · Cerita lebih panjang = Sambung Episode per klip ·
-  Simpan kode ordermu untuk lacak &amp; download hasil.
+  <div class="wrap footer-in">
+    <div><strong>{{ config('video-ai.brand') }}</strong> · Jasa generate video AI 1080p, maks 30 detik per klip.</div>
+    <div>Cerita lebih panjang = Sambung Episode per klip · Simpan kode ordermu untuk lacak &amp; download.</div>
+  </div>
 </footer>
+
+<div class="sticky-cta"><a class="btn" href="#order">Buat Video — mulai Rp35.000</a></div>
 
 <script>
 const priceAt30 = {batch: 55000, realtime: 89000};
 const fmt = n => 'Rp' + n.toLocaleString('id-ID');
-function refreshSlider() {
-  const d = +document.getElementById('duration').value;
-  const mode = document.getElementById('mode').value;
-  document.getElementById('durLabel').textContent = d;
-  document.getElementById('durPrice').textContent = fmt(Math.round(priceAt30[mode] * d / 30 / 1000) * 1000);
-  document.getElementById('package_id').value = '';
-  document.querySelectorAll('#packages .card').forEach(c => c.classList.remove('selected'));
+const $ = id => document.getElementById(id);
+
+function setSummary(pkgName, duration, mode, price) {
+  $('sumPackage').textContent = pkgName;
+  $('sumDuration').textContent = duration + ' detik';
+  $('sumMode').textContent = mode === 'batch' ? 'Antre' : 'Ekspres';
+  $('sumPrice').textContent = fmt(price);
 }
-document.getElementById('duration').addEventListener('input', refreshSlider);
-document.getElementById('mode').addEventListener('change', refreshSlider);
-document.querySelectorAll('#templates .card').forEach(card => card.addEventListener('click', () => {
-  document.querySelectorAll('#templates .card').forEach(c => c.classList.remove('selected'));
+function refreshSlider() {
+  const d = +$('duration').value;
+  const mode = $('mode').value;
+  const price = Math.round(priceAt30[mode] * d / 30 / 1000) * 1000;
+  $('durLabel').textContent = d;
+  $('durPrice').textContent = fmt(price);
+  $('package_id').value = '';
+  document.querySelectorAll('#packages .pcard').forEach(c => c.classList.remove('selected'));
+  setSummary('Geser durasi', d, mode, price);
+}
+$('duration').addEventListener('input', refreshSlider);
+$('mode').addEventListener('change', refreshSlider);
+
+document.querySelectorAll('#templates .tcard').forEach(card => card.addEventListener('click', () => {
+  document.querySelectorAll('#templates .tcard').forEach(c => c.classList.remove('selected'));
   card.classList.add('selected');
-  document.getElementById('template_id').value = card.dataset.template;
+  $('template_id').value = card.dataset.template;
+  $('sumTemplate').textContent = card.dataset.name;
 }));
-document.querySelectorAll('#packages .card').forEach(card => card.addEventListener('click', () => {
-  document.querySelectorAll('#packages .card').forEach(c => c.classList.remove('selected'));
+document.querySelectorAll('#packages .pcard').forEach(card => card.addEventListener('click', () => {
+  document.querySelectorAll('#packages .pcard').forEach(c => c.classList.remove('selected'));
   card.classList.add('selected');
-  document.getElementById('package_id').value = card.dataset.package;
+  $('package_id').value = card.dataset.package;
+  $('duration').value = card.dataset.duration;
+  $('mode').value = card.dataset.mode;
+  $('durLabel').textContent = card.dataset.duration;
+  $('durPrice').textContent = fmt(+card.dataset.price);
+  setSummary(card.dataset.name, +card.dataset.duration, card.dataset.mode, +card.dataset.price);
 }));
 document.querySelectorAll('.photo').forEach(input => input.addEventListener('change', () => {
-  document.getElementById('photoCount').textContent =
-    [...document.querySelectorAll('.photo')].filter(i => i.files.length).length;
+  const n = [...document.querySelectorAll('.photo')].filter(i => i.files.length).length;
+  $('photoCount').textContent = n;
+  $('sumPhotos').textContent = n + '/9';
 }));
 document.querySelector('[data-template="drama-cinta"]').classList.add('selected');
 document.querySelector('[data-package="hemat"]').classList.add('selected');

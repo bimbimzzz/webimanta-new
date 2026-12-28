@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lacak &amp; Download {{ $order->code }}</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff7e6;color:#14101f}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}
 main{max-width:720px;margin:auto;padding:24px 20px}
-h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,6vw,48px)}
-.card{background:#fff;border:3px solid #14101f;border-radius:20px;box-shadow:6px 6px 0 #14101f;padding:20px}
-.btn{display:inline-block;background:#ffcf3f;border:3px solid #14101f;border-radius:999px;padding:14px 26px;font-weight:800;color:#14101f;text-decoration:none;box-shadow:4px 4px 0 #14101f}
-button{background:#fff;border:3px solid #14101f;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer}
-.muted{color:#5b5670}
+h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(30px,6vw,48px)}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:26px}
+.btn{display:inline-block;background:linear-gradient(90deg,#4f46e5,#7c3aed);border:0;border-radius:999px;padding:14px 28px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(79,70,229,.28)}
+button{background:#fff;border:1.5px solid #c7d2fe;color:#4f46e5;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer}
+.muted{color:#64748b}
 </style>
 </head>
 <body>
