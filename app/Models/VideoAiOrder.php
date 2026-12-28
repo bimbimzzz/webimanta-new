@@ -17,6 +17,8 @@ class VideoAiOrder extends Model
         'audio_rights_confirmed' => 'boolean',
         'paid_at' => 'datetime',
         'finished_at' => 'datetime',
+        'wa_paid_notified_at' => 'datetime',
+        'wa_finished_notified_at' => 'datetime',
     ];
 
     public static function priceForSlider(int $durationSec, string $mode): int

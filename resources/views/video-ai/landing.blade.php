@@ -382,8 +382,9 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
 
         <label>Nama kamu</label>
         <input type="text" name="customer_name" required maxlength="60" placeholder="Nama panggilan saja cukup">
-        <label>Nomor WhatsApp (opsional, hanya bila ada kendala)</label>
-        <input type="tel" name="whatsapp" maxlength="16" placeholder="08xxxxxxxxxx">
+        <label>Nomor WhatsApp (dianjurkan, untuk notifikasi sudah bayar &amp; video jadi)</label>
+        <input type="tel" name="whatsapp" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel">
+        <p class="note">Isi nomor WA aktifmu, nanti kami kabari lewat WhatsApp begitu pembayaran diterima dan saat videomu selesai. Videonya tetap di-download dari web ini.</p>
         <label>Tambahan cerita (opsional)</label>
         <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>
 
@@ -484,7 +485,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
       <details><summary>Berapa lama videonya jadi?</summary>
         <p>Paket Ekspres jadi dalam hitungan menit. Paket Hemat Antre masuk antrean, estimasi beberapa jam sampai 1x24 jam, karena itu harganya lebih murah. Hasil videonya sama-sama 1080p.</p></details>
       <details><summary>Hasil videonya dikirim ke mana?</summary>
-        <p>Tidak lewat WhatsApp. Hasil video di-download langsung dari web ini memakai kode ordermu, dan bisa di-download ulang kapan saja.</p></details>
+        <p>Videonya tidak dikirim lewat WhatsApp. Hasil video di-download langsung dari web ini memakai kode ordermu, dan bisa di-download ulang kapan saja. WhatsApp hanya untuk notifikasi sudah bayar dan video jadi, bila kamu mengisi nomornya.</p></details>
       <details><summary>Bisa bikin cerita bersambung?</summary>
         <p>Bisa, pakai fitur Sambung Episode. Isi kode order episode sebelumnya, foto referensinya dipakai lagi otomatis supaya wajah tokoh tetap sama di episode berikutnya.</p></details>
       <details><summary>Foto apa saja yang boleh dipakai?</summary>

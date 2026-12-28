@@ -8,6 +8,7 @@ use App\Models\VideoAiOrder;
 use App\Services\VideoAi\FalHappyWanService;
 use App\Services\VideoAi\MidtransQrisService;
 use App\Services\VideoAi\SandAiMagiService;
+use App\Services\VideoAi\WhatsAppNotificationService;
 use Illuminate\Http\Request;
 
 /**
@@ -29,9 +30,20 @@ class AdminOrderController extends Controller
             return view('video-ai.admin', ['orders' => null, 'locked' => true]);
         }
 
+        $whatsapp = app(WhatsAppNotificationService::class);
+        $orders = VideoAiOrder::latest()->limit(100)->get();
+        foreach ($orders as $order) {
+            // Tombol kirim WA manual (wa.me, pesan terisi) sebagai cadangan
+            // bila WA API belum terhubung.
+            $event = $order->status === 'selesai' ? 'selesai' : ($order->paid_at ? 'lunas' : null);
+            $order->wa_manual_url = $event ? $whatsapp->manualLink($order, $event) : null;
+            $order->wa_manual_label = $event === 'selesai' ? 'Kirim WA video jadi' : 'Kirim WA sudah bayar';
+        }
+
         return view('video-ai.admin', [
             'locked' => false,
-            'orders' => VideoAiOrder::latest()->limit(100)->get(),
+            'orders' => $orders,
+            'whatsappConfigured' => $whatsapp->configured(),
             'sandAiConfigured' => app(SandAiMagiService::class)->configured(),
             'falConfigured' => app(FalHappyWanService::class)->configured(),
             'midtransConfigured' => app(MidtransQrisService::class)->configured(),
@@ -63,7 +75,7 @@ class AdminOrderController extends Controller
     }
 
     /** Cek status job provider (Sand.ai/fal.ai) dan unduh hasil bila selesai. */
-    public function refresh(Request $request, string $code, SandAiMagiService $sandAi, FalHappyWanService $fal)
+    public function refresh(Request $request, string $code, SandAiMagiService $sandAi, FalHappyWanService $fal, WhatsAppNotificationService $whatsapp)
     {
         abort_unless($this->guard($request), 403);
         $order = VideoAiOrder::where('code', $code)->firstOrFail();
@@ -77,6 +89,8 @@ class AdminOrderController extends Controller
                     'status' => 'selesai',
                     'finished_at' => now(),
                 ]);
+                // Kabari pelanggan videonya jadi + tautan download.
+                $whatsapp->sendFinished($order);
             } elseif ($result['status'] === 'gagal') {
                 $order->update(['status' => 'gagal']);
             }

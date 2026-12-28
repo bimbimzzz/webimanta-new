@@ -7,6 +7,7 @@ use App\Jobs\VideoAi\GenerateVideoAiJob;
 use App\Models\VideoAiOrder;
 use App\Services\VideoAi\MidtransQrisService;
 use App\Services\VideoAi\PromptModerationService;
+use App\Services\VideoAi\WhatsAppNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
@@ -32,7 +33,9 @@ class OrderController extends Controller
     {
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:60'],
-            'whatsapp' => ['nullable', 'string', 'max:16'],
+            // Opsional tapi dianjurkan: untuk notifikasi WA sudah bayar
+            // & video jadi. Dinormalisasi 08xx -> 628xx sebelum disimpan.
+            'whatsapp' => ['nullable', 'string', 'max:20'],
             'template_id' => ['required', 'string'],
             'prompt' => ['nullable', 'string', 'max:2000'],
             'package_id' => ['nullable', 'string'],
@@ -59,6 +62,11 @@ class OrderController extends Controller
             // 'accepted' bersifat implicit dan tetap gagal bila field absen.
             'audio_rights' => [Rule::excludeUnless($request->hasFile('audio')), 'accepted'],
         ]);
+
+        $whatsapp = WhatsAppNotificationService::normalize($data['whatsapp'] ?? null);
+        if (! empty($data['whatsapp']) && ! $whatsapp) {
+            return back()->withErrors(['whatsapp' => 'Nomor WhatsApp tidak valid. Contoh: 081234567890.'])->withInput();
+        }
 
         $templates = config('video-ai.templates');
         abort_unless(isset($templates[$data['template_id']]), 422, 'Template tidak dikenal.');
@@ -173,7 +181,7 @@ class OrderController extends Controller
         $order = VideoAiOrder::create([
             'code' => $code,
             'customer_name' => $data['customer_name'],
-            'whatsapp' => $data['whatsapp'] ?? null,
+            'whatsapp' => $whatsapp,
             'template_id' => $data['template_id'],
             'package_id' => $packageId,
             'prompt' => $prompt,

@@ -65,6 +65,17 @@ return [
         'payment_test_mode' => filter_var(env('VIDEO_AI_PAYMENT_TEST', false), FILTER_VALIDATE_BOOLEAN),
     ],
 
+    // Notifikasi WhatsApp pelanggan (sudah bayar & video selesai).
+    // Otomatis HANYA bila layanan WhatsApp API terhubung/berbayar
+    // (mis. Fonnte/Wablas) diisi di .env. Bila kosong, notifikasi dicatat
+    // di log dan admin mengirim manual lewat tombol wa.me di admin.
+    'whatsapp' => [
+        'api_url' => env('WHATSAPP_API_URL'),
+        'api_token' => env('WHATSAPP_API_TOKEN'),
+        // fonnte | wablas | generic
+        'driver' => env('WHATSAPP_DRIVER', 'fonnte'),
+    ],
+
     // Paket tetap. Harga 30 detik antre Rp55.000 = modal batch ±Rp27.680
     // + cadangan generate ulang 25% + target untung Rp20.000 + biaya QRIS.
     'packages' => [

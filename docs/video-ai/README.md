@@ -114,3 +114,46 @@ terkunci mengikuti model; HappyWan resolusinya dipilih pelanggan.
 Setelah pull jalankan `php artisan migrate` (kolom `aspect_ratio`).
 Cocokkan nama field `aspect_ratio` dan nilai rasio yang didukung
 (termasuk 4:3) dengan dokumentasi resmi Sand.ai/fal.ai saat tes pertama.
+
+## Notifikasi WhatsApp pelanggan
+
+Form order punya kolom nomor WhatsApp (opsional tapi dianjurkan).
+Nomor dinormalisasi format Indonesia (`08xx` / `+62 8xx` -> `628xx`)
+dan tersimpan di kolom `whatsapp` database order. Pelanggan dikabari
+lewat WhatsApp pada dua momen, berisi kode order, status, dan tautan
+lacak/download (video tetap di-download dari web, tidak dikirim via WA):
+
+1. **Sudah bayar** — saat webhook Midtrans menyatakan lunas
+   (settlement/capture), termasuk mode tes pembayaran sandbox.
+2. **Video selesai** — saat status order menjadi `selesai`
+   (cek status di admin mengunduh hasil provider).
+
+Penanda `wa_paid_notified_at` / `wa_finished_notified_at` mencegah
+notifikasi dobel. Setelah pull jalankan `php artisan migrate`.
+
+### Syarat pengiriman otomatis (jujur)
+
+Pengiriman otomatis **butuh layanan WhatsApp API yang terhubung,
+umumnya berbayar** (mis. Fonnte atau Wablas; nomor WA pengirim harus
+terdaftar/terhubung di layanan itu). Tanpa layanan tersebut website
+tidak bisa mengirim WA sendiri. Konfigurasi di `.env` server:
+
+```
+# Fonnte: WHATSAPP_API_URL=https://api.fonnte.com/send
+# Wablas: WHATSAPP_API_URL=https://<domain-wablas>/api/send-message
+WHATSAPP_API_URL=
+WHATSAPP_API_TOKEN=
+WHATSAPP_DRIVER=fonnte
+```
+
+`WHATSAPP_DRIVER` pilihan: `fonnte` (form `target`+`message`),
+`wablas` (JSON `phone`+`message`), atau `generic` (JSON
+`to`/`phone`/`target`+`message`, header Bearer) untuk gateway WA lain.
+Token hanya di `.env`, jangan commit.
+
+Bila `WHATSAPP_API_URL`/`WHATSAPP_API_TOKEN` belum diisi, notifikasi
+**dicatat di log** (`[VideoAI WA] ...`) dan halaman admin menampilkan
+tombol **Kirim WA manual** per order (tautan `wa.me` ke nomor pelanggan
+dengan pesan sudah terisi) supaya admin bisa mengirim dari WA sendiri
+dengan satu klik. Admin juga menampilkan nomor WA pelanggan dan status
+WA API terhubung/belum.
