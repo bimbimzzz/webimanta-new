@@ -99,20 +99,7 @@
             <nav class="nav-links" id="navLinks">
                 <a href="#tentang" class="nav-link">Tentang</a>
                 <a href="#produk" class="nav-link">Produk</a>
-                <a href="#jasa-web" class="nav-link">Jasa Web</a>
-                <a href="#keunggulan" class="nav-link">Keunggulan</a>
-                <a href="#kontak" class="nav-link">Kontak</a>
                 <a href="{{ route('video-ai.landing') }}" class="nav-link">Video AI</a>
-                <a href="{{ route('chatbot') }}" class="nav-link"
-                    style="color: #26a5e4; display: inline-flex; align-items: center; gap: 0.35rem;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-                        style="transform: rotate(-10deg); margin-top: 1px;">
-                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                    </svg>
-                    Tanya AI
-                </a>
                 <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
                     target="_blank" class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Konsultasi Sekarang</a>
             </nav>
@@ -145,17 +132,6 @@
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
-                        <a href="{{ route('chatbot') }}" class="btn"
-                            style="background-color: #26a5e4; color: white; border-color: #26a5e4;">
-                            Tanya AI Chatbot
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                                stroke-linejoin="round" style="transform: rotate(-10deg); margin-left: 2px;">
-                                <line x1="22" y1="2" x2="11" y2="13"></line>
-                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                            </svg>
-                        </a>
-                        <a href="{{ route('tanya-ai') }}" class="btn btn-outline-white">💬 Tanya AI</a>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -861,17 +837,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- --- FLOATING TELEGRAM CHATBOT --- -->
-    <a href="{{ route('chatbot') }}" class="telegram-float" aria-label="Tanya AI Chatbot">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-            style="margin-top: 2px; margin-right: 2px;">
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-        </svg>
-        <span class="telegram-badge-pulse"></span>
-    </a>
 
     <!-- --- FLOATING WHATSAPP CTA --- -->
     <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20berkonsultasi%20mengenai%20solusi%20digital%20bisnis%20saya."
