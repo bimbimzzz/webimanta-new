@@ -40,6 +40,12 @@ class MidtransQrisService
                     'gross_amount' => $order->price_idr,
                 ],
                 'customer_details' => ['first_name' => $order->customer_name],
+                // Batas bayar 30 menit; hitung mundur di halaman lacak
+                // dihitung dari created_at order + 30 menit.
+                'custom_expiry' => [
+                    'expiry_duration' => 30,
+                    'unit' => 'minute',
+                ],
                 'item_details' => [[
                     'id' => $order->package_id ?? 'geser',
                     'price' => $order->price_idr,

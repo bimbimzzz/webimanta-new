@@ -4,17 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
-<title>Lacak &amp; Download {{ $order->code }}</title>
+<title>{{ $order->status === 'menunggu_bayar' ? 'Bayar' : 'Lacak' }} Order {{ $order->code }} — Video AI Webimanta</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f8fafc;color:#0f172a}
-main{max-width:720px;margin:auto;padding:24px 20px}
-h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(30px,6vw,48px)}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:26px}
-.btn{display:inline-block;background:linear-gradient(90deg,#004aad,#00a8cc);border:0;border-radius:999px;padding:14px 28px;font-weight:700;color:#fff;text-decoration:none;box-shadow:0 8px 20px rgba(0,168,204,.30)}
-button{background:#fff;border:1.5px solid #bcd7f5;color:#004aad;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f172a;
+  background:
+    radial-gradient(900px 420px at 85% -80px,rgba(0,168,204,.20),transparent 60%),
+    radial-gradient(760px 420px at -10% 120px,rgba(0,74,173,.16),transparent 60%),
+    linear-gradient(180deg,#eef6ff 0%,#f8fafc 340px)}
+main{max-width:1080px;margin:auto;padding:34px 20px 10px}
+h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(28px,5vw,42px);margin:0 0 6px}
+.sub{color:#475569;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.card{background:#fff;border:1px solid #dbeafe;border-radius:26px;box-shadow:0 18px 44px rgba(0,74,173,.12);padding:28px}
+.card + .card{margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,#004aad,#00a8cc);border:0;border-radius:999px;padding:15px 30px;font-weight:800;color:#fff;text-decoration:none;box-shadow:0 10px 24px rgba(0,168,204,.32);cursor:pointer;font:inherit}
+.btn:hover{filter:brightness(1.06)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid #bcd7f5;color:#004aad;border-radius:999px;padding:13px 24px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.btn-ghost:hover{background:#eff6ff}
 .muted{color:#64748b}
-header{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(226,232,240,.8);position:sticky;top:0;z-index:20}
+header{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(219,234,254,.9);position:sticky;top:0;z-index:20}
 .header-in{max-width:1140px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .logo-icon{width:40px;height:40px}
@@ -28,7 +38,95 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
 footer .logo-text{color:#fff}
 footer a{color:#cbd5e1;text-decoration:none}
 footer a:hover{color:#00a8cc}
+
+/* Status */
+.status-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:.92rem}
+.status-pill .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.pill-wait{background:#fff7e6;color:#92600a;border:1px solid #f5d48a}
+.pill-wait .dot{background:#f59e0b;animation:pulse 1.4s ease-in-out infinite}
+.pill-work{background:#e8f4ff;color:#004aad;border:1px solid #a9d3f7}
+.pill-work .dot{background:#00a8cc;animation:pulse 1.4s ease-in-out infinite}
+.pill-done{background:#e9f9ef;color:#12703c;border:1px solid #9fe3b8}
+.pill-done .dot{background:#22c55e}
+.pill-fail{background:#fdecec;color:#a11d1d;border:1px solid #f3b3b3}
+.pill-fail .dot{background:#ef4444}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.45)}50%{box-shadow:0 0 0 7px rgba(245,158,11,0)}}
+.pill-work .dot{animation-name:pulse-blue}
+@keyframes pulse-blue{0%,100%{box-shadow:0 0 0 0 rgba(0,168,204,.45)}50%{box-shadow:0 0 0 7px rgba(0,168,204,0)}}
+
+/* QRIS */
+.qris-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.qris-badge{display:inline-flex;align-items:center;gap:10px}
+.qris-word{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.02em;color:#0f172a}
+.qris-word b{color:#e11d48}
+.qris-scan{color:#475569;font-weight:600;font-size:.95rem}
+.countdown{text-align:right}
+.countdown small{display:block;color:#64748b;font-weight:600}
+.countdown strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.45rem;color:#004aad;font-variant-numeric:tabular-nums}
+.countdown.expired strong{color:#dc2626}
+.qr-frame{position:relative;width:min(340px,86vw);margin:24px auto 8px;padding:22px;background:#fff;border-radius:22px;box-shadow:0 14px 36px rgba(15,23,42,.12)}
+.qr-frame img{display:block;width:100%;height:auto}
+.qr-frame::before,.qr-frame::after,.qr-corner::before,.qr-corner::after{content:"";position:absolute;width:34px;height:34px;border:4px solid #004aad}
+.qr-frame::before{top:-4px;left:-4px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}
+.qr-frame::after{top:-4px;right:-4px;border-left:0;border-bottom:0;border-radius:0 18px 0 0}
+.qr-corner::before{bottom:-4px;left:-4px;border-right:0;border-top:0;border-radius:0 0 0 18px}
+.qr-corner::after{bottom:-4px;right:-4px;border-left:0;border-top:0;border-radius:0 0 18px 0}
+.total{text-align:center;margin:16px 0 2px}
+.total small{display:block;color:#64748b;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem}
+.total strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(34px,6vw,46px);font-weight:800;color:#004aad;letter-spacing:-.02em}
+.pay-note{text-align:center;color:#475569;margin:8px auto 0;max-width:460px}
+.center{text-align:center}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* Kode order */
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eff6ff;border:1.5px dashed #93c5fd;border-radius:16px;padding:14px 18px;margin-top:18px}
+.code-box small{display:block;color:#64748b;font-weight:700}
+.code-box strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.25rem;letter-spacing:.04em;color:#004aad}
+.copy-btn{background:#fff;border:1.5px solid #bcd7f5;color:#004aad;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{background:#dbeafe}
+
+/* Langkah */
+.steps{display:grid;gap:14px;margin:6px 0 0;padding:0;list-style:none}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.step-num{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#004aad,#00a8cc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,168,204,.35)}
+.steps b{display:block}
+.steps span{color:#475569}
+
+/* Ringkasan */
+.summary h2,.steps-card h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.2rem;margin:0 0 16px}
+.rows{display:grid;gap:0}
+.row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #eef2f7}
+.row:last-child{border-bottom:0}
+.row dt{color:#64748b;font-weight:600}
+.row dd{margin:0;font-weight:700;text-align:right}
+.row.total-row{border-top:2px solid #dbeafe;margin-top:6px;padding-top:16px}
+.row.total-row dd{font-family:"Plus Jakarta Sans",sans-serif;font-size:1.35rem;color:#004aad}
+
+/* Progres status */
+.progress{display:flex;align-items:flex-start;margin:26px 0 6px}
+.p-step{flex:1;text-align:center;position:relative;color:#94a3b8;font-weight:700;font-size:.88rem}
+.p-step .ball{width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:#e2e8f0;color:#64748b;display:flex;align-items:center;justify-content:center;font-weight:800;position:relative;z-index:1}
+.p-step::before{content:"";position:absolute;top:20px;left:-50%;width:100%;height:4px;background:#e2e8f0;border-radius:4px}
+.p-step:first-child::before{display:none}
+.p-step.done{color:#12703c}
+.p-step.done .ball{background:#22c55e;color:#fff}
+.p-step.done::before{background:#22c55e}
+.p-step.now{color:#004aad}
+.p-step.now .ball{background:linear-gradient(135deg,#004aad,#00a8cc);color:#fff;box-shadow:0 0 0 6px rgba(0,168,204,.18)}
+.p-step.now::before{background:linear-gradient(90deg,#22c55e,#00a8cc)}
+.big-icon{width:84px;height:84px;margin:6px auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.big-icon.ok{background:#e9f9ef;color:#16a34a;box-shadow:0 12px 28px rgba(34,197,94,.25)}
+.big-icon.work{background:#e8f4ff;color:#004aad;box-shadow:0 12px 28px rgba(0,168,204,.25)}
+.big-icon.fail{background:#fdecec;color:#dc2626;box-shadow:0 12px 28px rgba(239,68,68,.22)}
+.spinner{width:40px;height:40px;border-radius:50%;border:5px solid #bfdbfe;border-top-color:#004aad;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-title{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(24px,4vw,32px);font-weight:800;margin:0 0 8px;text-align:center}
+.hero-text{color:#475569;text-align:center;max-width:520px;margin:0 auto}
+.download-btn{font-size:1.1rem;padding:18px 38px}
+.next-ep{margin-top:22px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:18px;text-align:center;color:#475569}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
 @media (max-width:860px){.nav a:not(.active){display:none}}
+@media (max-width:560px){.card{padding:22px 18px}.countdown{text-align:left}}
 </style>
 </head>
 <body>
@@ -49,36 +147,176 @@ footer a:hover{color:#00a8cc}
     </nav>
   </div>
 </header>
+
+@php
+    $status = $order->status;
+    $packages = array_merge(config('video-ai.packages', []), config('video-ai.happywan_packages', []));
+    $packageName = $packages[$order->package_id]['name']
+        ?? (str_starts_with((string) $order->package_id, 'geser') ? 'Pilihan Durasi Sendiri' : 'Video AI');
+    $modeLabel = $order->mode === 'batch' ? 'Hemat Antre' : 'Ekspres';
+    $resolution = $order->resolution ?? '1080p';
+    $statusMap = [
+        'menunggu_bayar' => ['Menunggu pembayaran', 'pill-wait'],
+        'antre' => ['Lunas — masuk antrean', 'pill-work'],
+        'proses' => ['Lunas — video sedang dibuat', 'pill-work'],
+        'selesai' => ['Selesai — siap download', 'pill-done'],
+        'gagal' => ['Ada kendala', 'pill-fail'],
+    ];
+    [$statusLabel, $statusClass] = $statusMap[$status] ?? [str_replace('_', ' ', $status), 'pill-work'];
+    // QRIS diterbitkan dengan batas 30 menit (custom_expiry di MidtransQrisService).
+    $expiresAt = $order->created_at?->copy()->addMinutes(30);
+    $stepNow = ['menunggu_bayar' => 1, 'antre' => 2, 'proses' => 2, 'selesai' => 3, 'gagal' => 2][$status] ?? 1;
+@endphp
+
 <main>
-  <h1>Order {{ $order->code }}</h1>
-  <div class="card">
-    <p><strong>{{ $order->customer_name }}</strong> · Episode {{ $order->episode }} · {{ $order->duration_sec }} detik ·
-       {{ $order->mode === 'batch' ? 'Hemat Antre' : 'Ekspres' }} · Rp{{ number_format($order->price_idr, 0, ',', '.') }}</p>
-    <p class="muted">{{ $order->modelLabel() }} · Rasio {{ $order->aspectRatioLabel() }}</p>
-    <p>Status: <strong>{{ str_replace('_', ' ', $order->status) }}</strong></p>
+  <h1>{{ $status === 'menunggu_bayar' ? 'Selesaikan Pembayaran' : 'Lacak Order Kamu' }}</h1>
+  <p class="sub">Halo <strong>{{ $order->customer_name }}</strong>, ini halaman order videomu. Simpan kode order di bawah untuk membuka halaman ini lagi kapan saja.</p>
 
-    @if($order->status === 'menunggu_bayar')
-      @if($order->qris_url)
-        <p>Bayar pakai QRIS ini (e-wallet / m-banking apa saja). Begitu pembayaran masuk, generate langsung jalan otomatis.</p>
-        <p><img src="{{ $order->qris_url }}" alt="QRIS" style="max-width:280px;width:100%"></p>
-      @else
-        <p class="muted">QRIS belum terbit. Hubungi admin dengan kode order ini.</p>
+  <div class="grid">
+    <div>
+      <section class="card">
+        <span class="status-pill {{ $statusClass }}"><span class="dot"></span>{{ $statusLabel }}</span>
+
+        <div class="progress" aria-label="Progres order">
+          <div class="p-step {{ $stepNow > 1 ? 'done' : 'now' }}">
+            <div class="ball">@if($stepNow > 1)<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>@else 1 @endif</div>
+            Bayar QRIS
+          </div>
+          <div class="p-step {{ $stepNow > 2 ? 'done' : ($stepNow === 2 ? 'now' : '') }}">
+            <div class="ball">@if($stepNow > 2)<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>@else 2 @endif</div>
+            Video Dibuat
+          </div>
+          <div class="p-step {{ $stepNow === 3 ? 'now' : '' }}">
+            <div class="ball">3</div>
+            Download
+          </div>
+        </div>
+
+        @if($status === 'menunggu_bayar')
+          <div class="qris-head">
+            <div class="qris-badge">
+              <span class="qris-word"><b>Q</b>RIS</span>
+              <span class="qris-scan">Scan untuk bayar</span>
+            </div>
+            @if($expiresAt)
+              <div class="countdown" id="countdown" data-expires="{{ $expiresAt->timestamp }}">
+                <small>Selesaikan dalam</small>
+                <strong id="countdown-text">--:--</strong>
+              </div>
+            @endif
+          </div>
+
+          @if($order->qris_url)
+            <div class="qr-frame"><span class="qr-corner"></span>
+              <img src="{{ $order->qris_url }}" alt="Kode QRIS untuk order {{ $order->code }}">
+            </div>
+            <div class="total">
+              <small>Total Bayar</small>
+              <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>
+            </div>
+            <p class="pay-note">Bayar pakai e-wallet atau m-banking apa saja yang mendukung QRIS. Begitu pembayaran masuk, video langsung dibuat otomatis — tidak perlu konfirmasi manual.</p>
+          @else
+            <p class="hero-text" style="margin-top:22px">QRIS belum terbit untuk order ini. Hubungi admin dengan kode order di bawah, nanti dibantu.</p>
+          @endif
+
+          <div class="actions">
+            <button type="button" class="btn" onclick="location.reload()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              Cek Status Pembayaran
+            </button>
+          </div>
+          <p class="muted center" style="margin:14px 0 0">Sudah bayar? Halaman ini memperbarui statusnya sendiri, atau tekan tombol di atas.</p>
+
+        @elseif(in_array($status, ['antre', 'proses']))
+          <div class="big-icon work"><div class="spinner"></div></div>
+          <h2 class="hero-title">Pembayaran Diterima, Video Sedang Dibuat</h2>
+          <p class="hero-text">
+            @if($order->mode === 'batch')
+              Order kamu masuk antrean hemat, estimasi selesai beberapa jam sampai 1x24 jam. Sabar antre, hasil maksimal.
+            @else
+              Video ekspres kamu sedang diproses, biasanya selesai dalam hitungan menit.
+            @endif
+            Buka lagi halaman ini dengan kode ordermu untuk download hasilnya.
+          </p>
+          <div class="actions">
+            <button type="button" class="btn" onclick="location.reload()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              Cek Status Video
+            </button>
+          </div>
+
+        @elseif($status === 'selesai')
+          <div class="big-icon ok">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h2 class="hero-title">Videomu Sudah Jadi!</h2>
+          <p class="hero-text">Hasil video tidak dikirim lewat WhatsApp. Download langsung di sini — bisa diulang kapan saja pakai kode order ini.</p>
+          <div class="actions">
+            <a class="btn download-btn" href="{{ route('video-ai.download', $order->code) }}">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Download Video Sekarang
+            </a>
+          </div>
+
+        @elseif($status === 'gagal')
+          <div class="big-icon fail">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/><circle cx="12" cy="12" r="9.2"/></svg>
+          </div>
+          <h2 class="hero-title">Ada Kendala Saat Membuat Video</h2>
+          <p class="hero-text">Maaf, generate untuk order ini gagal. Hubungi admin dengan kode ordermu, nanti dibantu pengecekan.</p>
+          <div class="actions">
+            <a class="btn" target="_blank" href="https://wa.me/628563020305?text={{ urlencode('Halo Webimanta, order Video AI saya '.$order->code.' statusnya gagal. Mohon dibantu pengecekan.') }}">Hubungi Admin via WhatsApp</a>
+          </div>
+        @endif
+
+        <div class="code-box">
+          <div>
+            <small>Kode Order</small>
+            <strong id="order-code">{{ $order->code }}</strong>
+          </div>
+          <button type="button" class="copy-btn" id="copy-code">Salin Kode</button>
+        </div>
+      </section>
+
+      @if($status === 'menunggu_bayar')
+        <section class="card steps-card">
+          <h2>Cara Bayar</h2>
+          <ol class="steps">
+            <li><span class="step-num">1</span><div><b>Buka aplikasi pembayaran</b><span>E-wallet atau m-banking apa saja yang punya fitur QRIS.</span></div></li>
+            <li><span class="step-num">2</span><div><b>Scan kode QR di atas</b><span>Pastikan nominalnya <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>, lalu selesaikan pembayaran.</span></div></li>
+            <li><span class="step-num">3</span><div><b>Video langsung dibuat</b><span>Status di halaman ini berubah otomatis. Hasilnya download dari halaman ini juga.</span></div></li>
+          </ol>
+        </section>
       @endif
-    @elseif(in_array($order->status, ['antre', 'proses']))
-      <p>Video sedang dibuat{{ $order->mode === 'batch' ? ' (antre, estimasi beberapa jam s.d. 1x24 jam)' : '' }}.
-         Simpan kode order ini dan buka lagi halaman ini untuk download.</p>
-    @elseif($order->status === 'selesai')
-      <p>Hasil video tidak dikirim lewat WhatsApp. Download langsung di sini, bisa diulang kapan saja pakai kode order ini.</p>
-      <p><a class="btn" href="{{ route('video-ai.download', $order->code) }}">Download Video Sekarang</a></p>
-    @elseif($order->status === 'gagal')
-      <p>Generate gagal. Hubungi admin dengan kode order ini untuk dibantu pengecekan.</p>
-    @endif
+    </div>
 
-    <p class="muted">Mau lanjut cerita? Order lagi dan isi kode <strong>{{ $order->code }}</strong> di kolom
-       Sambung Episode — foto episode ini dipakai lagi supaya wajah tokoh tetap sama.</p>
-    <p><a href="{{ route('video-ai.landing') }}">← Buat video / episode berikutnya</a></p>
+    <aside>
+      <section class="card summary">
+        <h2>Ringkasan Order</h2>
+        <dl class="rows">
+          <div class="row"><dt>Paket</dt><dd>{{ $packageName }}</dd></div>
+          <div class="row"><dt>Model</dt><dd>{{ $order->modelLabel() }}</dd></div>
+          <div class="row"><dt>Resolusi</dt><dd>{{ $resolution }}</dd></div>
+          <div class="row"><dt>Rasio</dt><dd>{{ $order->aspectRatioLabel() }}</dd></div>
+          <div class="row"><dt>Durasi</dt><dd>{{ $order->duration_sec }} detik</dd></div>
+          <div class="row"><dt>Mode</dt><dd>{{ $modeLabel }}</dd></div>
+          <div class="row"><dt>Episode</dt><dd>Episode {{ $order->episode }}</dd></div>
+          <div class="row"><dt>Nama</dt><dd>{{ $order->customer_name }}</dd></div>
+          <div class="row total-row"><dt>Total</dt><dd>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</dd></div>
+        </dl>
+      </section>
+
+      <div class="next-ep">
+        Mau lanjut cerita? Order lagi dan isi kode <strong>{{ $order->code }}</strong> di kolom
+        Sambung Episode — foto episode ini dipakai lagi supaya wajah tokoh tetap sama.
+        <div class="actions" style="margin-top:16px">
+          <a class="btn-ghost" href="{{ route('video-ai.landing') }}">Buat Video / Episode Berikutnya</a>
+        </div>
+      </div>
+    </aside>
   </div>
 </main>
+
 <footer>
   <div class="footer-in">
     <a href="{{ url('/') }}" class="logo" title="Kembali ke Webimanta">
@@ -93,5 +331,58 @@ footer a:hover{color:#00a8cc}
     <div>&copy; 2026 Webimanta Solusi Digital</div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var copyBtn = document.getElementById('copy-code');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var code = document.getElementById('order-code').textContent.trim();
+      function done() {
+        copyBtn.textContent = 'Tersalin';
+        setTimeout(function () { copyBtn.textContent = 'Salin Kode'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  }
+
+  var countdown = document.getElementById('countdown');
+  if (countdown) {
+    var expires = parseInt(countdown.getAttribute('data-expires'), 10) * 1000;
+    var text = document.getElementById('countdown-text');
+    function tick() {
+      var left = Math.floor((expires - Date.now()) / 1000);
+      if (left <= 0) {
+        text.textContent = '00:00';
+        countdown.classList.add('expired');
+        countdown.querySelector('small').textContent = 'QR mungkin kedaluwarsa, cek status atau buat order baru';
+        return;
+      }
+      var m = Math.floor(left / 60), s = left % 60;
+      text.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      setTimeout(tick, 1000);
+    }
+    tick();
+  }
+
+  @if(in_array($status, ['menunggu_bayar', 'antre', 'proses']))
+  // Status berubah lewat webhook/proses generate: segarkan halaman berkala
+  // selama tab terlihat, supaya pelanggan tidak perlu menekan tombol terus.
+  setTimeout(function () {
+    if (!document.hidden) { location.reload(); }
+  }, 20000);
+  @endif
+})();
+</script>
 </body>
 </html>
