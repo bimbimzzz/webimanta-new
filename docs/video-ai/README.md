@@ -44,6 +44,8 @@ php artisan config:cache
 php artisan queue:work   # jalankan sebagai service/supervisor
 ```
 
+- Tes pembayaran sandbox tanpa API video: lihat
+  `docs/video-ai/TES-MIDTRANS.md` (mode `VIDEO_AI_PAYMENT_TEST=true`).
 - Webhook Midtrans: daftarkan `https://domain/video-ai/webhook/midtrans`
   di dashboard Midtrans. Bila Laravel menolak CSRF, tambahkan pengecualian
   `video-ai/webhook/*` di `bootstrap/app.php` (validateCsrfTokens except).

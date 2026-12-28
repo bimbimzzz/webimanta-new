@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\VideoAi\GenerateVideoAiJob;
 use App\Models\VideoAiOrder;
 use App\Services\VideoAi\FalHappyWanService;
+use App\Services\VideoAi\MidtransQrisService;
 use App\Services\VideoAi\SandAiMagiService;
 use Illuminate\Http\Request;
 
@@ -33,6 +34,10 @@ class AdminOrderController extends Controller
             'orders' => VideoAiOrder::latest()->limit(100)->get(),
             'sandAiConfigured' => app(SandAiMagiService::class)->configured(),
             'falConfigured' => app(FalHappyWanService::class)->configured(),
+            'midtransConfigured' => app(MidtransQrisService::class)->configured(),
+            'midtransProduction' => (bool) config('video-ai.midtrans.is_production'),
+            'paymentTestMode' => (bool) config('video-ai.midtrans.payment_test_mode')
+                && ! config('video-ai.midtrans.is_production'),
         ]);
     }
 

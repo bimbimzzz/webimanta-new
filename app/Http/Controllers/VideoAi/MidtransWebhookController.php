@@ -26,7 +26,13 @@ class MidtransWebhookController extends Controller
         $status = $payload['transaction_status'] ?? '';
         if (in_array($status, ['settlement', 'capture']) && ! $order->paid_at) {
             $order->update(['paid_at' => now(), 'status' => 'antre']);
-            GenerateVideoAiJob::dispatch($order->id);
+            // Mode tes pembayaran sandbox: cukup buktikan status lunas,
+            // generate video tidak dijalankan (API video belum perlu ada).
+            $paymentTest = config('video-ai.midtrans.payment_test_mode')
+                && ! config('video-ai.midtrans.is_production');
+            if (! $paymentTest) {
+                GenerateVideoAiJob::dispatch($order->id);
+            }
         } elseif (in_array($status, ['expire', 'cancel', 'deny'])) {
             $order->update(['status' => 'gagal']);
         }

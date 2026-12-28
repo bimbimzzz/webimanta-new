@@ -56,7 +56,13 @@ return [
     'midtrans' => [
         'server_key' => env('MIDTRANS_SERVER_KEY'),
         'client_key' => env('MIDTRANS_CLIENT_KEY'),
+        // false = sandbox (uang simulasi), true = production (uang asli).
         'is_production' => filter_var(env('MIDTRANS_IS_PRODUCTION', false), FILTER_VALIDATE_BOOLEAN),
+        // Mode tes pembayaran: order lunas ditandai terbayar, tetapi generate
+        // video TIDAK dijalankan. Hanya berlaku saat sandbox; di production
+        // flag ini diabaikan supaya order pelanggan asli tetap diproses.
+        // Panduan: docs/video-ai/TES-MIDTRANS.md
+        'payment_test_mode' => filter_var(env('VIDEO_AI_PAYMENT_TEST', false), FILTER_VALIDATE_BOOLEAN),
     ],
 
     // Paket tetap. Harga 30 detik antre Rp55.000 = modal batch ±Rp27.680
