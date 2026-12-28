@@ -27,6 +27,8 @@ class OrderController extends Controller
             'aspectRatios' => config('video-ai.aspect_ratios'),
             'defaultAspectRatio' => config('video-ai.default_aspect_ratio', '9:16'),
             'resolutions' => config('video-ai.resolutions'),
+            'paymentMethods' => config('video-ai.payment_methods'),
+            'defaultPaymentMethod' => config('video-ai.default_payment_method', 'qris'),
             // Pelanggan yang login: tombol header jadi Akun Saya dan
             // form order terisi nama + nomor WA akunnya.
             'customer' => VideoAiCustomer::current(),
@@ -51,6 +53,8 @@ class OrderController extends Controller
             // Ukuran/rasio video: 16:9 YouTube, 9:16 TikTok/Reels,
             // 1:1 Feed, 4:3 Klasik.
             'aspect_ratio' => ['nullable', 'in:16:9,9:16,1:1,4:3'],
+            // Metode pembayaran: QRIS, Virtual Account bank, e-wallet.
+            'payment_method' => ['nullable', Rule::in(array_keys(config('video-ai.payment_methods', [])))],
             // Nama karakter per slot foto (maks 9), untuk pemetaan gambar.
             'character_names' => ['nullable', 'array', 'max:9'],
             'character_names.*' => ['nullable', 'string', 'max:40'],
@@ -210,19 +214,22 @@ class OrderController extends Controller
             'price_idr' => $price,
             'duration_sec' => $duration,
             'mode' => $mode,
+            'payment_method' => $data['payment_method'] ?? config('video-ai.default_payment_method', 'qris'),
             'status' => 'menunggu_bayar',
             'series_code' => $previous?->series_code ?? ($previous ? $previous->code : $code),
             'episode' => $previous ? $previous->episode + 1 : 1,
             'previous_code' => $previous?->code,
         ]);
 
-        // Terbitkan QRIS Midtrans. Bayar dulu, baru generate jalan (webhook).
+        // Terbitkan tagihan Midtrans sesuai metode pilihan pelanggan
+        // (QRIS / Virtual Account / e-wallet). Bayar dulu, baru generate
+        // jalan otomatis lewat webhook yang sama untuk semua metode.
         if ($midtrans->configured()) {
             try {
-                $order->update([
-                    'midtrans_order_id' => $order->code,
-                    'qris_url' => $midtrans->chargeQris($order),
-                ]);
+                $order->update(array_merge(
+                    ['midtrans_order_id' => $order->code],
+                    $midtrans->charge($order, $order->payment_method)
+                ));
             } catch (\Throwable $e) {
                 report($e);
             }

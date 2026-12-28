@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ config('video-ai.brand') }} — Jasa Generate Video AI</title>
-<meta name="description" content="Upload foto, pilih cerita drama, bayar QRIS, video AI 1080p dibuatkan otomatis. Hasil download langsung dari web.">
+<meta name="description" content="Upload foto, pilih cerita drama, bayar QRIS, Virtual Account, atau e-wallet, video AI 1080p dibuatkan otomatis. Hasil download langsung dari web.">
 <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,6 +125,8 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .settings-box label:first-of-type{margin-top:14px}
 .choice-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
 .choice-grid.res-grid{grid-template-columns:repeat(3,1fr)}
+.choice-grid.pay-grid{grid-template-columns:repeat(4,1fr)}
+.pay-group{font-weight:800;color:var(--brand);margin:16px 0 2px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .choice{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:14px;
   padding:14px 8px 11px;background:#fff;cursor:pointer;font-weight:700;font-size:14px;margin:0;text-align:center;transition:border-color .15s,background .15s}
 .choice small{color:var(--muted);font-weight:600;font-size:12px;line-height:1.25}
@@ -136,7 +138,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:36px}
 .ratio-9-16{width:26px;height:46px}
 .ratio-1-1{width:36px;height:36px}
 .ratio-4-3{width:44px;height:33px}
-@media (max-width:560px){.choice-grid{grid-template-columns:repeat(2,1fr)}.choice-grid.res-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.choice-grid{grid-template-columns:repeat(2,1fr)}.choice-grid.res-grid{grid-template-columns:repeat(3,1fr)}.choice-grid.pay-grid{grid-template-columns:repeat(2,1fr)}}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{border:1.5px dashed #cbd5e1;border-radius:14px;padding:11px;font-size:13px;font-weight:600;background:#f8fafc}
 .slot input{width:100%;margin-top:7px;font-size:12px}
@@ -221,13 +223,13 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
   <div class="wrap hero-in">
     <span class="pill">Jasa Generate Video AI · Kualitas 1080p</span>
     <h1>Video AI 1080p cuma <span class="grad">Rp1.833 per detik!</span><span class="sub">Kamu bisa buat video dramamu sendiri</span></h1>
-    <p>Upload foto, pilih cerita, bayar QRIS — video dibuatkan otomatis. Sabar antre, hasil maksimal, cuma Rp55 ribu untuk 30 detik penuh suara. Hasil download langsung dari web ini.</p>
+    <p>Upload foto, pilih cerita, bayar QRIS, Virtual Account, atau e-wallet — video dibuatkan otomatis. Sabar antre, hasil maksimal, cuma Rp55 ribu untuk 30 detik penuh suara. Hasil download langsung dari web ini.</p>
     <div class="hero-cta">
       <a class="btn" href="#order">Buat Video Sekarang</a>
       <a class="btn btn-ghost" href="#paket">Lihat Paket &amp; Harga</a>
     </div>
     <div class="trust">
-      <span>Bayar QRIS semua e-wallet &amp; m-banking</span>
+      <span>Bayar QRIS, Virtual Account bank, GoPay, ShopeePay</span>
       <span>Tanpa langganan, bayar per video</span>
     </div>
     <div class="hero-posters" aria-label="Contoh poster cerita drama">
@@ -295,7 +297,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         </div>
       @endforeach
     </div>
-    <p class="pay-note">Pembayaran QRIS via Midtrans — bisa dari semua e-wallet &amp; m-banking. Begitu pembayaran masuk, generate langsung jalan otomatis.</p>
+    <p class="pay-note">Pembayaran via Midtrans — QRIS, Virtual Account BCA/BNI/BRI/Mandiri/Permata, GoPay, dan ShopeePay. Begitu pembayaran masuk, generate langsung jalan otomatis.</p>
   </div>
 </section>
 
@@ -340,7 +342,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Pilih cerita &amp; paket</h3><p>Klik template drama atau tulis ceritamu sendiri, lalu pilih durasi dan paket.</p></div>
       <div class="step"><div class="num">2</div><h3>Upload foto referensi</h3><p>Maks 9 foto berlabel: pemeran, pasangan, lokasi, kostum, sampai suasana.</p></div>
-      <div class="step"><div class="num">3</div><h3>Bayar QRIS</h3><p>Scan QRIS dari e-wallet atau m-banking apa saja. Generate langsung jalan setelah bayar.</p></div>
+      <div class="step"><div class="num">3</div><h3>Bayar</h3><p>Pilih QRIS, Virtual Account bank, GoPay, atau ShopeePay. Generate langsung jalan setelah bayar.</p></div>
       <div class="step"><div class="num">4</div><h3>Download dari web</h3><p>Simpan kode ordermu. Hasil video di-download dari web, bisa diulang kapan saja.</p></div>
     </div>
   </div>
@@ -373,7 +375,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
     <div class="sec-head">
       <div class="eyebrow">Order</div>
       <h2>Buat video kamu sekarang</h2>
-      <p>Isi form di bawah, bayar QRIS, video langsung dibuatkan.</p>
+      <p>Isi form di bawah, pilih cara bayar, video langsung dibuatkan.</p>
     </div>
 
     @if($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
@@ -458,6 +460,23 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
 
         <label>Sambung Episode: kode order episode sebelumnya (opsional)</label>
         <input type="text" name="previous_code" maxlength="20" placeholder="VID-XXXXXX — foto episode lalu dipakai lagi, wajah tetap sama">
+
+        <div class="settings-box" id="paymentBox">
+          <label>Cara bayar</label>
+          @foreach(collect($paymentMethods)->groupBy('group') as $group => $methods)
+            <div class="pay-group">{{ $group }}</div>
+            <div class="choice-grid pay-grid">
+              @foreach($methods as $key => $method)
+                <label class="choice">
+                  <input type="radio" name="payment_method" value="{{ $key }}" data-label="{{ $method['label'] }}" @checked($key === $defaultPaymentMethod || old('payment_method') === $key)>
+                  <span>{{ $method['label'] }}</span>
+                  <small>{{ $method['note'] }}</small>
+                </label>
+              @endforeach
+            </div>
+          @endforeach
+          <p class="note">QRIS &amp; e-wallet batas bayar 30 menit. Virtual Account batas bayar 24 jam, cocok kalau mau transfer santai. Semua metode statusnya otomatis, tidak perlu konfirmasi manual.</p>
+        </div>
       </form>
 
       <aside class="summary">
@@ -471,8 +490,9 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <div class="sum-row"><span>Jalur</span><strong id="sumMode">Antre</strong></div>
         <div class="sum-row"><span>Foto referensi</span><strong id="sumPhotos">0/9</strong></div>
         <div class="sum-row"><span>Audio referensi</span><strong id="sumAudio">Tidak ada</strong></div>
+        <div class="sum-row"><span>Cara bayar</span><strong id="sumPayment">QRIS</strong></div>
         <div class="sum-total"><span>Total bayar</span><span class="price" id="sumPrice">Rp55.000</span></div>
-        <button class="btn" type="submit" form="orderForm">Bayar QRIS &amp; Buat Video</button>
+        <button class="btn" type="submit" form="orderForm" id="payBtn">Bayar QRIS &amp; Buat Video</button>
         <p class="note">Setelah bayar, simpan kode ordermu untuk lacak &amp; download hasil dari web ini.</p>
       </aside>
     </div>
@@ -501,7 +521,7 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
       <details><summary>Ukuran videonya bisa dipilih?</summary>
         <p>Bisa. Pilih rasio 16:9 untuk YouTube, 9:16 untuk TikTok/Reels, 1:1 untuk feed, atau 4:3 klasik. Resolusi MAGI-2 selalu 1080p; HappyWan bisa 480p, 720p, atau 1080p.</p></details>
       <details><summary>Bayarnya pakai apa?</summary>
-        <p>QRIS via Midtrans, bisa dari semua e-wallet dan m-banking. Begitu pembayaran terkonfirmasi, generate langsung jalan otomatis.</p></details>
+        <p>Via Midtrans: QRIS (semua e-wallet &amp; m-banking), Virtual Account BCA, BNI, BRI, Mandiri, Permata, plus GoPay dan ShopeePay. Begitu pembayaran terkonfirmasi, generate langsung jalan otomatis.</p></details>
     </div>
   </div>
 </section>
@@ -632,6 +652,14 @@ document.querySelectorAll('input[name=resolution]').forEach(r => r.addEventListe
   refreshSlider();
 }));
 document.querySelectorAll('input[name=aspect_ratio]').forEach(r => r.addEventListener('change', refreshAspectSummary));
+function refreshPaymentSummary() {
+  const checked = document.querySelector('input[name=payment_method]:checked');
+  const label = checked ? checked.dataset.label : 'QRIS';
+  $('sumPayment').textContent = label;
+  $('payBtn').textContent = 'Bayar ' + label + ' & Buat Video';
+}
+document.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', refreshPaymentSummary));
+refreshPaymentSummary();
 
 function refreshPreview() {
   const extra = document.querySelector('textarea[name=prompt]').value.trim();

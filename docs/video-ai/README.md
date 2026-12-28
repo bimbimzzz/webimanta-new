@@ -17,7 +17,7 @@ Halaman pelanggan di `/video-ai`, login admin di `/video-ai/admin/login`
    storage, dicatat di database order, dan dikirim ke MAGI-2 sebagai
    referensi audio (batch: base64 di `parts[].audio.url`).
 2. Moderasi prompt sebelum pembayaran.
-3. QRIS Midtrans diterbitkan; pelanggan bayar dari e-wallet/m-banking apa saja.
+3. Tagihan Midtrans diterbitkan sesuai pilihan pelanggan: QRIS, Virtual Account BCA/BNI/BRI/Mandiri/Permata (batas 24 jam, nomor VA + tombol salin), GoPay, atau ShopeePay. Semua metode status lunasnya otomatis lewat webhook yang sama; metode + nomor VA tercatat di database dan admin.
 4. Webhook Midtrans (signature diverifikasi) menandai terbayar, lalu
    `GenerateVideoAiJob` langsung jalan otomatis ke MAGI-2 Sand.ai:
    real-time $0,08/detik atau batch $0,05/detik (antre beberapa jam s.d. 1x24 jam).
@@ -167,7 +167,7 @@ WA API terhubung/belum.
   `/video-ai/login`. Daftar di `/video-ai/daftar` pakai nama, nomor
   WhatsApp, dan kata sandi (minimal 6 karakter, disimpan ter-hash).
 - Setelah login, pelanggan masuk `/video-ai/akun`: daftar order
-  miliknya sendiri, status, tombol Bayar QRIS / Lacak / Download
+  miliknya sendiri, status, tombol Bayar Sekarang / Lacak / Download
   Video, dan tombol Buat Video Baru. Tombol header berubah jadi
   **Akun Saya** dan form order terisi nama + nomor WA akunnya.
 - Order yang dibuat saat login terhubung ke akun (`customer_id`).

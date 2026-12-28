@@ -65,6 +65,23 @@ return [
         'payment_test_mode' => filter_var(env('VIDEO_AI_PAYMENT_TEST', false), FILTER_VALIDATE_BOOLEAN),
     ],
 
+    // Pilihan metode pembayaran Midtrans Core API (selain QRIS ada
+    // Virtual Account bank + e-wallet). expiry_minutes: QRIS/e-wallet
+    // 30 menit, VA 24 jam supaya pelanggan sempat transfer.
+    // Catatan: channel harus aktif di akun Midtrans BosssBimo;
+    // sandbox aktif secara bawaan, production Core API perlu aktivasi.
+    'payment_methods' => [
+        'qris' => ['label' => 'QRIS', 'group' => 'QRIS', 'note' => 'Semua e-wallet & m-banking', 'expiry_minutes' => 30],
+        'va_bca' => ['label' => 'VA BCA', 'group' => 'Virtual Account', 'bank' => 'bca', 'note' => 'Transfer Virtual Account BCA', 'expiry_minutes' => 1440],
+        'va_bni' => ['label' => 'VA BNI', 'group' => 'Virtual Account', 'bank' => 'bni', 'note' => 'Transfer Virtual Account BNI', 'expiry_minutes' => 1440],
+        'va_bri' => ['label' => 'VA BRI', 'group' => 'Virtual Account', 'bank' => 'bri', 'note' => 'Transfer Virtual Account BRI', 'expiry_minutes' => 1440],
+        'va_mandiri' => ['label' => 'VA Mandiri', 'group' => 'Virtual Account', 'bank' => 'mandiri', 'note' => 'Mandiri Bill Payment', 'expiry_minutes' => 1440],
+        'va_permata' => ['label' => 'VA Permata', 'group' => 'Virtual Account', 'bank' => 'permata', 'note' => 'Transfer Virtual Account Permata', 'expiry_minutes' => 1440],
+        'gopay' => ['label' => 'GoPay', 'group' => 'E-Wallet', 'note' => 'Scan QR / buka aplikasi GoPay', 'expiry_minutes' => 30],
+        'shopeepay' => ['label' => 'ShopeePay', 'group' => 'E-Wallet', 'note' => 'Buka aplikasi ShopeePay', 'expiry_minutes' => 30],
+    ],
+    'default_payment_method' => 'qris',
+
     // Notifikasi WhatsApp pelanggan (sudah bayar & video selesai).
     // Otomatis HANYA bila layanan WhatsApp API terhubung/berbayar
     // (mis. Fonnte/Wablas) diisi di .env. Bila kosong, notifikasi dicatat

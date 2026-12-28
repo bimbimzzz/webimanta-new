@@ -141,3 +141,37 @@ MAGI-2/HappyWan belum diisi, dan itu juga normal untuk tahap ini.
    `https://domainkamu/video-ai/webhook/midtrans`.
 3. Isi API MAGI-2/HappyWan dan jalankan queue worker
    (`php artisan queue:work`) supaya order lunas langsung di-generate.
+
+## Tes Virtual Account & E-Wallet (Sandbox)
+
+Selain QRIS, pelanggan bisa memilih **Virtual Account BCA, BNI, BRI,
+Mandiri, Permata**, plus **GoPay** dan **ShopeePay** di form order.
+Semua memakai webhook yang sama, jadi Langkah 1–5 di atas tidak berubah.
+
+Cara tes VA:
+
+1. Order seperti biasa, di bagian **Cara bayar** pilih mis. **VA BCA**.
+2. Halaman bayar menampilkan **nomor Virtual Account besar** + tombol
+   Salin. Batas bayar VA 24 jam (hitung mundur tampil jam:menit:detik).
+3. Bayar lewat simulator VA resmi Midtrans sesuai banknya, masukkan
+   nomor VA + nominal persis total order:
+   - BCA: `https://simulator.sandbox.midtrans.com/bca/va/index`
+   - BNI: `https://simulator.sandbox.midtrans.com/bni/va/index`
+   - BRI: `https://simulator.sandbox.midtrans.com/openapi/va/index?bank=bri`
+   - Permata: `https://simulator.sandbox.midtrans.com/openapi/va/index?bank=permata`
+   - Mandiri: `https://simulator.sandbox.midtrans.com/openapi/va/index?bank=mandiri`
+     (Mandiri memakai **kode perusahaan/biller code + kode bayar/bill key**,
+     dua-duanya tampil di halaman bayar)
+4. Balik ke halaman order/admin: status berubah **LUNAS** otomatis.
+   Di admin kolom Pembayaran menampilkan metode + nomor VA-nya.
+
+Cara tes e-wallet: pilih **GoPay** atau **ShopeePay**. GoPay menampilkan
+QR + tombol Buka Aplikasi; ShopeePay menampilkan tombol Buka Aplikasi.
+Di sandbox tombol/QR itu membuka simulator Midtrans, selesaikan
+pembayaran di sana (PIN simulator umumnya `123456`), lalu status
+berubah LUNAS lewat webhook yang sama.
+
+Catatan production: channel VA/e-wallet harus aktif di akun Midtrans
+dan Core API production perlu aktivasi ke Midtrans. Sandbox aktif
+secara bawaan. Kalau channel belum aktif, tagihan ditolak Midtrans dan
+halaman bayar menampilkan pesan hubungi admin (order tetap tercatat).

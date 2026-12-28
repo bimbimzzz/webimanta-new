@@ -7,7 +7,10 @@ use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
- * QRIS Midtrans (akun BosssBimo yang sudah aktif).
+ * Pembayaran Midtrans Core API (akun BosssBimo yang sudah aktif):
+ * QRIS, Virtual Account bank (BCA/BNI/BRI/Mandiri/Permata), dan
+ * e-wallet (GoPay/ShopeePay). Nama class dipertahankan dari versi
+ * QRIS saja supaya pemanggil lama tidak berubah.
  * Server key hanya dari environment variable, tidak pernah di kode.
  */
 class MidtransQrisService
@@ -24,47 +27,132 @@ class MidtransQrisService
             : 'https://api.sandbox.midtrans.com';
     }
 
-    /** Buat tagihan QRIS, kembalikan URL gambar QR untuk ditampilkan ke pelanggan. */
-    public function chargeQris(VideoAiOrder $order): string
+    /**
+     * Buat tagihan sesuai metode pilihan pelanggan.
+     * Mengembalikan kolom order yang perlu disimpan:
+     * qris_url / va_number / bill_key+biller_code / payment_action_url
+     * (deeplink e-wallet) + payment_expires_at.
+     */
+    public function charge(VideoAiOrder $order, string $method): array
     {
         if (! $this->configured()) {
             throw new RuntimeException('MIDTRANS_SERVER_KEY belum diisi di .env server.');
         }
 
-        $response = Http::withBasicAuth(config('video-ai.midtrans.server_key'), '')
-            ->acceptJson()
-            ->post($this->baseUrl().'/v2/charge', [
-                'payment_type' => 'qris',
-                'transaction_details' => [
-                    'order_id' => $order->code,
-                    'gross_amount' => $order->price_idr,
-                ],
-                'customer_details' => ['first_name' => $order->customer_name],
-                // Batas bayar 30 menit; hitung mundur di halaman lacak
-                // dihitung dari created_at order + 30 menit.
-                'custom_expiry' => [
-                    'expiry_duration' => 30,
-                    'unit' => 'minute',
-                ],
-                'item_details' => [[
-                    'id' => $order->package_id ?? 'geser',
-                    'price' => $order->price_idr,
-                    'quantity' => 1,
-                    'name' => "Video AI {$order->duration_sec} detik",
-                ]],
-            ]);
+        $methods = config('video-ai.payment_methods', []);
+        $meta = $methods[$method] ?? $methods['qris'];
+        $expiryMinutes = (int) ($meta['expiry_minutes'] ?? 30);
+        $trackUrl = route('video-ai.track', $order->code);
 
-        if (! $response->successful()) {
-            throw new RuntimeException('Midtrans menolak tagihan: '.$response->body());
+        $payload = [
+            'transaction_details' => [
+                'order_id' => $order->code,
+                'gross_amount' => $order->price_idr,
+            ],
+            'customer_details' => array_filter([
+                'first_name' => $order->customer_name,
+                'phone' => $order->whatsapp,
+            ]),
+            // Batas bayar: QRIS/e-wallet 30 menit, VA 24 jam.
+            // Hitung mundur di halaman bayar memakai payment_expires_at.
+            'custom_expiry' => [
+                'expiry_duration' => $expiryMinutes,
+                'unit' => 'minute',
+            ],
+            'item_details' => [[
+                'id' => $order->package_id ?? 'geser',
+                'price' => $order->price_idr,
+                'quantity' => 1,
+                'name' => "Video AI {$order->duration_sec} detik",
+            ]],
+        ];
+
+        switch ($method) {
+            case 'va_bca':
+            case 'va_bni':
+            case 'va_bri':
+            case 'va_permata':
+                $payload['payment_type'] = 'bank_transfer';
+                $payload['bank_transfer'] = ['bank' => $meta['bank']];
+                break;
+            case 'va_mandiri':
+                // Mandiri memakai Bill Payment (echannel), bukan VA biasa:
+                // pelanggan membayar dengan biller code + bill key.
+                $payload['payment_type'] = 'echannel';
+                $payload['echannel'] = [
+                    'bill_info1' => 'Video AI Webimanta',
+                    'bill_info2' => $order->code,
+                ];
+                break;
+            case 'gopay':
+                $payload['payment_type'] = 'gopay';
+                $payload['gopay'] = [
+                    'enable_callback' => true,
+                    'callback_url' => $trackUrl,
+                ];
+                break;
+            case 'shopeepay':
+                $payload['payment_type'] = 'shopeepay';
+                $payload['shopeepay'] = ['callback_url' => $trackUrl];
+                break;
+            default: // qris
+                $payload['payment_type'] = 'qris';
+                break;
         }
 
-        foreach ($response->json('actions', []) as $action) {
-            if (($action['name'] ?? '') === 'generate-qr-code') {
-                return $action['url'];
+        $response = Http::withBasicAuth(config('video-ai.midtrans.server_key'), '')
+            ->acceptJson()
+            ->post($this->baseUrl().'/v2/charge', $payload);
+
+        $body = $response->json() ?? [];
+        $statusCode = (string) ($body['status_code'] ?? '');
+        if (! $response->successful() || ! in_array($statusCode, ['200', '201'], true)) {
+            throw new RuntimeException('Midtrans menolak tagihan '.$meta['label'].': '
+                .($body['status_message'] ?? $response->body()));
+        }
+
+        $fields = [
+            'payment_method' => $method,
+            'payment_bank' => $meta['bank'] ?? null,
+            'payment_expires_at' => now()->addMinutes($expiryMinutes),
+            'qris_url' => null,
+            'va_number' => null,
+            'bill_key' => null,
+            'biller_code' => null,
+            'payment_action_url' => null,
+        ];
+
+        // Nomor VA: va_numbers[0] untuk BCA/BNI/BRI, permata_va_number
+        // untuk Permata, bill_key + biller_code untuk Mandiri.
+        $fields['va_number'] = $body['va_numbers'][0]['va_number']
+            ?? $body['permata_va_number']
+            ?? null;
+        $fields['bill_key'] = $body['bill_key'] ?? null;
+        $fields['biller_code'] = $body['biller_code'] ?? null;
+
+        foreach ($body['actions'] ?? [] as $action) {
+            $name = $action['name'] ?? '';
+            if ($name === 'generate-qr-code') {
+                $fields['qris_url'] = $action['url'] ?? null;
+            }
+            if (in_array($name, ['deeplink-redirect', 'redirect'], true)) {
+                $fields['payment_action_url'] = $action['url'] ?? null;
             }
         }
 
-        throw new RuntimeException('Midtrans tidak mengembalikan QR code.');
+        $terbit = $fields['qris_url'] || $fields['va_number']
+            || $fields['bill_key'] || $fields['payment_action_url'];
+        if (! $terbit) {
+            throw new RuntimeException('Midtrans tidak mengembalikan instruksi bayar '.$meta['label'].'.');
+        }
+
+        return $fields;
+    }
+
+    /** Kompatibilitas lama: buat tagihan QRIS, kembalikan URL gambar QR. */
+    public function chargeQris(VideoAiOrder $order): string
+    {
+        return $this->charge($order, 'qris')['qris_url'];
     }
 
     /** Verifikasi signature webhook Midtrans sebelum percaya notifikasi apa pun. */

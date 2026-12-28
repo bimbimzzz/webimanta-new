@@ -37,7 +37,9 @@ class MidtransWebhookController extends Controller
             if (! $paymentTest) {
                 GenerateVideoAiJob::dispatch($order->id);
             }
-        } elseif (in_array($status, ['expire', 'cancel', 'deny'])) {
+        } elseif (in_array($status, ['expire', 'cancel', 'deny']) && ! $order->paid_at) {
+            // Semua metode (QRIS/VA/e-wallet) memakai webhook ini;
+            // order yang sudah lunas tidak boleh ditimpa status gagal.
             $order->update(['status' => 'gagal']);
         }
 

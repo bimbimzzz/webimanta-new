@@ -20,6 +20,7 @@ class VideoAiOrder extends Model
         'finished_at' => 'datetime',
         'wa_paid_notified_at' => 'datetime',
         'wa_finished_notified_at' => 'datetime',
+        'payment_expires_at' => 'datetime',
     ];
 
     /** Akun pelanggan pemilik order (kosong untuk order tamu). */
@@ -60,6 +61,19 @@ class VideoAiOrder extends Model
         $total = ($modal * (1 + $pricing['retry_reserve']) + $profit) / (1 - $pricing['qris_fee']);
 
         return (int) (ceil($total / 1000) * 1000);
+    }
+
+    /** Label metode pembayaran, mis. "VA BCA" / "QRIS" / "GoPay". */
+    public function paymentMethodLabel(): string
+    {
+        $method = $this->payment_method ?? config('video-ai.default_payment_method', 'qris');
+
+        return config('video-ai.payment_methods')[$method]['label'] ?? strtoupper((string) $method);
+    }
+
+    public function isVirtualAccount(): bool
+    {
+        return str_starts_with((string) ($this->payment_method ?? ''), 'va_');
     }
 
     public function modelLabel(): string

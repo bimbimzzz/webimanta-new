@@ -78,6 +78,13 @@ footer a:hover{color:#00a8cc}
 .center{text-align:center}
 .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 
+/* Virtual Account / e-wallet */
+.va-box{text-align:center;margin:24px auto 8px;max-width:520px;background:linear-gradient(180deg,#eff6ff,#fff);border:1.5px solid #bfdbfe;border-radius:22px;padding:26px 22px;box-shadow:0 14px 36px rgba(0,74,173,.12)}
+.va-bank{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.15rem;color:#004aad;letter-spacing:.02em}
+.va-label{color:#64748b;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-top:14px}
+.va-number{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:clamp(26px,5.4vw,38px);letter-spacing:.06em;color:#0f172a;word-break:break-all;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.va-box .copy-btn{font-size:1rem;padding:12px 26px}
+
 /* Kode order */
 .code-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eff6ff;border:1.5px dashed #93c5fd;border-radius:16px;padding:14px 18px;margin-top:18px}
 .code-box small{display:block;color:#64748b;font-weight:700}
@@ -163,8 +170,14 @@ footer a:hover{color:#00a8cc}
         'gagal' => ['Ada kendala', 'pill-fail'],
     ];
     [$statusLabel, $statusClass] = $statusMap[$status] ?? [str_replace('_', ' ', $status), 'pill-work'];
-    // QRIS diterbitkan dengan batas 30 menit (custom_expiry di MidtransQrisService).
-    $expiresAt = $order->created_at?->copy()->addMinutes(30);
+    // Batas bayar dari Midtrans: QRIS/e-wallet 30 menit, VA 24 jam.
+    // Order lama sebelum kolom ini ada: anggap QRIS 30 menit.
+    $expiresAt = $order->payment_expires_at ?? $order->created_at?->copy()->addMinutes(30);
+    $payMethod = $order->payment_method ?? 'qris';
+    $payLabel = $order->paymentMethodLabel();
+    $isVa = $order->isVirtualAccount();
+    $isEwallet = in_array($payMethod, ['gopay', 'shopeepay'], true);
+    $bankName = strtoupper((string) ($order->payment_bank ?? ''));
     $stepNow = ['menunggu_bayar' => 1, 'antre' => 2, 'proses' => 2, 'selesai' => 3, 'gagal' => 2][$status] ?? 1;
 @endphp
 
@@ -180,7 +193,7 @@ footer a:hover{color:#00a8cc}
         <div class="progress" aria-label="Progres order">
           <div class="p-step {{ $stepNow > 1 ? 'done' : 'now' }}">
             <div class="ball">@if($stepNow > 1)<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>@else 1 @endif</div>
-            Bayar QRIS
+            Bayar
           </div>
           <div class="p-step {{ $stepNow > 2 ? 'done' : ($stepNow === 2 ? 'now' : '') }}">
             <div class="ball">@if($stepNow > 2)<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>@else 2 @endif</div>
@@ -195,8 +208,15 @@ footer a:hover{color:#00a8cc}
         @if($status === 'menunggu_bayar')
           <div class="qris-head">
             <div class="qris-badge">
-              <span class="qris-word"><b>Q</b>RIS</span>
-              <span class="qris-scan">Scan untuk bayar</span>
+              @if($payMethod === 'qris')
+                <span class="qris-word"><b>Q</b>RIS</span>
+                <span class="qris-scan">Scan untuk bayar</span>
+              @elseif($isVa)
+                <span class="qris-word">Virtual Account {{ $bankName }}</span>
+              @else
+                <span class="qris-word">{{ $payLabel }}</span>
+                <span class="qris-scan">{{ $order->qris_url ? 'Scan QR atau buka aplikasi' : 'Buka aplikasi untuk bayar' }}</span>
+              @endif
             </div>
             @if($expiresAt)
               <div class="countdown" id="countdown" data-expires="{{ $expiresAt->timestamp }}">
@@ -206,17 +226,53 @@ footer a:hover{color:#00a8cc}
             @endif
           </div>
 
-          @if($order->qris_url)
-            <div class="qr-frame"><span class="qr-corner"></span>
-              <img src="{{ $order->qris_url }}" alt="Kode QRIS untuk order {{ $order->code }}">
+          @if($isVa && ($order->va_number || $order->bill_key))
+            <div class="va-box">
+              <div class="va-bank">{{ $payLabel }} — Webimanta Solusi Digital</div>
+              @if($order->va_number)
+                <div class="va-label">Nomor Virtual Account</div>
+                <div class="va-number" id="va-number">{{ $order->va_number }}</div>
+                <button type="button" class="copy-btn" data-copy="{{ $order->va_number }}">Salin Nomor VA</button>
+              @else
+                {{-- Mandiri Bill Payment: dua kode --}}
+                <div class="va-label">Kode Perusahaan (Biller Code)</div>
+                <div class="va-number">{{ $order->biller_code }}</div>
+                <button type="button" class="copy-btn" data-copy="{{ $order->biller_code }}">Salin Kode Perusahaan</button>
+                <div class="va-label">Kode Bayar (Bill Key)</div>
+                <div class="va-number">{{ $order->bill_key }}</div>
+                <button type="button" class="copy-btn" data-copy="{{ $order->bill_key }}">Salin Kode Bayar</button>
+              @endif
             </div>
+            <div class="total">
+              <small>Total Bayar (harus persis)</small>
+              <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>
+            </div>
+            <p class="pay-note">Transfer tepat sebesar total di atas sebelum batas waktu habis. Begitu pembayaran masuk, video langsung dibuat otomatis — tidak perlu konfirmasi manual.</p>
+          @elseif($order->qris_url || $order->payment_action_url)
+            @if($order->qris_url)
+              <div class="qr-frame"><span class="qr-corner"></span>
+                <img src="{{ $order->qris_url }}" alt="Kode QR {{ $payLabel }} untuk order {{ $order->code }}">
+              </div>
+            @endif
             <div class="total">
               <small>Total Bayar</small>
               <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>
             </div>
-            <p class="pay-note">Bayar pakai e-wallet atau m-banking apa saja yang mendukung QRIS. Begitu pembayaran masuk, video langsung dibuat otomatis — tidak perlu konfirmasi manual.</p>
+            @if($order->payment_action_url)
+              <div class="actions">
+                <a class="btn" href="{{ $order->payment_action_url }}">Buka Aplikasi {{ $payLabel }}</a>
+              </div>
+            @endif
+            <p class="pay-note">
+              @if($payMethod === 'qris')
+                Bayar pakai e-wallet atau m-banking apa saja yang mendukung QRIS.
+              @else
+                Selesaikan pembayaran di aplikasi {{ $payLabel }}.
+              @endif
+              Begitu pembayaran masuk, video langsung dibuat otomatis — tidak perlu konfirmasi manual.
+            </p>
           @else
-            <p class="hero-text" style="margin-top:22px">QRIS belum terbit untuk order ini. Hubungi admin dengan kode order di bawah, nanti dibantu.</p>
+            <p class="hero-text" style="margin-top:22px">Instruksi bayar {{ $payLabel }} belum terbit untuk order ini. Hubungi admin dengan kode order di bawah, nanti dibantu.</p>
           @endif
 
           <div class="actions">
@@ -282,8 +338,16 @@ footer a:hover{color:#00a8cc}
         <section class="card steps-card">
           <h2>Cara Bayar</h2>
           <ol class="steps">
-            <li><span class="step-num">1</span><div><b>Buka aplikasi pembayaran</b><span>E-wallet atau m-banking apa saja yang punya fitur QRIS.</span></div></li>
-            <li><span class="step-num">2</span><div><b>Scan kode QR di atas</b><span>Pastikan nominalnya <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>, lalu selesaikan pembayaran.</span></div></li>
+            @if($isVa)
+              <li><span class="step-num">1</span><div><b>Buka m-banking / ATM / internet banking {{ $bankName }}</b><span>Pilih menu Transfer lalu Virtual Account{{ $payMethod === 'va_mandiri' ? ' / Bayar / Multipayment' : '' }}. Bisa juga dari bank lain lewat transfer antarbank ke nomor VA di atas.</span></div></li>
+              <li><span class="step-num">2</span><div><b>Masukkan nomor VA di atas</b><span>{{ $payMethod === 'va_mandiri' ? 'Masukkan kode perusahaan lalu kode bayar (bill key).' : 'Tempel nomor Virtual Account yang sudah kamu salin.' }} Pastikan nama penerima Webimanta dan nominalnya <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>, lalu konfirmasi dengan PIN.</span></div></li>
+            @elseif($isEwallet)
+              <li><span class="step-num">1</span><div><b>Buka aplikasi {{ $payLabel }}</b><span>Tekan tombol Buka Aplikasi di atas{{ $order->qris_url ? ', atau scan kode QR memakai aplikasi '.$payLabel : '' }}.</span></div></li>
+              <li><span class="step-num">2</span><div><b>Selesaikan pembayaran</b><span>Pastikan nominalnya <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>, lalu konfirmasi dengan PIN {{ $payLabel }}.</span></div></li>
+            @else
+              <li><span class="step-num">1</span><div><b>Buka aplikasi pembayaran</b><span>E-wallet atau m-banking apa saja yang punya fitur QRIS.</span></div></li>
+              <li><span class="step-num">2</span><div><b>Scan kode QR di atas</b><span>Pastikan nominalnya <strong>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</strong>, lalu selesaikan pembayaran.</span></div></li>
+            @endif
             <li><span class="step-num">3</span><div><b>Video langsung dibuat</b><span>Status di halaman ini berubah otomatis. Hasilnya download dari halaman ini juga.</span></div></li>
           </ol>
         </section>
@@ -302,6 +366,7 @@ footer a:hover{color:#00a8cc}
           <div class="row"><dt>Mode</dt><dd>{{ $modeLabel }}</dd></div>
           <div class="row"><dt>Episode</dt><dd>Episode {{ $order->episode }}</dd></div>
           <div class="row"><dt>Nama</dt><dd>{{ $order->customer_name }}</dd></div>
+          <div class="row"><dt>Cara Bayar</dt><dd>{{ $payLabel }}</dd></div>
           <div class="row total-row"><dt>Total</dt><dd>Rp{{ number_format($order->price_idr, 0, ',', '.') }}</dd></div>
         </dl>
       </section>
@@ -356,6 +421,28 @@ footer a:hover{color:#00a8cc}
     });
   }
 
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-copy');
+      var original = btn.textContent;
+      function done() {
+        btn.textContent = 'Tersalin';
+        setTimeout(function () { btn.textContent = original; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
   var countdown = document.getElementById('countdown');
   if (countdown) {
     var expires = parseInt(countdown.getAttribute('data-expires'), 10) * 1000;
@@ -365,11 +452,12 @@ footer a:hover{color:#00a8cc}
       if (left <= 0) {
         text.textContent = '00:00';
         countdown.classList.add('expired');
-        countdown.querySelector('small').textContent = 'QR mungkin kedaluwarsa, cek status atau buat order baru';
+        countdown.querySelector('small').textContent = 'Batas bayar habis, cek status atau buat order baru';
         return;
       }
-      var m = Math.floor(left / 60), s = left % 60;
-      text.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      text.textContent = (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(s);
       setTimeout(tick, 1000);
     }
     tick();

@@ -108,7 +108,7 @@
           <div class="flex flex-wrap gap-2 shrink-0">
             @if($order->status === 'menunggu_bayar')
               <a href="{{ route('video-ai.track', $order->code) }}"
-                 class="rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold px-4 py-2.5 transition">Bayar QRIS</a>
+                 class="rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-extrabold px-4 py-2.5 transition">Bayar Sekarang</a>
             @endif
             @if($order->status === 'selesai')
               <a href="{{ route('video-ai.download', $order->code) }}"

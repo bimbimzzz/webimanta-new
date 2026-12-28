@@ -82,7 +82,7 @@
          'ok_teks' => 'API key terisi', 'belum' => 'Belum diisi di .env'],
         ['nama' => 'HappyWan (fal.ai)', 'ok' => $falConfigured,
          'ok_teks' => 'API key terisi', 'belum' => 'Belum diisi di .env'],
-        ['nama' => 'Midtrans QRIS', 'ok' => $midtransConfigured,
+        ['nama' => 'Midtrans (QRIS/VA/E-Wallet)', 'ok' => $midtransConfigured,
          'ok_teks' => $midtransProduction ? 'PRODUCTION · uang asli' : 'SANDBOX · uang simulasi',
          'belum' => 'Belum diisi di .env'],
         ['nama' => 'Notifikasi WhatsApp', 'ok' => $whatsappConfigured,
@@ -203,6 +203,12 @@
                     <span class="mt-1 block text-xs text-slate-500">{{ $o->paid_at->format('d/m/Y H:i') }}</span>
                   @else
                     <span class="inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-xs font-extrabold text-amber-700 ring-1 ring-amber-200">BELUM BAYAR</span>
+                  @endif
+                  <span class="mt-1 block text-xs font-semibold text-slate-600">{{ $o->paymentMethodLabel() }}</span>
+                  @if ($o->va_number)
+                    <span class="block font-mono text-xs text-slate-500">VA {{ $o->va_number }}</span>
+                  @elseif ($o->bill_key)
+                    <span class="block font-mono text-xs text-slate-500">Biller {{ $o->biller_code }} · Key {{ $o->bill_key }}</span>
                   @endif
                 </td>
                 <td class="px-4 py-3.5">
