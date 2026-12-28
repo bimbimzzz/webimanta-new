@@ -208,7 +208,11 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
       <a href="{{ url('/#kontak') }}">Kontak</a>
       <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
       <a href="{{ route('chatbot') }}" class="tanya">Tanya AI</a>
-      <a class="btn btn-sm" href="{{ route('video-ai.admin.login') }}">Login</a>
+      @if(!empty($customer))
+        <a class="btn btn-sm" href="{{ route('video-ai.account') }}">Akun Saya</a>
+      @else
+        <a class="btn btn-sm" href="{{ route('video-ai.customer.login') }}">Login</a>
+      @endif
     </nav>
   </div>
 </header>
@@ -381,9 +385,9 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
         <input type="hidden" name="package_id" id="package_id" value="hemat">
 
         <label>Nama kamu</label>
-        <input type="text" name="customer_name" required maxlength="60" placeholder="Nama panggilan saja cukup">
+        <input type="text" name="customer_name" required maxlength="60" placeholder="Nama panggilan saja cukup" value="{{ $customer->name ?? old('customer_name') }}">
         <label>Nomor WhatsApp (dianjurkan, untuk notifikasi sudah bayar &amp; video jadi)</label>
-        <input type="tel" name="whatsapp" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel">
+        <input type="tel" name="whatsapp" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel" value="{{ isset($customer) && $customer ? '0'.substr($customer->whatsapp, 2) : old('whatsapp') }}">
         <p class="note">Isi nomor WA aktifmu, nanti kami kabari lewat WhatsApp begitu pembayaran diterima dan saat videomu selesai. Videonya tetap di-download dari web ini.</p>
         <label>Tambahan cerita (opsional)</label>
         <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class VideoAiOrder extends Model
 {
@@ -20,6 +21,23 @@ class VideoAiOrder extends Model
         'wa_paid_notified_at' => 'datetime',
         'wa_finished_notified_at' => 'datetime',
     ];
+
+    /** Akun pelanggan pemilik order (kosong untuk order tamu). */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(VideoAiCustomer::class, 'customer_id');
+    }
+
+    public function statusLabel(): string
+    {
+        return [
+            'menunggu_bayar' => 'Menunggu Bayar',
+            'antre' => 'Antre Dibuat',
+            'proses' => 'Sedang Dibuat',
+            'selesai' => 'Video Jadi',
+            'gagal' => 'Gagal',
+        ][$this->status] ?? str_replace('_', ' ', (string) $this->status);
+    }
 
     public static function priceForSlider(int $durationSec, string $mode): int
     {

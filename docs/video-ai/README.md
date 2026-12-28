@@ -160,3 +160,21 @@ tombol **Kirim WA manual** per order (tautan `wa.me` ke nomor pelanggan
 dengan pesan sudah terisi) supaya admin bisa mengirim dari WA sendiri
 dengan satu klik. Admin juga menampilkan nomor WA pelanggan dan status
 WA API terhubung/belum.
+
+## Akun pelanggan
+
+- Tombol **Login** di header Video AI adalah login pelanggan:
+  `/video-ai/login`. Daftar di `/video-ai/daftar` pakai nama, nomor
+  WhatsApp, dan kata sandi (minimal 6 karakter, disimpan ter-hash).
+- Setelah login, pelanggan masuk `/video-ai/akun`: daftar order
+  miliknya sendiri, status, tombol Bayar QRIS / Lacak / Download
+  Video, dan tombol Buat Video Baru. Tombol header berubah jadi
+  **Akun Saya** dan form order terisi nama + nomor WA akunnya.
+- Order yang dibuat saat login terhubung ke akun (`customer_id`).
+  Order tamu lama dengan nomor WA yang sama otomatis masuk akun saat
+  pelanggan mendaftar. Order tamu tetap bisa dilacak pakai kode order.
+- Login admin tetap terpisah di `/video-ai/admin/login` (token
+  `VIDEO_AI_ADMIN_TOKEN` di `.env`), tautan kecil **Admin** ada di
+  footer halaman Video AI.
+- Setelah `git pull`, jalankan `php artisan migrate` sekali untuk
+  tabel `video_ai_customers` dan kolom `customer_id`.

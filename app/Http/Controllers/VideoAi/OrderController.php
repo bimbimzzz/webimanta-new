@@ -4,6 +4,7 @@ namespace App\Http\Controllers\VideoAi;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\VideoAi\GenerateVideoAiJob;
+use App\Models\VideoAiCustomer;
 use App\Models\VideoAiOrder;
 use App\Services\VideoAi\MidtransQrisService;
 use App\Services\VideoAi\PromptModerationService;
@@ -26,6 +27,9 @@ class OrderController extends Controller
             'aspectRatios' => config('video-ai.aspect_ratios'),
             'defaultAspectRatio' => config('video-ai.default_aspect_ratio', '9:16'),
             'resolutions' => config('video-ai.resolutions'),
+            // Pelanggan yang login: tombol header jadi Akun Saya dan
+            // form order terisi nama + nomor WA akunnya.
+            'customer' => VideoAiCustomer::current(),
         ]);
     }
 
@@ -178,7 +182,15 @@ class OrderController extends Controller
             $audioSizeKb = (int) ceil($audio->getSize() / 1024);
         }
 
+        // Order saat login terhubung ke akun pelanggan; tamu tetap
+        // bisa order dan melacak pakai kode order.
+        $customer = VideoAiCustomer::current();
+        if ($customer && ! $whatsapp) {
+            $whatsapp = $customer->whatsapp;
+        }
+
         $order = VideoAiOrder::create([
+            'customer_id' => $customer?->id,
             'code' => $code,
             'customer_name' => $data['customer_name'],
             'whatsapp' => $whatsapp,

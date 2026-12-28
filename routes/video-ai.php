@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\VideoAi\AdminOrderController;
+use App\Http\Controllers\VideoAi\CustomerAuthController;
 use App\Http\Controllers\VideoAi\MidtransWebhookController;
 use App\Http\Controllers\VideoAi\OrderController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,20 @@ Route::prefix('video-ai')->name('video-ai.')->group(function () {
     // bila Laravel menolak, lihat docs/video-ai/README.md).
     Route::post('/webhook/midtrans', MidtransWebhookController::class)->name('webhook.midtrans');
 
+    // Akun pelanggan: daftar & login nomor WhatsApp + kata sandi,
+    // halaman akun berisi order milik pelanggan sendiri.
+    Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('customer.login');
+    Route::post('/login', [CustomerAuthController::class, 'login'])
+        ->middleware('throttle:10,1')
+        ->name('customer.login.submit');
+    Route::get('/daftar', [CustomerAuthController::class, 'showRegister'])->name('customer.register');
+    Route::post('/daftar', [CustomerAuthController::class, 'register'])
+        ->middleware('throttle:10,1')
+        ->name('customer.register.submit');
+    Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('customer.logout');
+    Route::get('/akun', [CustomerAuthController::class, 'account'])->name('account');
+
+    // Login admin tetap terpisah (token .env).
     Route::get('/admin', [AdminOrderController::class, 'index'])->name('admin');
     Route::get('/admin/login', [AdminOrderController::class, 'showLogin'])->name('admin.login');
     Route::post('/admin/login', [AdminOrderController::class, 'login'])
