@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdro
 .pill{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
 .hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:18px auto 14px;max-width:820px;font-weight:800}
 .hero h1 .grad{background:linear-gradient(90deg,#fbbf24,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .sub{display:block;font-size:clamp(24px,4vw,40px);line-height:1.15;margin-top:12px}
 .hero p{color:#cbd5e1;font-size:18px;max-width:680px;margin:0 auto 26px}
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .trust{display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:#e2e8f0;font-size:14px;font-weight:600}
@@ -196,8 +197,8 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
 <div class="hero">
   <div class="wrap hero-in">
     <span class="pill">Jasa Generate Video AI · Kualitas 1080p</span>
-    <h1>Foto kamu jadi <span class="grad">video drama</span> yang bikin penasaran</h1>
-    <p>Video AI 1080p cuma Rp1.833 per detik! Upload foto, pilih cerita, bayar QRIS — video dibuatkan otomatis. Sabar antre, hasil maksimal, cuma Rp55 ribu untuk 30 detik penuh suara. Hasil download langsung dari web ini.</p>
+    <h1>Video AI 1080p cuma <span class="grad">Rp1.833 per detik!</span><span class="sub">Kamu bisa buat video dramamu sendiri</span></h1>
+    <p>Upload foto, pilih cerita, bayar QRIS — video dibuatkan otomatis. Sabar antre, hasil maksimal, cuma Rp55 ribu untuk 30 detik penuh suara. Hasil download langsung dari web ini.</p>
     <div class="hero-cta">
       <a class="btn" href="#order">Buat Video Sekarang</a>
       <a class="btn btn-ghost" href="#paket">Lihat Paket &amp; Harga</a>
