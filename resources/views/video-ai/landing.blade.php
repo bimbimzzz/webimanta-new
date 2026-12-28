@@ -188,36 +188,6 @@ footer{margin-top:60px;background:#090d16;color:#cbd5e1}
   .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}
   .sticky-cta .btn{display:block;width:100%;padding:16px}
 }
-
-/* Kotak kreator: tab mode di atas, prompt besar, pilihan di bawah (terang biru Webimanta) */
-form.order.creator{background:linear-gradient(180deg,#e6f6fa,#fff 220px);border-color:#bcd7f5;color:var(--ink);padding:0;overflow:hidden;border-radius:28px}
-.creator-tabs{display:flex;gap:4px;padding:14px 14px 0;flex-wrap:wrap}
-.creator-tab{flex:1;min-width:130px;background:transparent;border:0;color:#5b7a99;font:inherit;font-weight:700;font-size:15px;padding:13px 10px;border-radius:16px 16px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.creator-tab:hover{color:#004aad}
-.creator-tab.active{background:#fff;color:#004aad;box-shadow:0 -4px 14px rgba(0,74,173,.08)}
-.creator-body{background:#fff;border:1.5px solid #bcd7f5;margin:0 14px;border-radius:0 18px 18px 18px;padding:20px}
-.creator-body label{color:var(--ink)}
-.creator-body .note{color:var(--muted)}
-.creator-body textarea[name=prompt]{background:transparent;border:0;color:var(--ink);font-size:17px;min-height:130px;resize:vertical;padding:6px 2px}
-.creator-body textarea[name=prompt]::placeholder{color:#94a3b8}
-.creator-body textarea[name=prompt]:focus{outline:none}
-.creator-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.tool-chip{background:#e6f6fa;border:1px solid #bcd7f5;color:#004aad;font:inherit;font-size:13.5px;font-weight:600;border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none}
-.tool-chip:hover{border-color:#00a8cc;color:#004aad;background:#fff}
-.tool-plus{width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1;padding:0}
-.creator-submit{margin-left:auto;width:46px;height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,#004aad,#00a8cc);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px rgba(0,74,173,.35)}
-.creator-submit:hover{filter:brightness(1.12)}
-.creator-panels{padding:6px 20px 22px}
-.creator-panels .settings-box{background:#f8fafc;border-color:var(--line)}
-.creator-panels .slot{background:#f8fafc;border-color:#cbd5e1;color:var(--ink)}
-.creator-panels .slot.filled{background:#e6f6fa;border-color:#9fc8ee}
-.creator-panels input[type=text],.creator-panels input[type=tel],.creator-panels select{background:#fff;border-color:var(--line);color:var(--ink)}
-.creator-panels .choice{background:#fff;border-color:var(--line);color:var(--ink)}
-.creator-panels .choice:has(input:checked){background:#e6f6fa;border-color:#004aad;box-shadow:0 0 0 2px #bcd7f5 inset}
-.creator-panels .prompt-preview{background:#e6f6fa;border:1px solid #bcd7f5;color:var(--ink)}
-.creator-panels .note{color:var(--muted)}
-.creator-panels label{color:var(--ink)}
-@media(max-width:640px){.creator-tab{min-width:44%;font-size:13.5px}.creator-body{margin:0 8px;padding:14px}.creator-panels{padding:6px 12px 18px}}
 </style>
 </head>
 <body>
@@ -404,35 +374,19 @@ form.order.creator{background:linear-gradient(180deg,#e6f6fa,#fff 220px);border-
     @if($errors->any())<div class="err">{{ $errors->first() }}</div>@endif
 
     <div class="order-grid">
-      <form class="order creator" method="POST" action="{{ route('video-ai.store') }}" enctype="multipart/form-data" id="orderForm">
+      <form class="order" method="POST" action="{{ route('video-ai.store') }}" enctype="multipart/form-data" id="orderForm">
         @csrf
         <input type="hidden" name="template_id" id="template_id" value="drama-cinta">
         <input type="hidden" name="package_id" id="package_id" value="hemat">
-        <div class="creator-tabs" role="tablist" aria-label="Mode pembuatan video">
-          <button type="button" class="creator-tab" data-mode-tab="kreatif" data-template-target="bebas">✦ Mode Kreatif</button>
-          <button type="button" class="creator-tab active" data-mode-tab="drama" data-template-target="drama-cinta">🎬 Mode Drama Pendek</button>
-          <button type="button" class="creator-tab" data-mode-tab="iklan" data-template-target="promosi-produk">🛍 Mode Iklan</button>
-          <button type="button" class="creator-tab" data-mode-tab="musik" data-template-target="nyanyi">🎵 Mode Musik</button>
-        </div>
-        <div class="creator-body">
-          <textarea name="prompt" rows="5" maxlength="2000" placeholder="Tulis ide ceritamu di sini, atau upload foto referensi di bawah untuk mulai membuat video. Mis. tokohnya memakai kebaya merah, latar stasiun malam hari, dialog Bahasa Indonesia."></textarea>
-          <div class="creator-toolbar">
-            <a class="tool-chip tool-plus" href="#panel-foto" title="Tambah foto referensi" aria-label="Tambah foto referensi">+</a>
-            <a class="tool-chip" href="#panel-foto">📷 Foto referensi <span id="chipPhotoCount">0</span>/9</a>
-            <a class="tool-chip" href="#panel-pengaturan">⚙ Pengaturan</a>
-            <a class="tool-chip" href="#panel-audio">🎧 Audio sendiri</a>
-            <a class="tool-chip" href="#panel-episode">@ Sambung Episode</a>
-            <button class="creator-submit" type="submit" title="Bayar QRIS &amp; Buat Video" aria-label="Bayar QRIS dan Buat Video">↑</button>
-          </div>
-        </div>
-        <div class="creator-panels">
 
         <label>Nama kamu</label>
         <input type="text" name="customer_name" required maxlength="60" placeholder="Nama panggilan saja cukup">
         <label>Nomor WhatsApp (opsional, hanya bila ada kendala)</label>
         <input type="tel" name="whatsapp" maxlength="16" placeholder="08xxxxxxxxxx">
+        <label>Tambahan cerita (opsional)</label>
+        <textarea name="prompt" rows="3" maxlength="2000" placeholder="Mis. tokohnya memakai kebaya merah, latar stasiun malam hari"></textarea>
 
-        <div class="settings-box" id="panel-pengaturan">
+        <div class="settings-box">
           <label>Pilih model</label>
           <select name="model" id="model">
             <option value="magi-2">MAGI-2 — utama, 1080p paling hemat, maks 30 detik</option>
@@ -473,7 +427,7 @@ form.order.creator{background:linear-gradient(180deg,#e6f6fa,#fff 220px);border-
           <p class="note">Menggeser durasi memakai harga geseran; memilih kartu paket memakai harga paket. MAGI-2 di 30 detik antre Rp55.000; HappyWan harga mengikuti durasi &amp; resolusi (30 detik 720p = Rp90.000). Rasio tidak mengubah harga.</p>
         </div>
 
-        <label id="panel-foto">Foto referensi (maks 9) — <span id="photoCount">0</span>/9</label>
+        <label>Foto referensi (maks 9) — <span id="photoCount">0</span>/9</label>
         <p class="note">Tiap slot adalah satu karakter. Isi nama karakternya supaya jelas gambar mana yang sedang bicara: peran utama bicara adalah karakter pada gambar tersebut.</p>
         <div class="slots">
           @foreach($photoSlots as $i => $slot)
@@ -488,7 +442,7 @@ form.order.creator{background:linear-gradient(180deg,#e6f6fa,#fff 220px);border-
         <div class="prompt-preview" id="promptPreview">Upload foto dan isi nama karakter, pemetaan gambar ke karakter akan muncul di sini.</div>
         <p class="note">Hanya foto sendiri atau yang ada izinnya. Konten dewasa, kekerasan, dan penipuan dilarang; order seperti itu hangus tanpa refund.</p>
 
-        <label id="panel-audio">Audio referensi kamu sendiri (opsional)</label>
+        <label>Audio referensi kamu sendiri (opsional)</label>
         <div class="audio-box">
           <input type="file" name="audio" id="audio" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav">
           <p class="note">Format MP3 atau WAV, maks 10 MB, disarankan maks 30 detik mengikuti durasi klip. Audio ini dikirim sebagai referensi suara/musik saat video dibuat.</p>
@@ -496,9 +450,8 @@ form.order.creator{background:linear-gradient(180deg,#e6f6fa,#fff 220px);border-
             <span>Saya menyatakan audio ini milik saya sendiri atau saya punya izin memakainya. Audio berhak cipta tanpa izin (lagu artis, suara orang lain) dilarang dan order dapat dibatalkan tanpa refund.</span></label>
         </div>
 
-        <label id="panel-episode">Sambung Episode: kode order episode sebelumnya (opsional)</label>
+        <label>Sambung Episode: kode order episode sebelumnya (opsional)</label>
         <input type="text" name="previous_code" maxlength="20" placeholder="VID-XXXXXX — foto episode lalu dipakai lagi, wajah tetap sama">
-        </div>
       </form>
 
       <aside class="summary">
@@ -761,21 +714,6 @@ templatePrompt = document.querySelector('[data-template="drama-cinta"]').dataset
 document.querySelector('[data-package="hemat"]').classList.add('selected');
 refreshAspectSummary();
 refreshPreview();
-
-// Tab mode kreator: memilih template cerita sesuai mode.
-document.querySelectorAll('[data-mode-tab]').forEach(tab => tab.addEventListener('click', () => {
-  document.querySelectorAll('[data-mode-tab]').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-  const card = document.querySelector('[data-template="' + tab.dataset.templateTarget + '"]');
-  if (card) card.click();
-  document.querySelector('textarea[name=prompt]')?.focus();
-}));
-const chipPhotoCount = document.getElementById('chipPhotoCount');
-if (chipPhotoCount) {
-  const syncChip = () => { chipPhotoCount.textContent = document.getElementById('photoCount')?.textContent || '0'; };
-  document.querySelectorAll('input.photo').forEach(i => i.addEventListener('change', () => setTimeout(syncChip, 50)));
-  syncChip();
-}
 </script>
 </body>
 </html>
