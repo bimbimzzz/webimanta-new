@@ -269,7 +269,44 @@ class OrderController extends Controller
     {
         $order = VideoAiOrder::where('code', $code)->firstOrFail();
 
-        return view('video-ai.track', ['order' => $order]);
+        return view('video-ai.track', [
+            'order' => $order,
+            // Header halaman lacak: Akun Saya bila login, Login bila belum.
+            'customer' => VideoAiCustomer::current(),
+        ]);
+    }
+
+    /**
+     * Polling status dari halaman lacak (tiap 20 detik).
+     * Bila masih menunggu bayar, tanyakan langsung ke Midtrans dan
+     * perbarui order seperti webhook, supaya halaman berubah sendiri
+     * setelah settlement walau webhook tidak sampai ke server.
+     */
+    public function statusJson(string $code, MidtransQrisService $midtrans, WhatsAppNotificationService $whatsapp)
+    {
+        $order = VideoAiOrder::where('code', $code)->firstOrFail();
+
+        if ($order->status === 'menunggu_bayar' && ! $order->paid_at) {
+            $midtransStatus = $midtrans->transactionStatus($order->code);
+
+            if (in_array($midtransStatus, ['settlement', 'capture'], true)) {
+                $order->update(['paid_at' => now(), 'status' => 'antre']);
+                $whatsapp->sendPaid($order);
+                $paymentTest = config('video-ai.midtrans.payment_test_mode')
+                    && ! config('video-ai.midtrans.is_production');
+                if (! $paymentTest) {
+                    GenerateVideoAiJob::dispatch($order->id);
+                }
+            } elseif (in_array($midtransStatus, ['expire', 'cancel', 'deny'], true)) {
+                $order->update(['status' => 'gagal']);
+            }
+        }
+
+        return response()->json([
+            'code' => $order->code,
+            'status' => $order->status,
+            'paid' => (bool) $order->paid_at,
+        ]);
     }
 
     public function download(string $code)

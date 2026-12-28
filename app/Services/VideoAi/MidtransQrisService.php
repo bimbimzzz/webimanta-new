@@ -155,6 +155,35 @@ class MidtransQrisService
         return $this->charge($order, 'qris')['qris_url'];
     }
 
+    /**
+     * Tanyakan status transaksi langsung ke Midtrans (GET /v2/{order_id}/status).
+     * Dipakai polling halaman lacak supaya status tetap berubah walau
+     * webhook tidak sampai (mis. tunnel ngrok mati saat tes lokal).
+     * Mengembalikan transaction_status Midtrans, atau null bila gagal.
+     */
+    public function transactionStatus(string $orderCode): ?string
+    {
+        if (! $this->configured()) {
+            return null;
+        }
+
+        try {
+            $response = Http::withBasicAuth(config('video-ai.midtrans.server_key'), '')
+                ->timeout(10)
+                ->get($this->baseUrl().'/v2/'.urlencode($orderCode).'/status');
+        } catch (\Throwable $e) {
+            report($e);
+
+            return null;
+        }
+
+        if (! $response->successful()) {
+            return null;
+        }
+
+        return $response->json('transaction_status');
+    }
+
     /** Verifikasi signature webhook Midtrans sebelum percaya notifikasi apa pun. */
     public function verifySignature(array $payload): bool
     {

@@ -150,7 +150,11 @@ footer a:hover{color:#00a8cc}
       <a href="{{ url('/#keunggulan') }}">Keunggulan</a>
       <a href="{{ url('/#kontak') }}">Kontak</a>
       <a href="{{ route('video-ai.landing') }}" class="active">Video AI</a>
-      <a href="{{ url('/') }}">← Kembali ke Webimanta</a>
+      @if(!empty($customer))
+        <a href="{{ route('video-ai.account') }}">Akun Saya</a>
+      @else
+        <a href="{{ route('video-ai.customer.login') }}">Login</a>
+      @endif
     </nav>
   </div>
 </header>
@@ -276,7 +280,7 @@ footer a:hover{color:#00a8cc}
           @endif
 
           <div class="actions">
-            <button type="button" class="btn" onclick="location.reload()">
+            <button type="button" class="btn" onclick="window.videoAiCheckStatus && window.videoAiCheckStatus(true)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
               Cek Status Pembayaran
             </button>
@@ -295,7 +299,7 @@ footer a:hover{color:#00a8cc}
             Buka lagi halaman ini dengan kode ordermu untuk download hasilnya.
           </p>
           <div class="actions">
-            <button type="button" class="btn" onclick="location.reload()">
+            <button type="button" class="btn" onclick="window.videoAiCheckStatus && window.videoAiCheckStatus(true)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
               Cek Status Video
             </button>
@@ -391,7 +395,11 @@ footer a:hover{color:#00a8cc}
     <div>
       <a href="https://webimanta.id" target="_blank">webimanta.id</a> ·
       <a href="https://wa.me/628563020305?text=Halo%20Webimanta,%20saya%20ingin%20bertanya%20tentang%20jasa%20Video%20AI." target="_blank">WhatsApp 0856 3020 305</a> ·
-      <a href="{{ url('/') }}">← Kembali ke Webimanta</a>
+      @if(!empty($customer))
+        <a href="{{ route('video-ai.account') }}">Akun Saya</a>
+      @else
+        <a href="{{ route('video-ai.customer.login') }}">Login</a>
+      @endif
     </div>
     <div>&copy; 2026 Webimanta Solusi Digital</div>
   </div>
@@ -464,10 +472,32 @@ footer a:hover{color:#00a8cc}
   }
 
   @if(in_array($status, ['menunggu_bayar', 'antre', 'proses']))
-  // Status berubah lewat webhook/proses generate: segarkan halaman berkala
-  // selama tab terlihat, supaya pelanggan tidak perlu menekan tombol terus.
-  setTimeout(function () {
-    if (!document.hidden) { location.reload(); }
+  // Polling status tiap 20 detik ke endpoint yang menanyakan Midtrans
+  // langsung, jadi halaman berubah sendiri setelah settlement walau
+  // webhook tidak sampai. Bila status berubah, muat ulang tampilan.
+  var currentStatus = @json($status);
+  var statusUrl = @json(route('video-ai.track.status', $order->code));
+  var checking = false;
+  window.videoAiCheckStatus = function (manual) {
+    if (checking) { return; }
+    checking = true;
+    fetch(statusUrl, { headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        checking = false;
+        if (data && data.status && data.status !== currentStatus) {
+          location.reload();
+        } else if (manual) {
+          location.reload();
+        }
+      })
+      .catch(function () {
+        checking = false;
+        if (manual) { location.reload(); }
+      });
+  };
+  setInterval(function () {
+    if (!document.hidden) { window.videoAiCheckStatus(false); }
   }, 20000);
   @endif
 })();

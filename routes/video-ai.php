@@ -12,6 +12,10 @@ Route::prefix('video-ai')->name('video-ai.')->group(function () {
     Route::get('/', [OrderController::class, 'landing'])->name('landing');
     Route::post('/order', [OrderController::class, 'store'])->name('store');
     Route::get('/lacak/{code}', [OrderController::class, 'track'])->name('track');
+    // Polling status halaman lacak: menanyakan Midtrans langsung.
+    Route::get('/lacak/{code}/status', [OrderController::class, 'statusJson'])
+        ->middleware('throttle:30,1')
+        ->name('track.status');
     Route::get('/download/{code}', [OrderController::class, 'download'])->name('download');
 
     // Webhook Midtrans (tanpa CSRF: daftarkan pengecualian di bootstrap/app.php
